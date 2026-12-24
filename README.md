@@ -4,7 +4,7 @@ Self Spellcheck is a font that fixes your typos. Type "teh" and you see "the",
 with a thin line under it so you know the font stepped in. The text itself is
 still "teh". Copy it and that's what you get.
 
-There's no JavaScript doing this and no model. It's a list of 1,000 misspellings
+There's no JavaScript doing this and no model. It's a list of 5,000 misspellings
 turned into substitution rules inside the font file, and the browser's own text
 shaping does the rest. The font is based on [Inter](https://rsms.me/inter/).
 
@@ -30,8 +30,8 @@ position. So every word is one rule that matches the whole misspelling, and
 calls `e -> h` on the second letter and `h -> e` on the third.
 
 That works when the misspelling and the correction are the same length, and it
-keeps one glyph per typed character, which is what the caret wants. 519 of the
-1,000 pairs are like that.
+keeps one glyph per typed character, which is what the caret wants. 1,894 of the
+5,000 pairs are like that.
 
 When the lengths differ I line the two words up by edit distance and only
 change the glyph count where they differ. "tommorrow" has an extra m, so `m m`
@@ -41,6 +41,35 @@ The other option was to collapse the whole word into one placeholder glyph and
 expand that into the correction. It handles any pair, but then the browser only
 knows the word as one lump, and the caret inside it lands wherever an even
 split of the width puts it. I didn't want that for a letter swap.
+
+## A long list
+
+Up to 1,000 pairs, every word was two rules: one to correct it, and one in
+front of it saying "unless more word follows", so that "teh" is left alone in
+"tehran". And every letter of a corrected word was swapped for its underlined
+copy, one instruction per letter. At 5,000 pairs that font took two and a half
+minutes to build and shaped text nine times slower than Inter.
+
+Both are the same thing said thousands of times, so now each is said once.
+
+- Before the word rules run, the last letter of every word in the text is
+  swapped for an end-of-word copy of itself. A rule for "teh" ends in that
+  copy of "h", and can't match inside "tehran". Whatever no rule used is put
+  back afterwards. These glyphs are never drawn.
+- A rule only changes the letters that differ, and underlines the first one.
+  One more rule says a letter after an underlined letter gets underlined. A
+  lookup runs left to right and sees what it has already done, so the line
+  runs to the end of the word by itself.
+
+The rules are also split into one subtable per stretch of the alphabet, which
+keeps each under the 64KB that an offset inside it can reach.
+
+| 5,000 pairs | build | WOFF2 | whole text at once | one word at a time |
+|---|---|---|---|---|
+| two rules a word, every letter swapped | 113s | 330,972 bytes | 3.65 µs/word | 5.65 µs/word |
+| end-of-word glyphs, the underline spreads | 5s | 218,632 bytes | 1.28 µs/word | 1.73 µs/word |
+
+The first row is the same list before the last 18 pairs changed.
 
 ## What counts as a word
 
@@ -71,58 +100,115 @@ Mixed case like "tEh" is left alone.
 
 ## The list
 
-The list has two parts, and the split is about licenses. `data/SOURCES.md` has
-the details.
+`uv run data/make_list.py` writes it, and the order it goes in is the order of
+how much I trust each part. Licenses decide where pairs can come from, and
+`data/SOURCES.md` has the details.
 
-657 pairs come from the autocorrect list in Apache OpenOffice, which is
-Apache 2.0. It's what a word processor has been quietly fixing for twenty
-years. It has no frequencies in it and it was made for letters and essays.
+| | pairs |
+|---|---|
+| Apache OpenOffice's autocorrect list, and three of mine | 660 |
+| contractions with the apostrophe left out ("doesnt") | 18 |
+| typos fixed on GitHub | 2,868 |
+| the same slip in a word's other endings ("occurence", so "occurences") | 201 |
+| simple slips of the 100 most common words | 1,251 |
+| put in by hand, in `data/include.csv` ("dont", "arent") | 2 |
 
-340 pairs are not copied from anywhere. The lists that are chosen by how often
-people make each mistake are Wikipedia's and the ones built on it, which are
+OpenOffice's list is Apache 2.0. It's what a word processor has been quietly
+fixing for twenty years, and it has no frequencies in it.
+
+Everything else is generated. The lists that are chosen by how often people
+make each mistake are Wikipedia's and the ones built on it, which are
 share-alike, and the GitHub Typo Corpus, which is "fix typo" commits from
-permissively licensed repositories but has no license of its own. So
-`data/make_list.py` writes the candidates itself: every single slip of a
-common English word, meaning two letters swapped, one dropped, one doubled, or
-one replaced. The corpus is only used to count. A candidate goes on the list
-by how many different repositories fixed it, and the corpus is split in half
-by repository first, so the other half is left to measure on. Three more pairs
-are mine.
+permissively licensed repositories but has no license of its own. So the
+script writes the candidates itself: every string one or two slips away from
+a dictionary word, where a slip is two letters swapped, one dropped, one
+doubled, or one replaced by a neighbour on the keyboard. The corpus is only
+used to count how many repositories fixed each one. It is split in half by
+repository first, and the other half is left to measure on.
 
-Ranked that way there are 1,101 candidates fixed in at least five
-repositories. The list takes the top ones until it reaches 1,000 pairs, which
-is everything fixed in seven or more: "paramter", "succesful", "fucntion",
-"recieves". The correction has to be an ordinary word, in SCOWL up to size 60
-and common on Wikipedia, which is what keeps "boostrap" and "exectuable" out.
+The corpus is code projects, where people write "parameter" far more than
+"receive". So a count is multiplied by how common the word is on Wikipedia
+next to how common it is in the corpus, to the power of a quarter. On a part
+of the corpus set aside for trying things, that cost 1.3 points of the GitHub
+typos caught at 5,000 pairs and gained 2.4 points on Wikipedia's list of
+ordinary misspellings.
 
-`uv run data/make_list.py` drops 250 pairs on the way. Each one is in
-`data/dropped.csv` with the reason:
+**Simple slips.** "goverment" was on the list and "governent" wasn't, because
+nobody on GitHub writes about government, and that feels arbitrary when you
+type it. So for the 100 most common words of five letters or more on
+Wikipedia, every simple slip goes in: each letter dropped, each letter
+doubled, each pair of neighbours swapped. They go in after the typos fixed in
+three repositories or more and before the ones fixed in one or two.
+`uv run bench/consistency.py` counts how many such slips are corrected:
 
-| dropped because the typo | OpenOffice | generated |
+| most common words | 1,000-pair list | this list |
 |---|---|---|
-| is an English word, in SCOWL up to size 80 ("themself", "form" for "from") | 10 | 165 |
-| is a word in Spanish, French, German, Italian, Portuguese or Dutch ("anual") | 13 | 14 |
-| is the start of a word people type ("whic", "defaul") | 10 | 15 |
-| could as easily be another word ("wierd": weird or wired) | 5 | 9 |
-| I took out by hand, in `data/exclude.csv` ("woh" is Hindi, "lonly" is lonely or only) | 7 | 2 |
+| 100 | 3% | 84% |
+| 200 | 2% | 43% |
+| 500 | 2% | 19% |
+
+It stops at 100 words because 5,000 pairs is all there is. On the part of the
+corpus set aside for trying things, the list with these in it caught 35.3% of
+GitHub typos and the list without them 37.5%.
+
+**What gets dropped.** 1,871 candidates, each in `data/dropped.csv` with the
+reason:
+
+| dropped because the typo | OpenOffice, contractions | generated |
+|---|---|---|
+| is an English word, in SCOWL up to size 80 ("themself", "cant", "form" for "from") | 18 | 901 |
+| is the start of a word ("whic", "defaul", "tilte" on the way to "tilted") | 10 | 309 |
+| could as easily be another word ("wierd": weird or wired) | 6 | 269 |
+| is a word in Spanish, French, German, Italian, Portuguese or Dutch ("anual") | 13 | 179 |
+| is its word with the first letter missing ("eople") | | 86 |
+| is spelled that way on Wikipedia too often to be a typo ("imposible") | | 40 |
+| I took out by hand, in `data/exclude.csv` ("woh" is Hindi, "tham" Vietnamese) | 7 | 33 |
+
+Three of these are new with the long list.
+
+The first-letter rule is there because edited text writes "[p]eople" and
+"(s)he", and a font that knows "eople" turns the first into "[p]people".
+
+The Wikipedia rule uses the 215 million words of Wikipedia I've already read
+with the font. A real typo of a word Wikipedia uses 300,000 times might get
+past its editors ten times. A spelling it has more than once for every 30,000
+times it has the word is a word from somewhere.
 
 The start-of-a-word rule matters more than it looks. With "whic" on the list,
 everyone who types "which" would see it corrected one letter early, flash, and
-settle. Before that rule one typed word in 213 did this. Now it's one in
-629,000 (`uv run bench/half_typed.py`), mostly "Warrenton" and "acne".
+settle. For generated typos it now looks at rarer words too. One typed word in
+408,000 still does this (`uv run bench/half_typed.py`), mostly "Warrenton" and
+"adnate".
 
-Each pair is built in lowercase, Titlecase and UPPERCASE, except:
+One filter gives way to evidence. "compatability" could be computability by
+the rule above, and 71 repositories fixed it to compatibility and none to
+anything else. A typo fixed in ten repositories or more, nine in ten of them
+to the same word, is kept whatever else it could be, and its correction can
+come from the larger dictionary. I picked ten on the part of the corpus for
+trying things: of the typos that passed there with half the data, the other
+part fixed them the same way 145 times and another way twice. It adds 17
+pairs, "succesfull", "throught" and "extention" among them.
+
+**Capitals.** Each pair can be built in lowercase, Capitalised and ALL CAPS.
+With thousands of pairs most capitalised typos turn out to be somebody's
+surname. The first 5,000-pair list changed 600 capitalised words in 215
+million words of Wikipedia: Schama, Borken, Publix. So:
 
 - Typos of four letters or fewer are only built in lowercase. Short
   capitalised strings are names somewhere (Seh, Liev, Otu, Nwe) and short
   all-caps ones are acronyms or radio callsigns (EHR, FWE, WHTA). So "teh" is
   fixed and "Teh", a surname, is not, which also means a "Teh" at the start of
   a sentence stays wrong.
-- A longer typo skips its Titlecase form if that is a name in SCOWL, the US
-  census surnames or a first-name list. "Feild" and "Cotten" are surnames.
-- A few single forms are skipped by hand, in `data/exclude.csv`.
+- A capitalised form is skipped if it is a name in SCOWL, the US census
+  surnames or a first-name list, or if Wikipedia spells it that way even once
+  in those 215 million words.
+- A generated pair also needs a reason to believe anyone types it with a
+  capital: someone in the corpus did, or the typo was fixed in three
+  repositories. The simple slips have neither, so "Governent" at the start of
+  a sentence stays as typed.
 
-That leaves 2,796 written forms.
+That leaves 10,022 written forms: all 5,000 in lowercase, 2,536 Capitalised
+and 2,486 in ALL CAPS.
 
 ## How wrong it gets
 
@@ -130,59 +216,108 @@ The risk with a font like this is not a missed typo. It's a correct word shown
 as something else. So I ran English Wikipedia through the font and listed
 every word it changes (`uv run bench/false_corrections.py`).
 
-I read three shards, 169 million words, while writing the rules above. Almost
-everything in the last section came from that reading. Then I ran a fourth
-shard that nothing was tuned on:
+I read four shards, 215 million words, while writing the rules above, and the
+list is filtered against what they spell. Then I ran a fifth that nothing was
+tuned on, with this list and with the 1,000-pair one:
 
-| held-out shard, 51.8M words | |
-|---|---|
-| words the font changes | 26 |
-| real typos in the article, fixed | 15 |
-| wrong | 11 |
+| fresh shard, 54.5M words | 1,000 pairs | 5,000 pairs |
+|---|---|---|
+| words the font changes | 44 | 115 |
+| real typos in the article, fixed | 16 | 67 |
+| wrong | 28 | 48 |
+| wrong per million words | 0.51 | 0.88 |
 
-That is one wrong correction in 4.7 million words. I wanted zero and didn't get
-it. The 11:
+I wanted zero and didn't get it, and the long list is worse per word of text.
+It is better per correction: at 1,000 pairs most of what the font changed
+here was wrong, and now most of it is right. The 48:
 
-- 3 are words in other languages: "teh" as Indonesian for tea, twice, and
-  "taht" in transliterated Arabic.
-- 2 are a surname, Liveing.
-- 2 are titles: an artwork called "untill" and an old French title with
-  "Responce".
-- 3 are old spellings inside quotations ("comand", "applyed", "haveing").
-- 1 is a typo quoted on purpose, "beeing [sic]".
+- 20 come from OpenOffice's pairs, which were on the list before: "teh" as
+  Malay for tea six times, old spellings in quotations ("wief" three times,
+  "haveing", "giveing", "freind"), names (Feilds, Hting, Geting), Dutch and
+  Turkish.
+- 4 are "dont" in French. I put "dont" on the list by hand knowing this. The
+  other two times it was English with the apostrophe missing.
+- 9 are capitalised forms of generated pairs: a bus company called Allways,
+  a man called Devide, "Bez Brige" in Serbian, CUSTER'S CANYON shown as
+  CLUSTER'S, a track called "Vecctor".
+- 15 are generated pairs in lowercase: Dutch ("staet", twice), an epitaph's
+  "wth" for with (twice), a real word no dictionary here has ("keywork"), old
+  spellings ("limitted", "thair"), slang ("stylee", "aroound"), a typo quoted
+  with [sic], a web address ("mising.org"), and typos that were for another
+  word than the one shown ("formet" was formed, "coverting" was covering,
+  "effection" was effect, twice).
 
-Nine of the 11 come from OpenOffice pairs and two from the generated ones.
+Four capitalised forms were right (Visted, Registerd, Simarly, Strenght), so
+on this shard capitals for generated pairs did more harm than good. I haven't
+changed that rule since seeing it, because this shard is the one I'm not
+supposed to tune on.
 
-On the shard before this one, with 661 pairs, it was 18 wrong in 58.3 million
-words, and 11 of those were three-letter typos. Here it's two, both "teh".
-The 17 three-letter pairs are still on the list. Dropping them would be a
-decision about "teh", and I've left it open.
+I did change two things after a first look at this shard. The start-of-a-word
+rule was tightened, because flashes had gone from one word in 629,000 to one
+in 53,000. And the rule that lets evidence override a rival came after. So the
+numbers here are from the third run on this shard, not the first. The first
+run had 117 changed and the same 48 wrong.
+
+Three-letter typos are still on the list, all from OpenOffice. "teh" alone is
+6 of the 48.
 
 ## How much it catches
 
-`uv run bench/coverage.py` uses the half of the GitHub Typo Corpus that no
-word was ranked on. Taking line pairs that differ in one word, where the fix
-is an English word and the original isn't, gives 34,045 typos.
+`uv run bench/coverage.py` has two tests. The first is the half of the GitHub
+Typo Corpus that no word was ranked on: line pairs that differ in one word,
+where the fix is a dictionary word and the original isn't, 34,196 typos. The
+second is the misspellings Wikipedia's editors keep a list of, which is
+ordinary writing and has no counts. I looked at half of that list while
+deciding how to rank, so the other half, 2,131 entries, is used here.
 
-| | pairs | shown as the fix | shown as another word |
-|---|---|---|---|
-| OpenOffice's pairs and my three | 660 | 5.2% | 5 |
-| the whole list | 1,000 | 18.2% | 37 |
+The file is in the order pairs were chosen, so its first 2,000 rows are the
+list as it would be at 2,000.
 
-The 340 generated pairs do most of the work, because they were picked by
-count and OpenOffice's weren't.
+| pairs | written forms | GitHub typos shown as the fix | best possible | shown as another word | Wikipedia's list |
+|---|---|---|---|---|---|
+| the 1,000-pair list before this one | 2,796 | 18.1% | 36.8% | 37 | 10.1% |
+| 1,000 | 2,760 | 19.1% | 36.7% | 40 | 10.5% |
+| 2,000 | 5,600 | 29.2% | 44.1% | 59 | 15.0% |
+| 3,000 | 7,856 | 33.7% | 47.1% | 75 | 16.8% |
+| 4,000 | 8,868 | 34.0% | 48.0% | 79 | 17.0% |
+| 5,000 | 10,022 | 36.6% | 49.2% | 86 | 18.4% |
 
-Typos have a long tail, so 18% is closer to the limit than it looks. The best
-possible list of the same size, picked by count from the other half of the
-corpus with no filtering at all, reaches 36.6%. What's between the two is
-mostly programming words I left out on purpose ("overriden", "boostrap"),
-typos that are more than one slip ("programatically"), and typos that are
-words ("ot", "th").
+"Best possible" is a list with as many written forms, picked by count from
+the other half of the corpus with no filter at all. The flat stretch from
+3,000 to 4,000 is the simple slips of common words, which GitHub doesn't
+have much use for.
 
-The 37 shown as another word are mostly the commit changing more than the
-spelling: "seperated" fixed to "separate", "happend" to "happen", a capital
-added. Two are real ambiguity: "decription" was decryption, and "directoy" was
-directly.
+Like the false corrections, these are from a second look: the override for
+agreed typos came after the first, which read 35.8% and 18.3% at 5,000.
+
+`uv run bench/missed.py` sorts every one-word typo fix in the corpus by why
+the font does or doesn't catch it. On the half the words were chosen from:
+
+| | |
+|---|---|
+| the typo is a word itself: "form" for "from", "it's" for "its" | 31.9% |
+| caught | 25.5% |
+| one slip of a dictionary word, further down the ranking than 5,000 | 17.5% |
+| the fix is not a dictionary word: names, identifiers | 12.9% |
+| two slips of a dictionary word, further down | 3.3% |
+| dropped by a filter | 4.4% |
+| three letters or fewer | 1.8% |
+| three slips or more, or another word altogether ("seeked" to "sought") | 1.1% |
+| fixed to different words by different people | 0.9% |
+| the rest: mixed case, a capitalised form the list skips | 0.7% |
+
+A list can't do anything about the first, the fourth or the last three,
+which is 47% of all fixes. A typo that is a word needs the sentence to tell,
+and a font sees one word. The 20% that are slips of dictionary words further
+down are what a longer list would reach: they are nearly all fixed in a
+single repository.
+
+The most common typos it still leaves alone, on the held-out half:
+"programatically" (Wikipedia has it twice, and hardly ever has the word),
+"usefull" (the start of "usefully"), "reponse" and "ressources" (French),
+"ot" and "th" (too short), "successfull" (the start of "successfully"),
+"trys" (two slips and four letters), "defaut" (French), "agains" (the start
+of "against").
 
 ## What Chrome taught me
 
@@ -215,13 +350,16 @@ the builds that come with Playwright, not retail Firefox and Safari.
 | backspace and insertion inside a word | pass | pass | pass |
 | copy and paste gives the typed text | pass | pass | pass |
 
-That's 205 checks per browser. What they found about how it feels:
+That's 198 checks per browser. What they found about how it feels:
 
 - A correction appears on the last letter of the word, not on the space after
   it. Letters visibly swap places under the caret.
-- Inflections are on the list when people get them wrong often enough.
-  "recieve", "recieves" and "recieved" all are. Where one isn't, the
-  correction disappears as you type the ending.
+- Inflections are on the list when people get them wrong often enough, or
+  when the same slip is on the list with another ending. "recieve",
+  "recieves" and "recieved" all are. Where one isn't, the correction
+  disappears as you type the ending.
+- "doesnt" shows "doesn't". The apostrophe isn't in the text, so the caret
+  never stops beside it.
 - The caret is fine. In same-length words it stops exactly where it does in
   Inter. In "tommorrow" the stop between the two typed m's is in the middle of
   the one m you see. In "tomorow" there's no stop between the two r's.
@@ -235,11 +373,16 @@ headless, so read it as a comparison and not as absolute latency:
 
 | median, 95th percentile | Inter | Self Spellcheck |
 |---|---|---|
-| Chrome | 20.4ms, 32.9ms | 21.1ms, 36.4ms |
-| Firefox | 11.0ms, 12.0ms | 16.0ms, 17.0ms |
-| WebKit | 25.0ms, 33.0ms | 26.0ms, 33.0ms |
+| Chrome | 17.1ms, 32.5ms | 16.9ms, 31.6ms |
+| Firefox | 8.0ms, 17.0ms | 12.0ms, 16.0ms |
+| WebKit | 25.0ms, 32.0ms | 25.0ms, 33.0ms |
 
-Firefox is the one that pays, about five milliseconds a key.
+Firefox is the one that pays, about four milliseconds a key.
+
+Playwright's WebKit is not Safari, so I also opened a page of typos in Safari
+in the iOS Simulator (iPhone 17, iOS 26.2), which shapes text with Apple's own
+engine. Everything was corrected and underlined as in the others. That was
+looking at one screenshot, not the checks above.
 
 ## Size and speed
 
@@ -250,19 +393,15 @@ about 15% from one run to the next.
 
 | | WOFF2 | whole text at once | one word at a time |
 |---|---|---|---|
-| Inter Regular | 140,944 bytes | 0.38 µs/word | 0.71 µs/word |
-| the 661 pairs before the generated ones | 177,040 bytes | 1.70 µs/word | 2.04 µs/word |
-| Self Spellcheck, 1,000 pairs | 186,732 bytes | 1.69 µs/word | 2.14 µs/word |
+| Inter Regular | 140,944 bytes | 0.39 µs/word | 0.72 µs/word |
+| the 1,000-pair list and its layout | 186,732 bytes | 1.69 µs/word | 2.14 µs/word |
+| Self Spellcheck, 5,000 pairs | 218,632 bytes | 1.28 µs/word | 1.73 µs/word |
 
-The list costs 46KB and takes about eleven seconds to build. Shaping is three
-to four times slower than Inter, which is still about two microseconds a word,
-and the typing numbers above are where that would show if it mattered. Going
-from 661 pairs to 1,000 added 10KB and five seconds of build, and no shaping
-time I can measure.
-
-All the word rules are in one lookup and get tried in order, two rules a word.
-I tried one lookup per first letter. It built faster, came out 20% larger and
-shaped slower, so I put it back.
+The list costs 78KB and takes five seconds to build. Shaping is two and a
+half to three times slower than Inter, which is still under two microseconds
+a word, and the typing numbers above are where that would show if it
+mattered. It is faster than the 1,000-pair font was, because of the layout in
+"A long list".
 
 ## Where it goes wrong
 
@@ -276,21 +415,25 @@ shaped slower, so I put it back.
   splits at a coloured span.
 - With an Inter stylistic set or character variant on (`ss02`, `cv11`), words
   containing a swapped letter aren't corrected.
+- A typo with a capital is often left alone when the same typo in lowercase
+  is fixed. "The list" says why.
 - Some corrections are American: "reconize" shows "recognize", "rumers" shows
   "rumors".
 - The underline is part of the glyph, so it's the text colour and can't be
   styled.
-- Not tested: retail Safari, retail Firefox, Windows, Linux, phones, input
-  methods, and editors other than a `textarea` and plain page text.
+- Not tested: retail Safari and Firefox on a Mac, Windows, Linux, a real
+  phone, input methods, and editors other than a `textarea` and plain page
+  text.
 
 ## Layout
 
 ```
-data/    the list, the script that makes it, what it dropped, sources
+data/    the list, the script that makes it, what it dropped and kept by hand, sources
 vendor/  Inter 4.1 Regular, its license, where it came from
-font/    rules, word boundaries, underlined glyphs, merge into Inter, build
+font/    rules, word boundaries, added glyphs, merge into Inter, build
 test/    harfbuzz shaping tests, font file tests, browser checks
-bench/   false corrections, coverage, half-typed words, speed, typing latency
+bench/   false corrections, coverage, misses by cause, consistency, half-typed words,
+         speed, typing latency
 demo/    the page
 ```
 
@@ -298,15 +441,17 @@ demo/    the page
 
 ```sh
 uv run font/build.py          # writes build/
-uv run pytest                 # 7,327 tests, about 40 seconds
+uv run pytest                 # 24,274 tests, about 45 seconds
 npm install
 npx playwright-core install firefox webkit   # chrome is the one you have
 node test/browsers.mjs
 
-uv run data/fetch.py          # ~930MB into sources/
-uv run data/make_list.py      # rewrites data/misspellings.csv
+uv run data/fetch.py          # ~1.1GB into sources/
+uv run data/make_list.py      # rewrites data/misspellings.csv, about a minute
 uv run bench/false_corrections.py
 uv run bench/coverage.py
+uv run bench/missed.py
+uv run bench/consistency.py
 uv run bench/half_typed.py
 uv run bench/speed.py
 node bench/typing.mjs
@@ -321,7 +466,7 @@ this builds. The license declares no Reserved Font Name, but "Inter" is a
 trademark of rsms, so the family is named Self Spellcheck. Inter's copyright
 notice and license stay in the font.
 
-Two thirds of the word list is derived from Apache OpenOffice, under the
+657 pairs of the word list are derived from Apache OpenOffice, under the
 Apache License 2.0. The rest is generated here and ranked with counts from
 the GitHub Typo Corpus (Hagiwara and Mita, 2019); `data/SOURCES.md` has my
 reading of its terms. `build/` gets `OFL.txt` and `APACHE-2.0.txt`, and both should go wherever the
