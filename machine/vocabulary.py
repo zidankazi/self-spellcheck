@@ -25,7 +25,7 @@ from pathlib import Path
 from slips import corrections, fits
 
 HERE = Path(__file__).resolve().parent
-COUNT = 8000
+COUNT = 5000
 CAPITAL_ONLY = "is a name", "is short and capitalised"
 
 
@@ -66,6 +66,8 @@ def dictionaries():
 def choose(count, common, english, starts, names, elsewhere):
     # the words, and {slip: why it is protected}
     words = common[:count]
+    # a word of the font is typed whatever wikipedia makes of it: "debugg"
+    starts = {w[:n]: w for w in words for n in range(2, len(w))} | starts
 
     def why(typed):
         if typed in english:

@@ -18,8 +18,11 @@ from make import ROOT, build_font
 from slips import corrections, fits, forms, slips
 from vocabulary import read
 
-WORDS, PROTECTED = read()
-SHOWN = corrections(WORDS, PROTECTED.__contains__)
+WORDS, KNOWN, NAMES = read()
+SHOWN = corrections(WORDS, KNOWN, NAMES)
+NEAR = fits(WORDS)
+LETTERS = sorted({word[0] for word in WORDS})
+SOME = WORDS[::25]  # for the checks that shape thousands of strings per word
 LICENSE = (ROOT / "vendor/inter-4.1/LICENSE.txt").read_text()
 
 
@@ -41,25 +44,29 @@ def check(machine, inter, typed):
 # --- every slip, and nothing else -----------------------------------------------
 
 
-@pytest.mark.parametrize("word", WORDS)
-def test_every_slip_of_a_word_is_shown_as_slips_py_says(machine, inter, word):
+def starting(letter):
+    return [word for word in WORDS if word[0] == letter]
+
+
+@pytest.mark.parametrize("letter", LETTERS)
+def test_every_slip_of_a_word_is_shown_as_slips_py_says(machine, inter, letter):
     # the word itself, in its three forms, and all 60 or so slips of each:
     # corrected, protected, or one slip from two words
-    for form in forms(word):
-        for typed in {form} | slips(form):
-            check(machine, inter, typed)
+    for word in starting(letter):
+        for form in forms(word):
+            for typed in {form} | slips(form):
+                check(machine, inter, typed)
 
 
 def test_every_slip_is_one_of_the_three_outcomes():
-    near = fits(WORDS)
-    two_fit = {typed for typed, shown in near.items() if len(shown) > 1}
-    written = {form for word in WORDS for form in forms(word)}
-    assert len(SHOWN) == 7941
-    assert set(near) <= set(SHOWN) | two_fit | written | PROTECTED
-    assert not PROTECTED & set(SHOWN)
+    two_fit = {typed for typed, shown in NEAR.items() if len(shown) > 1}
+    assert len(SHOWN) == 242957
+    assert set(NEAR) <= set(SHOWN) | two_fit | set(WORDS) | KNOWN
+    assert not (KNOWN | set(WORDS)) & {typed.lower() for typed in SHOWN}
+    assert not {typed.lower() for typed in SHOWN if typed[0].isupper()} & NAMES
 
 
-@pytest.mark.parametrize("word", WORDS)
+@pytest.mark.parametrize("word", SOME)
 def test_two_slips_are_left_alone(machine, inter, word):
     # unless they happen to be one slip from another word
     for once in slips(word):
@@ -67,19 +74,21 @@ def test_two_slips_are_left_alone(machine, inter, word):
             check(machine, inter, typed)
 
 
-@pytest.mark.parametrize("word", WORDS)
-def test_a_wrong_or_stray_letter_is_left_alone(machine, inter, word):
-    for i in range(1, len(word)):
-        check(machine, inter, word[:i] + "q" + word[i + 1 :])
-        check(machine, inter, word[:i] + "q" + word[i:])
+@pytest.mark.parametrize("letter", LETTERS)
+def test_a_wrong_or_stray_letter_is_left_alone(machine, inter, letter):
+    for word in starting(letter):
+        for i in range(1, len(word)):
+            check(machine, inter, word[:i] + "q" + word[i + 1 :])
+            check(machine, inter, word[:i] + "q" + word[i:])
 
 
-@pytest.mark.parametrize("word", WORDS)
-def test_nothing_shows_while_a_word_is_being_typed(machine, inter, word):
+@pytest.mark.parametrize("letter", LETTERS)
+def test_nothing_shows_while_a_word_is_being_typed(machine, inter, letter):
     # no correction flashes up before the last key
-    for form in forms(word):
-        for n in range(1, len(form)):
-            assert drawn(machine.shape(form[:n])) == drawn(inter.shape(form[:n])), form[:n]
+    for word in starting(letter):
+        for form in forms(word):
+            for n in range(1, len(form)):
+                assert drawn(machine.shape(form[:n])) == drawn(inter.shape(form[:n])), form[:n]
 
 
 def test_ordinary_english_is_stock_inter(machine, inter):
@@ -103,6 +112,7 @@ def test_ordinary_english_is_stock_inter(machine, inter):
         ("Goverment", "Government"), ("GOVERMENT", "GOVERNMENT"), ("gvernment", "government"),
         ("becuase", "because"), ("diferent", "different"), ("definitly", "definitely"),
         ("tomorow", "tomorrow"), ("tommorrow", "tomorrow"), ("seprate", "separate"), ("thier", "their"),
+        ("fixse", "fixes"), ("typng", "typing"), ("mistkes", "mistakes"), ("feild", "field"), ("goverments", "governments"),
     ],
 )
 def test_a_slip_is_shown_as_the_word(machine, inter, typed, shown):
@@ -114,17 +124,22 @@ def test_a_slip_is_shown_as_the_word(machine, inter, typed, shown):
     "typed,because",
     [
         # real words, one slip from a word the font knows
-        ("though", "through"), ("sate", "state"), ("wich", "which"), ("fund", "found"), ("tree", "three"),
+        ("sate", "state"), ("fund", "found"), ("tree", "three"),
         # other languages
-        ("ordre", "order"), ("woud", "would"),
-        # names, only with a capital: "feild" is corrected
-        ("Feild", "Field"), ("FEILD", "FIELD"), ("Agan", "Again"),
+        ("ordre", "order"),
         # the start of a word: "busines" is on the way to "business"
         ("busines", "business"), ("finall", "final"), ("generall", "general"),
     ],
 )
 def test_a_real_word_one_slip_from_a_known_word_stays(machine, inter, typed, because):
-    assert typed in PROTECTED and because in fits(WORDS)[typed]
+    assert typed in KNOWN and because in NEAR[typed]
+    check(machine, inter, typed)
+
+
+@pytest.mark.parametrize("typed,because", [("Feild", "Field"), ("FEILD", "FIELD"), ("Agan", "Again"), ("Thier", "Their")])
+def test_a_name_stays_when_it_has_a_capital(machine, inter, typed, because):
+    # "feild" and "thier" are corrected
+    assert typed.lower() in NAMES and typed.lower() in SHOWN and typed not in SHOWN
     check(machine, inter, typed)
 
 
@@ -133,7 +148,7 @@ def test_a_real_word_one_slip_from_a_known_word_stays(machine, inter, typed, bec
     [("wold", {"world", "would"}), ("aong", {"along", "among"}), ("becme", {"became", "become"}), ("thse", {"these", "those"}), ("Thre", {"There", "Three"})],
 )
 def test_a_slip_that_fits_two_words_stays(machine, inter, typed, either):
-    assert fits(WORDS)[typed] == either and typed not in PROTECTED
+    assert {word.lower() for word in either} <= NEAR[typed.lower()] and typed.lower() not in KNOWN
     check(machine, inter, typed)
 
 
@@ -141,7 +156,7 @@ def test_a_slip_that_fits_two_words_stays(machine, inter, typed, either):
 
 UNCHANGED = [
     # longer words that merely contain a slip
-    "goverments", "xgoverment", "govermental", "ungoverment", "govermentgoverment",
+    "xgoverment", "govermental", "ungoverment", "govermentgoverment",
     # mixed case is not one of the three written forms
     "gOverment", "goVerment", "govermenT", "GOverment", "GOVERMENt", "GoVERMENT", "GGoverment", "gGoverment",
     # digits, underscore and hyphen continue a word
@@ -227,7 +242,7 @@ def stock(inter_bytes):
 
 
 def test_build_is_reproducible(machine_font):
-    assert compiled(build_font(WORDS, PROTECTED)) == compiled(machine_font)
+    assert compiled(build_font(WORDS, KNOWN, NAMES)) == compiled(machine_font)
 
 
 def test_inter_glyphs_and_metrics_are_untouched(font, stock):

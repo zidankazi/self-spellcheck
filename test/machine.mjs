@@ -27,15 +27,16 @@ const CORRECTED = [
   ['(goverment)', '(government)'], ['"goverment"', '"government"'], ['“goverment”', '“government”'],
   ['goverment—goverment', 'government—government'], ["goverment's", "government's"], ['(GOVERMENT)', '(GOVERNMENT)'],
   ['The goverment said thier report was diferent.', 'The government said their report was different.'],
+  ['a font that fixse your typng mistkes', 'a font that fixes your typing mistakes'],
 ]
 const UNCHANGED = [
-  'government', 'Government', 'GOVERNMENT', 'goverments', 'xgoverment', 'govermental', 'gOverment', 'GOverment', 'GOVERment',
+  'government', 'Government', 'GOVERNMENT', 'xgoverment', 'govermental', 'gOverment', 'GOverment', 'GOVERment',
   'goverment2', '2goverment', 'goverment_', 'self-goverment', 'goverment-', 'govermenté', 'égoverment', 'goverment\u0301',
   "l'goverment", 'l’goverment', 'www.goverment.com', 'path/goverment', 'govermnet', 'govirnment', 'governmen',
   'though', 'sate', 'ordre', 'Feild', 'FEILD', 'busines', 'wold', 'aong', 'becme', 'NASA', 'iPhone', "O'Brien",
   'The quick brown fox jumps over the lazy dog.', 'AVATAR To: Wolf (A-B) 10:30 -> 3 x 4',
 ]
-const TYPED = ['goverment', 'governent', 'thier', 'tommorrow', 'tomorow ok', 'governments', 'GOVERMENT', 'Diferent', 'becuase teh', 'governmetn']
+const TYPED = ['a font that fixse your typng mistkes', 'goverment', 'governent', 'thier', 'tommorrow', 'tomorow ok', 'governments', 'GOVERMENT', 'Diferent', 'becuase teh', 'governmetn']
 // things a page can do to the text. reported, not asserted: [name, html, expected html, css]
 const PROBES = [
   ['corrects with letter-spacing', 'thier', 'their', 'letter-spacing: 2px'],
@@ -207,8 +208,8 @@ async function checkTyping(context, check, note, name) {
 
   await start('goverment thier')
   await caret(9)
-  await page.keyboard.type('s')
-  check('"goverments thier": only the second word stays corrected', await shows('goverments their_'))
+  await page.keyboard.type('x')
+  check('"govermentx thier": only the second word stays corrected', await shows('govermentx their_'))
 
   await start('goverment')
   await page.keyboard.press('Shift+ArrowLeft')
@@ -228,7 +229,7 @@ async function checkTyping(context, check, note, name) {
 
   await page.addStyleTag({ content: 'textarea { caret-color: auto }' })
   await page.focus('#field')
-  await start('The goverment said thier report was diferent, becuase tomorow never comes. Though not in Feild.')
+  await start('a font that fixse your typng mistkes. The goverment said thier report was diferent, becuase tomorow never comes. Though not in Feild.')
   const box = await page.locator('body').boundingBox()
   await page.screenshot({ path: join(SHOTS, `machine-${name}.png`), clip: { x: box.x - 24, y: 0, width: box.width + 48, height: 320 } })
 }
