@@ -20,10 +20,23 @@ Apache 2.0 lets the pairs be redistributed inside an OFL font as long as the
 license and the notice above travel with it. `font/build.py` puts
 `APACHE-2.0.txt` in `build/` next to `OFL.txt`.
 
-The other 340 pairs are not taken from anywhere. `make_list.py` treats every
-single slip of a common English word (two letters swapped, a letter dropped,
-doubled or mistyped) as a candidate, and uses the GitHub Typo Corpus only to
-count how many repositories fixed each one. The next section is why.
+The other 4,340 pairs are not taken from anywhere. `make_list.py` writes them:
+
+- 2,868 are strings one or two slips away from a dictionary word (two letters
+  swapped, a letter dropped, doubled or mistyped). The GitHub Typo Corpus is
+  only used to count how many repositories fixed each one. The next section
+  is why.
+- 201 are one of those, or one of OpenOffice's, with the word's ending
+  changed.
+- 1,251 are the simple slips of the 100 words of five letters or more that
+  Wikipedia uses most.
+- 18 are contractions from SCOWL with the apostrophe taken out, and 2 more
+  are in `include.csv`.
+
+One rule in that script looks at the corpus for more than a count: a typo
+fixed in ten repositories or more, nine in ten of them to the same word, is
+kept even when it could be a slip of another word. That is still a count,
+of how often each candidate correction was chosen.
 
 ## The GitHub Typo Corpus, and what its terms say
 
@@ -100,21 +113,33 @@ is where the words come from: under 1 the corpus contributes counts.
 | US Census 2010 surnames, as republished by FiveThirtyEight | https://github.com/fivethirtyeight/data at `4c1ff5e`, `most-common-name/surnames.csv` | CC BY 4.0; the census data is public domain |
 | First names | https://github.com/dominictarr/random-name at `468ae50`, `first-names.txt` | MIT |
 | Hunspell dictionaries for Spanish, French, German, Italian, Portuguese and Dutch | https://github.com/wooorm/dictionaries at `8cfea40` | es GPL-3.0/LGPL-3.0/MPL-1.1, fr MPL-2.0, de GPL-2.0/GPL-3.0, it GPL-3.0, pt LGPL-3.0/MPL-2.0, nl BSD-3-Clause/CC BY 3.0 |
-| English Wikipedia, 20231101 dump, shard 19 of 41: word frequencies | https://huggingface.co/datasets/wikimedia/wikipedia at `b04c8d1` | CC BY-SA 3.0 and GFDL |
+| English Wikipedia, 20231101 dump, shards 19 to 22 of 41: word frequencies, and every spelling in them | https://huggingface.co/datasets/wikimedia/wikipedia at `b04c8d1` | CC BY-SA 3.0 and GFDL |
 
-These decide which OpenOffice pairs are removed. No word from them is added
-to the list, so their terms don't reach the font.
+These decide which pairs are removed, how the generated ones are ranked, and
+which 100 words get their simple slips. The slips are made by a rule from
+common English words, and SCOWL and Wikipedia only say which words are
+common. No typo is taken from any of them, so their terms don't reach the
+font.
 
 ## Used to measure, not included
 
 | What | Where | License |
 |---|---|---|
-| English Wikipedia shards 19 to 22 of 41: false corrections, half-typed words | as above | CC BY-SA 3.0 and GFDL |
+| English Wikipedia shard 23 of 41: false corrections, half-typed words | as above | CC BY-SA 3.0 and GFDL |
+| Wikipedia's list of common misspellings, for machines: coverage of ordinary misspellings | https://en.wikipedia.org/wiki/Wikipedia:Lists_of_common_misspellings/For_machines at revision 1199637275 | CC BY-SA 4.0 and GFDL |
 | GitHub Typo Corpus, the half of its repositories that no word was ranked on: coverage | as above | as above |
+
+Wikipedia's list is share-alike, which is why it is not a source of words.
+Measuring with it is a different thing: `fetch.py` downloads it, a script
+counts how many of its entries the font corrects, and nothing from it is
+copied into the repository or the font. I looked at one half of the list
+(by a hash of each entry) while deciding how to rank candidates, as a
+number and not entry by entry, and `bench/coverage.py` reports on the other
+half. No pair was added because it is on that list.
 
 ## Considered and not used
 
 - Wikipedia's lists of common misspellings, and the lists built on them
-  (codespell, typos, misspell): CC BY-SA at the root, which doesn't fit an
-  OFL font.
+  (codespell, typos, misspell), as a source of words: CC BY-SA at the root,
+  which doesn't fit an OFL font.
 - Birkbeck, Holbrook, Aspell and Norvig's error lists: no clear license.
