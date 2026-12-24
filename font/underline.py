@@ -1,152 +1,97 @@
-"""Underlined copies of letters, positioned exactly like the originals.
-
-A corrected word is displayed with glyphs named `<letter>.spell`. Each is a
-composite of the original letter (so its outline and hinting are reused) and
-one shared bar glyph stretched to the letter's advance width. The copies are
-then added wherever the original appears in GPOS and GDEF, so kerning and
-mark attachment inside a corrected word match stock Inter.
-"""
-
-from __future__ import annotations
+# underlined copies of letters, for words the font has corrected.
+#
+# each copy is a composite: the original letter (so its outline and hinting
+# are reused) plus one shared bar stretched to the letter's advance width.
 
 import copy
-from dataclasses import dataclass
 
 from fontTools.pens.ttGlyphPen import TTGlyphPen
-from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import _g_l_y_f
 
-BAR_GLYPH = "_spell.bar"
-BAR_UNIT = 4096  # bar glyph width; always scaled down, so the scale fits F2Dot14
+# font units, 2048 to the em
+TOP = -210
+THICKNESS = 70
+OVERLAP = 12  # the bar reaches this far past the letter so neighbours join up
+
+BAR = "_spell.bar"
+BAR_WIDTH = 4096  # only ever scaled down. a component scale has to stay under 2.
 
 
-@dataclass(frozen=True)
-class Underline:
-    """Underline geometry in font units (Inter has 2048 units per em)."""
-
-    top: int = -210
-    thickness: int = 70
-    overlap: int = 12  # how far the bar reaches past each side of the letter
+def add_glyph(font, name, glyph, advance):
+    font["glyf"][name] = glyph
+    font.setGlyphOrder(font.getGlyphOrder())  # drops the cached name -> id map
+    glyph.recalcBounds(font["glyf"])
+    font["hmtx"][name] = (advance, glyph.xMin)
 
 
-def add_underlined_variants(font: TTFont, variants: dict[str, str], style: Underline) -> None:
-    """Add `variants` (new glyph name -> base glyph name) to the font."""
-    glyf, hmtx = font["glyf"], font["hmtx"]
-    order = font.getGlyphOrder()
-
+def add_underlined(font, copies):
     pen = TTGlyphPen(None)
-    bottom = style.top - style.thickness
-    pen.moveTo((0, bottom))  # clockwise, like every other outer contour
-    pen.lineTo((0, style.top))
-    pen.lineTo((BAR_UNIT, style.top))
-    pen.lineTo((BAR_UNIT, bottom))
+    pen.moveTo((0, TOP - THICKNESS))  # clockwise, like inter's outer contours
+    pen.lineTo((0, TOP))
+    pen.lineTo((BAR_WIDTH, TOP))
+    pen.lineTo((BAR_WIDTH, TOP - THICKNESS))
     pen.closePath()
-    _add_glyph(font, BAR_GLYPH, pen.glyph(), BAR_UNIT)
+    add_glyph(font, BAR, pen.glyph(), BAR_WIDTH)
 
-    glyph_set = font.getGlyphSet()
-    for name in sorted(variants, key=lambda n: order.index(variants[n])):
-        base = variants[name]
-        advance = hmtx[base][0]
-        stretch = (advance + 2 * style.overlap) / BAR_UNIT
-        pen = TTGlyphPen(glyph_set)
-        pen.addComponent(base, (1, 0, 0, 1, 0, 0))
-        pen.addComponent(BAR_GLYPH, (stretch, 0, 0, 1, -style.overlap, 0))
+    order = font.getGlyphOrder()
+    copies = dict(sorted(copies.items(), key=lambda item: order.index(item[1])))
+    for name, original in copies.items():
+        advance = font["hmtx"][original][0]
+        pen = TTGlyphPen(font.getGlyphSet())
+        pen.addComponent(original, (1, 0, 0, 1, 0, 0))
+        pen.addComponent(BAR, ((advance + 2 * OVERLAP) / BAR_WIDTH, 0, 0, 1, -OVERLAP, 0))
         glyph = pen.glyph()
         glyph.components[0].flags |= _g_l_y_f.USE_MY_METRICS | _g_l_y_f.OVERLAP_COMPOUND
-        _add_glyph(font, name, glyph, advance)
+        add_glyph(font, name, glyph, advance)
 
-    _clone_in_gdef(font, variants)
-    _clone_in_gpos(font, variants)
-
-
-def _add_glyph(font: TTFont, name: str, glyph, advance: int) -> None:
-    if name in font.getGlyphOrder():
-        raise ValueError(f"glyph {name!r} already exists")
-    glyf = font["glyf"]
-    glyf[name] = glyph
-    order = font.getGlyphOrder()
-    if name not in order:
-        order.append(name)
-    font.setGlyphOrder(order)  # also drops the cached name -> ID map
-    glyph.recalcBounds(glyf)
-    font["hmtx"][name] = (advance, getattr(glyph, "xMin", 0))
+    classes = font["GDEF"].table.GlyphClassDef.classDefs
+    for name, original in copies.items():
+        if original in classes:  # inter leaves a few letters, like j, unclassed
+            classes[name] = classes[original]
+    position_like_originals(font, copies)
 
 
-def _clone_in_gdef(font: TTFont, variants: dict[str, str]) -> None:
-    if "GDEF" not in font:
-        return
-    class_def = font["GDEF"].table.GlyphClassDef
-    if class_def is None:
-        return
-    for name, base in variants.items():
-        if base in class_def.classDefs:
-            class_def.classDefs[name] = class_def.classDefs[base]
-
-
-def _clone_in_gpos(font: TTFont, variants: dict[str, str]) -> None:
-    """Give each variant every positioning rule its base glyph has.
-
-    New glyphs have the highest glyph IDs, so appending them (in glyph
-    order) keeps Coverage tables and the arrays indexed by them sorted.
-    """
-    if "GPOS" not in font:
-        return
-    order = font.getGlyphOrder()
-    clones = sorted(variants.items(), key=lambda item: order.index(item[0]))
-
+def position_like_originals(font, copies):
+    # give each copy every gpos rule its original has, so kerning and accent
+    # placement in a corrected word match stock inter. the copies have the
+    # highest glyph ids, so appending keeps coverage tables and the arrays
+    # that run parallel to them sorted.
     for lookup in font["GPOS"].table.LookupList.Lookup:
         for subtable in lookup.SubTable:
             subtable = getattr(subtable, "ExtSubTable", subtable)
             kind = type(subtable).__name__
 
-            if kind == "SinglePos":
-                glyphs = subtable.Coverage.glyphs
-                for name, base in clones:
-                    if base in glyphs:
-                        if subtable.Format == 2:
-                            subtable.Value.append(copy.deepcopy(subtable.Value[glyphs.index(base)]))
-                        glyphs.append(name)
+            if kind == "SinglePos":  # one shared value (format 1)
+                covered = subtable.Coverage.glyphs
+                covered += [name for name, original in copies.items() if original in covered]
 
-            elif kind == "PairPos" and subtable.Format == 1:
+            elif kind == "PairPos" and subtable.Format == 1:  # glyph pairs
                 for pair_set in subtable.PairSet:
-                    records = pair_set.PairValueRecord
-                    by_second = {record.SecondGlyph: record for record in records}
-                    for name, base in clones:
-                        if base in by_second:
-                            record = copy.deepcopy(by_second[base])
+                    seconds = {record.SecondGlyph: record for record in pair_set.PairValueRecord}
+                    for name, original in copies.items():
+                        if original in seconds:
+                            record = copy.deepcopy(seconds[original])
                             record.SecondGlyph = name
-                            records.append(record)
-                glyphs = subtable.Coverage.glyphs
-                for name, base in clones:
-                    if base in glyphs:
-                        subtable.PairSet.append(copy.deepcopy(subtable.PairSet[glyphs.index(base)]))
-                        glyphs.append(name)
+                            pair_set.PairValueRecord.append(record)
+                firsts = subtable.Coverage.glyphs
+                for name, original in copies.items():
+                    if original in firsts:
+                        subtable.PairSet.append(copy.deepcopy(subtable.PairSet[firsts.index(original)]))
+                        firsts.append(name)
 
-            elif kind == "PairPos" and subtable.Format == 2:
-                glyphs = subtable.Coverage.glyphs
-                for name, base in clones:
-                    if base in glyphs:
-                        glyphs.append(name)
-                    for class_def in (subtable.ClassDef1, subtable.ClassDef2):
-                        if base in class_def.classDefs:
-                            class_def.classDefs[name] = class_def.classDefs[base]
+            elif kind == "PairPos":  # class pairs
+                covered = subtable.Coverage.glyphs
+                for name, original in copies.items():
+                    if original in covered:
+                        covered.append(name)
+                    for classes in (subtable.ClassDef1.classDefs, subtable.ClassDef2.classDefs):
+                        if original in classes:
+                            classes[name] = classes[original]
 
-            elif kind == "MarkBasePos":
-                glyphs = subtable.BaseCoverage.glyphs
-                records = subtable.BaseArray.BaseRecord
-                for name, base in clones:
-                    if base in glyphs:
-                        records.append(copy.deepcopy(records[glyphs.index(base)]))
-                        glyphs.append(name)
-
-            elif kind in ("MarkMarkPos", "CursivePos", "MarkLigPos"):
-                coverages = [
-                    getattr(subtable, attr).glyphs
-                    for attr in ("Mark1Coverage", "Mark2Coverage", "Coverage", "MarkCoverage", "LigatureCoverage")
-                    if getattr(subtable, attr, None) is not None
-                ]
-                if any(base in glyphs for glyphs in coverages for base in variants.values()):
-                    raise NotImplementedError(f"{kind} involves a letter that needs an underlined variant")
-
-            else:
-                raise NotImplementedError(f"GPOS subtable {kind} format {getattr(subtable, 'Format', '?')}")
+            elif kind == "MarkBasePos":  # accents on a base letter
+                bases = subtable.BaseCoverage.glyphs
+                for name, original in copies.items():
+                    if original in bases:
+                        anchors = subtable.BaseArray.BaseRecord[bases.index(original)]
+                        subtable.BaseArray.BaseRecord.append(copy.deepcopy(anchors))
+                        bases.append(name)

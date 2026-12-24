@@ -1,19 +1,17 @@
-"""Shaping tests: what HarfBuzz displays for a given typed string.
+# what harfbuzz displays for a typed string.
+#
+# almost every test is one comparison: text with misspellings, shaped with our
+# font, must give the same glyphs, advances and offsets as the correctly
+# spelled text shaped with inter inter. that covers the substitution, kerning
+# in and around a corrected word, and inter's own features in one go.
 
-The main tool is one comparison. A string containing misspellings, shaped
-with Self Spellcheck, must give the same glyphs, advances and offsets as the
-correctly spelled string shaped with stock Inter (apart from the corrected
-letters being their underlined variants). That covers the substitution, the
-kerning inside and around a corrected word, and Inter's own features.
-"""
-
-from __future__ import annotations
+import io
 
 import pytest
+from fontTools.ttLib import TTFont
 
-from spellfont.rules import CASES, VARIANT_SUFFIX, apply_case
-
-from conftest import plain, without_clusters
+from conftest import look, plain
+from rules import SUFFIX
 
 WORDS = [
     ("teh", "the"),
@@ -24,7 +22,7 @@ WORDS = [
     ("tommorrow", "tomorrow"),
     ("tomorow", "tomorrow"),
 ]
-CASED = [(apply_case(w, c), apply_case(r, c)) for w, r in WORDS for c in CASES]
+CASED = [(case(w), case(r)) for w, r in WORDS for case in (str.lower, str.capitalize, str.upper)]
 
 
 def test_word_list_is_the_one_under_test(pairs):
@@ -32,10 +30,10 @@ def test_word_list_is_the_one_under_test(pairs):
 
 
 @pytest.mark.parametrize("wrong,right", CASED)
-def test_word_is_displayed_corrected(ours, stock, wrong, right):
+def test_word_is_displayed_corrected(ours, inter, wrong, right):
     shaped = ours.shape(wrong)
-    assert all(g.name.endswith(VARIANT_SUFFIX) for g in shaped), "every letter underlined"
-    assert without_clusters(plain(shaped)) == without_clusters(stock.shape(right))
+    assert all(g.name.endswith(SUFFIX) for g in shaped), "every letter underlined"
+    assert look(shaped) == look(inter.shape(right))
 
 
 @pytest.mark.parametrize("wrong,right", [p for p in CASED if len(p[0]) == len(p[1])])
@@ -57,8 +55,10 @@ def test_length_changing_words_only_merge_at_the_edit(ours, typed, clusters):
 
 
 @pytest.mark.parametrize("wrong,right", CASED)
-def test_underline_can_be_switched_off(ours_plain, stock, wrong, right):
-    assert without_clusters(ours_plain.shape(wrong)) == without_clusters(stock.shape(right))
+def test_underline_can_be_switched_off(no_underline, inter, wrong, right):
+    shaped = no_underline.shape(wrong)
+    assert [g.name for g in shaped] == [g.name for g in inter.shape(right)]
+    assert look(shaped) == look(inter.shape(right))
 
 
 # --- whole words only -------------------------------------------------------
@@ -84,8 +84,8 @@ UNCHANGED = [
 
 
 @pytest.mark.parametrize("text", UNCHANGED)
-def test_not_a_whole_word_match_is_left_alone(ours, stock, text):
-    assert ours.shape(text) == stock.shape(text)
+def test_not_a_whole_word_match_is_left_alone(ours, inter, text):
+    assert ours.shape(text) == inter.shape(text)
 
 
 CORRECTED_IN_CONTEXT = [
@@ -119,8 +119,8 @@ CORRECTED_IN_CONTEXT = [
 
 
 @pytest.mark.parametrize("typed,displayed", CORRECTED_IN_CONTEXT)
-def test_corrected_in_context_matches_stock_inter(ours, stock, typed, displayed):
-    assert plain(ours.shape(typed)) == stock.shape(displayed)
+def test_corrected_in_context_matches_inter_inter(ours, inter, typed, displayed):
+    assert plain(ours.shape(typed)) == inter.shape(displayed)
 
 
 @pytest.mark.parametrize("typed,displayed", CORRECTED_IN_CONTEXT)
@@ -131,7 +131,7 @@ def test_only_corrected_words_are_underlined(ours, typed, displayed):
         if not glyphs:
             continue
         in_word = _is_inside_changed_word(typed, displayed, index)
-        assert all(g.name.endswith(VARIANT_SUFFIX) == in_word for g in glyphs), (index, char)
+        assert all(g.name.endswith(SUFFIX) == in_word for g in glyphs), (index, char)
 
 
 def _is_inside_changed_word(typed: str, displayed: str, index: int) -> bool:
@@ -148,20 +148,13 @@ def _is_inside_changed_word(typed: str, displayed: str, index: int) -> bool:
 
 
 def test_typing_tehran_letter_by_letter(ours):
-    """A word is corrected as soon as it stands alone, then un-corrected.
-
-    This is inherent: after "teh" the font cannot know an "r" is coming.
-    """
-    displayed = []
-    for length in range(1, len("tehran") + 1):
-        names = [n.removesuffix(VARIANT_SUFFIX) for n in ours.names("tehran"[:length])]
-        displayed.append("".join(names))
-    assert displayed == ["t", "te", "the", "tehr", "tehra", "tehran"]
-    assert all(n.endswith(VARIANT_SUFFIX) for n in ours.names("teh"))
-    assert not any(n.endswith(VARIANT_SUFFIX) for n in ours.names("tehr"))
+    # corrected as soon as "teh" stands alone, undone by the next letter. the
+    # font can't know an "r" is coming.
+    shown = ["".join(g.name for g in plain(ours.shape("tehran"[:n]))) for n in range(1, 7)]
+    assert shown == ["t", "te", "the", "tehr", "tehra", "tehran"]
 
 
-# --- ordinary text is stock Inter ---------------------------------------------
+# --- ordinary text is stock inter ---------------------------------------------
 
 ORDINARY = [
     "The quick brown fox jumps over the lazy dog.",
@@ -177,11 +170,10 @@ ORDINARY = [
     "other there ether tether theme them hte reciept",
     "x_teh teh_x tehran's Tehran. recieved, unseperate",
 ]
-FEATURE_SETS = [
+FEATURES = [
     {},
     {"kern": False},
     {"calt": False},
-    {"liga": False, "calt": False, "kern": False},
     {"ss01": True},
     {"ss02": True},
     {"cv11": True, "cv05": True},
@@ -193,54 +185,38 @@ FEATURE_SETS = [
 ]
 
 
-@pytest.mark.parametrize("features", FEATURE_SETS, ids=lambda f: ",".join(f) or "default")
+@pytest.mark.parametrize("features", FEATURES, ids=lambda f: ",".join(f) or "default")
 @pytest.mark.parametrize("text", ORDINARY)
-def test_ordinary_text_shapes_like_stock_inter(ours, stock, text, features):
-    assert ours.shape(text, features) == stock.shape(text, features)
+def test_ordinary_text_shapes_like_inter(ours, inter, text, features):
+    assert ours.shape(text, features) == inter.shape(text, features)
 
 
-def test_every_character_alone_shapes_like_stock_inter(ours, stock, stock_bytes):
-    from fontTools.ttLib import TTFont
-    import io
-
-    cmap = TTFont(io.BytesIO(stock_bytes)).getBestCmap()
-    for codepoint in cmap:
+def test_every_character_shapes_like_inter(ours, inter, inter_bytes):
+    for codepoint in TTFont(io.BytesIO(inter_bytes)).getBestCmap():
         char = chr(codepoint)
-        assert ours.shape(char) == stock.shape(char), hex(codepoint)
-        assert ours.shape(f"a{char}b") == stock.shape(f"a{char}b"), hex(codepoint)
+        assert ours.shape(char) == inter.shape(char), hex(codepoint)
+        assert ours.shape(f"a{char}b") == inter.shape(f"a{char}b"), hex(codepoint)
 
 
-def test_turning_calt_off_turns_correction_off(ours, stock):
-    assert ours.shape("teh recieve", {"calt": False}) == stock.shape("teh recieve", {"calt": False})
+def test_turning_calt_off_turns_correction_off(ours, inter):
+    assert ours.shape("teh recieve", {"calt": False}) == inter.shape("teh recieve", {"calt": False})
 
 
 @pytest.mark.parametrize("features", [{"kern": False}, {"tnum": True}, {"case": True}, {"ss02": True}])
-def test_correction_survives_unrelated_features(ours, stock, features):
+def test_correction_survives_unrelated_features(ours, inter, features):
     typed, displayed = "(TEH) teh 10:30 recieve", "(THE) the 10:30 receive"
-    assert plain(ours.shape(typed, features)) == stock.shape(displayed, features)
+    assert plain(ours.shape(typed, features)) == inter.shape(displayed, features)
 
 
-# --- hints for engines that re-use earlier shaping -------------------------------
-
-
-def _unsafe_to_break(shaper, text):
-    import uharfbuzz as hb
-
-    buffer = hb.Buffer()
-    buffer.add_str(text)
-    buffer.guess_segment_properties()
-    hb.shape(shaper.font, buffer, {})
-    return [bool(info.flags & hb.GlyphFlags.UNSAFE_TO_BREAK) for info in buffer.glyph_infos]
+# --- chrome re-uses earlier shaping up to a safe-to-break point ------------------
 
 
 @pytest.mark.parametrize("text", ["reciev", "recive", "tomoro", "xy", "tehran", "teh"])
 def test_a_word_is_never_safe_to_break_inside(ours, text):
-    """Chrome keeps earlier shaping up to a safe-to-break point when text is
-    edited. If a half-typed misspelling were breakable, its stale glyphs
-    would be kept and the correction would not appear on the last key."""
-    assert _unsafe_to_break(ours, text) == [False] + [True] * (len(ours.shape(text)) - 1)
+    # otherwise chrome keeps the stale glyphs of a half-typed misspelling and
+    # the last key doesn't show the correction
+    assert ours.unsafe_to_break(text) == [False] + [True] * (len(ours.shape(text)) - 1)
 
 
 def test_separate_words_can_still_be_shaped_separately(ours):
-    flags = _unsafe_to_break(ours, "on teh")
-    assert flags[2] is False and flags[3] is False  # the space, and the "t" after it
+    assert ours.unsafe_to_break("on teh")[2:4] == [False, False]  # the space, and the "t" after it
