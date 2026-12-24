@@ -129,7 +129,13 @@ def cuts(word):
     return {word} | one | {w[:i] + w[i + 1 :] for w in one for i in range(len(w))}
 
 
-def github_pairs(fixes, known, counts):
+def agreed(rights):
+    # fixed in ten repositories or more, nine in ten of them to the same word
+    (_, repos), *_ = rights.most_common()
+    return repos >= 10 and repos * 10 >= sum(rights.values()) * 9
+
+
+def github_pairs(fixes, known, words, counts):
     # (score, typo, correction), for every typo fixed in the half of the
     # corpus set aside for choosing. the correction has to be a dictionary
     # word, which keeps identifiers and project names out.
@@ -141,7 +147,10 @@ def github_pairs(fixes, known, counts):
         # four letters or more: on wikipedia most of the wrong corrections
         # came from three-letter typos, and "amd", "usd" and "tp" would be
         # more of the same. and not fixed to something else a fifth as often.
-        if len(typo) < 4 or right not in known or (others and others[0][1] * 5 >= repos):
+        if len(typo) < 4 or (others and others[0][1] * 5 >= repos):
+            continue
+        # a rarer word will do when people agree on it: "programmatically"
+        if right not in known and not (right in words and agreed(rights)):
             continue
         one_slip = right in slips(typo)
         # two slips ("succesfull", "extention") need a longer word and a second repository
@@ -241,7 +250,9 @@ def main(size=SIZE, everyday=EVERYDAY, settled=SETTLED, read=READ, out=DATA):
             return "is the end of its word"
         if typo in elsewhere or typo.removesuffix("s") in elsewhere:  # "ressources" is a french plural
             return "is a word in another language"
-        if rivals:
+        # "compatability" could be computability, and seventy-one
+        # repositories fixed it to compatibility and none to anything else
+        if rivals and not (source == "github" and agreed(fixes[typo])):
             return "could also be " + " ".join(rivals)
         # openoffice's are a word processor's list and stay. a generated one
         # that wikipedia spells this way is a name or a word from somewhere:
@@ -263,7 +274,7 @@ def main(size=SIZE, everyday=EVERYDAY, settled=SETTLED, read=READ, out=DATA):
     first += [(typo, right, "mine") for typo, right in MINE]
     # every contraction wikipedia uses, with its apostrophe left out
     first += [(word.replace("'", ""), word, "contraction") for word in sorted(contractions) if counts[word] >= 50]
-    scored = github_pairs(fixes, known, counts)
+    scored = github_pairs(fixes, known, words, counts)
     score_of = {typo: score for score, typo, _ in scored}
     ranked = [(score, typo, right, "github") for score, typo, right in scored]
     # a pair openoffice has and nobody on github fixed counts as fixed twice

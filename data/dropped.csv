@@ -139,7 +139,6 @@ bega,began,slip,is the start of began
 begaan,began,slip,is a word in another language
 begain,began,github,could also be begin
 begann,began,slip,is a word in another language
-beging,being,github,is a word in another language
 begn,began,slip,could also be begin begun
 behavior,behaviour,github,is a word
 behaviors,behavior,github,is a word
@@ -160,7 +159,6 @@ beng,being,slip,is a word in another language
 benig,being,slip,is the start of benign
 beside,besides,github,is a word
 besised,besides,github,could also be beside besieged blessed
-beting,being,github,could also be beating
 betwee,between,github,is the start of between
 betweenn,between,slip,is the start of betweenness
 beween,between,slip,is a word in another language
@@ -267,7 +265,6 @@ coluns,column,github,could also be clans clubs coins colon columns counts
 combinations,combination,github,is a word
 combing,combining,github,is a word
 commands,command,github,is a word
-commandx,command,github,could also be commands
 commen,common,github,is the start of comment
 commi,commit,ending,is the start of commit
 commited,committed,github,wikipedia has it 2 times
@@ -276,10 +273,8 @@ committe,committee,openoffice,is the start of committee
 commons,common,github,is a word
 commont,common,github,could also be comment
 communit,community,github,is the start of community
-compability,compatibility,github,could also be capability comparability computability
 compagnies,companies,github,is a word in another language
 compan,company,slip,is the start of company
-compatability,compatibility,github,could also be computability
 compatibile,compatible,github,is a word in another language
 compete,complete,github,is a word
 competed,completed,github,is a word
@@ -325,14 +320,11 @@ cont,count,github,is the start of control
 conta,contain,ending,is the start of contain
 contaed,contained,ending,could also be contacted counted donated
 containe,contain,ending,is the start of container
-containes,contains,github,could also be contained
-containg,containing,github,could also be coating contain container contains counting
 contains,contain,github,is a word
 containued,continued,github,could also be contained
 contant,constant,github,is a word in another language
 contants,constants,ending,is a word in another language
 contas,contains,ending,could also be contact contacts contest contrast counts
-contect,context,github,could also be contact contest
 contected,connected,github,could also be contacted contested contracted
 conten,content,github,is the start of content
 contens,contents,github,could also be contends
@@ -361,10 +353,8 @@ converage,coverage,github,could also be converge
 convering,converting,ending,could also be converging conversing
 convers,covers,ending,is the start of conversion
 converstion,conversion,github,could also be conversation
-convertion,conversion,github,could also be convection convention conversation converting
 convertions,conversions,github,could also be conventions conversations
 convetion,convention,github,could also be convection
-convience,convenience,github,could also be confidence conscience convene convince convinced convinces
 convient,convenient,github,could also be condiment confident convent convents
 coordinator,coordinator,github,is a word
 copie,copies,github,is the start of copies
@@ -492,7 +482,6 @@ diviation,deviation,github,could also be divination
 divvied,divided,github,is a word
 docker,docker,github,is a word
 documentations,documentation,github,is a word
-documention,documentation,github,could also be documenting
 doen,done,github,is a word in another language
 domai,domain,github,is the start of domain
 doman,domain,github,wikipedia has it 2 times
@@ -551,7 +540,6 @@ ensure,ensures,github,is a word
 enter,center,slip,is a word
 entires,entries,github,is a word
 entites,entities,github,is a word in another language
-environmen,environment,github,is the start of environment
 environment,environments,github,is a word
 environmental,environment,github,is a word
 environnement,environment,github,is a word in another language
@@ -615,8 +603,6 @@ expression,expressions,github,is a word
 expressions,expression,github,is a word
 extends,extend,github,is a word
 extensions,extension,github,is a word
-extention,extension,github,could also be detention extinction retention
-extentions,extensions,github,could also be detentions extinctions
 extrac,extract,github,is the start of extract
 extras,extra,github,is a word
 facilites,facilities,github,is a word in another language
@@ -825,7 +811,6 @@ ilms,films,slip,is the end of its word
 imaging,imagine,github,is a word
 immediat,immediate,ending,is the start of immediate
 implementes,implements,github,could also be implemented
-implemention,implementation,github,could also be implementing
 implementor,implementer,github,is a word
 implements,implement,github,is a word
 implented,implemented,github,could also be implanted
@@ -876,7 +861,6 @@ instructions,instruction,github,is a word
 instution,institution,github,could also be instruction
 insure,ensure,github,is a word
 inteligence,intelligence,github,Czech word
-intented,intended,github,could also be intent interned invented
 interactions,interaction,github,is a word
 interal,internal,ending,could also be integral interval
 interated,iterated,github,could also be integrated interacted
@@ -993,9 +977,7 @@ maching,matching,ending,could also be marching
 macines,machines,github,is a word in another language
 mail,email,ending,is a word
 mainta,maintain,ending,is the start of maintain
-maintaing,maintaining,github,could also be maintain maintains
 maintas,maintains,ending,could also be mains mantis
-majore,major,github,is the start of majored
 makes,make,github,is a word
 mames,names,github,is a word in another language
 man,mean,ending,is a word
@@ -1009,7 +991,6 @@ mannor,manner,github,could also be manor
 manu,many,github,is the start of manual
 manua,manual,ending,is the start of manual
 manuas,manuals,ending,is a word in another language
-manuel,manual,github,is a word in another language
 many,may,github,is a word
 marin,margin,github,is the start of marine
 markdown,markdown,github,is a word
@@ -1139,7 +1120,6 @@ officia,official,ending,is the start of official
 officialy,officially,github,wikipedia has it 2 times
 ollowing,following,slip,is the end of its word
 omen,women,slip,is a word
-ommited,omitted,github,could also be committed commuted summited
 ompany,company,slip,is the end of its word
 ompeted,competed,slip,is the end of its word
 once,one,github,is a word
@@ -1283,6 +1263,7 @@ processs,process,github,is a word in another language
 proection,protection,github,could also be projection
 profiler,profiles,github,is a word
 profissional,professional,github,is a word in another language
+programatically,programmatically,github,wikipedia has it 2 times
 programe,programme,ending,wikipedia has it 2 times
 programing,programming,github,is a word
 programm,program,github,is the start of programme
@@ -1302,7 +1283,6 @@ protocoll,protocol,github,Swedish word
 provices,provides,github,could also be provinces
 provid,provide,github,is the start of provide
 provided,provide,ending,is a word
-provied,provided,github,could also be provide
 provisiong,provisioning,github,could also be providing provision provisions
 pubic,public,github,is a word
 publi,public,slip,is the start of public
@@ -1351,7 +1331,6 @@ reduces,reduce,github,is a word
 reed,read,github,is a word
 refe,refer,ending,is the start of refer
 refere,referee,ending,is the start of referee
-refered,referred,github,could also be refereed
 referer,referrer,github,is a word in another language
 refes,refers,ending,is a word in another language
 registars,registrars,github,is a word in another language
@@ -1617,11 +1596,9 @@ substract,subtract,github,is a word
 substraction,subtraction,github,is a word
 succeded,succeeded,github,wikipedia has it 3 times
 succes,success,ending,is the start of success
-succesfull,successful,github,could also be successfully
 successfu,successful,ending,is the start of successful
 successfull,successful,openoffice,is the start of successfully
 sued,used,github,is a word
-suffic,suffix,github,is the start of sufficient
 suit,suite,github,is a word
 suite,suit,github,is a word
 summary,summary,github,is a word
@@ -1643,7 +1620,7 @@ symply,simply,github,wikipedia has it 2 times
 syste,system,slip,is the start of system
 systeem,system,slip,is a word in another language
 system,systems,github,is a word
-tabless,table's,github,could also be bless fables gables stables tablas table tabled tables tablets tales
+tabless,table's,github,"one project's sentence, copied into many repositories"
 tack,track,slip,is a word
 taget,target,github,wikipedia has it 2 times
 tailed,tailored,github,is a word
@@ -1705,7 +1682,6 @@ threes,three,github,is a word
 throug,through,slip,is the start of through
 through,thorough,ending,is a word
 throughly,thoroughly,github,is a word
-throught,through,github,could also be thought
 thrown,throw,github,is a word
 throws,throw,github,is a word
 thse,these,slip,could also be those
@@ -1752,6 +1728,7 @@ types,type,github,is a word
 typicall,typically,github,is the start of typically
 ublic,public,slip,is the end of its word
 ublished,published,slip,is the end of its word
+ubutntu,ubuntu,github,"a product name, and the list is ordinary words"
 uilding,building,slip,is the end of its word
 uilt,built,slip,is the end of its word
 umber,number,slip,is a word

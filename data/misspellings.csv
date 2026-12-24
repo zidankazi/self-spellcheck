@@ -689,6 +689,8 @@ existance,existence,,github
 langauge,language,,github
 enviroment,environment,,github
 beeing,being,,github
+compatability,compatibility,,github
+succesfull,successful,,github
 futher,further,,github
 sofware,software,,github
 continous,continuous,,github
@@ -699,6 +701,7 @@ verion,version,,github
 funciton,function,,github
 ouput,output,,github
 combnation,combination,,github
+throught,through,,github
 unkown,unknown,title,github
 maxmimum,maximum,,github
 betweeen,between,,github
@@ -730,11 +733,13 @@ avaliable,available,,github
 occurences,occurrences,,github
 signle,single,,github
 defintion,definition,,github
+containg,containing,,github
 retreive,retrieve,,github
 retrive,retrieve,,github
 funtion,function,,github
 choosen,chosen,,github
 orginal,original,,github
+refered,referred,,github
 sucessful,successful,,github
 recieves,receives,,github
 performace,performance,,github
@@ -776,6 +781,7 @@ folowing,following,title,github
 standart,standard,title upper,github
 additonal,additional,,github
 accessable,accessible,,github
+implemention,implementation,,github
 successfullly,successfully,,github
 paramaters,parameters,,github
 exectuable,executable,,github
@@ -785,6 +791,7 @@ envrionment,environment,,github
 commmand,command,,github
 preceeded,preceded,,github
 runnig,running,,github
+extention,extension,,github
 optimizaton,optimization,,github
 retuns,returns,,github
 platfrom,platform,,github
@@ -800,6 +807,7 @@ heighest,highest,,github
 maintainance,maintenance,,github
 althoguh,although,,github
 lineraize,linearize,,github
+intented,intended,,github
 improssible,impossible,,github
 instnace,instance,,github
 respository,repository,,github
@@ -815,6 +823,7 @@ libaries,libraries,,github
 peform,perform,,github
 webiste,website,,github
 trival,trivial,title,github
+convertion,conversion,,github
 pratice,practice,,github
 bitcon,bitcoin,,github
 compliation,compilation,,github
@@ -823,6 +832,7 @@ seperator,separator,,github
 appropiate,appropriate,,github
 exection,execution,,github
 attemps,attempts,,github
+containes,contains,,github
 arbitary,arbitrary,,github
 additon,addition,title,github
 poriod,period,,github
@@ -851,6 +861,7 @@ ommitted,omitted,,github
 incuding,including,,github
 dependecies,dependencies,,github
 furture,future,,github
+provied,provided,,github
 refering,referring,,github
 philosphy,philosophy,,github
 capabilites,capabilities,,github
@@ -878,6 +889,7 @@ multipe,multiple,,github
 combintion,combination,,github
 instace,instance,,github
 incude,include,,github
+maintaing,maintaining,,github
 retrun,return,,github
 rigth,right,,github
 relevent,relevant,title,github
@@ -905,6 +917,7 @@ mehtod,method,,github
 contributers,contributors,,github
 lenghts,lengths,,github
 includedd,included,title upper,ending
+compability,compatibility,,github
 buid,build,title upper,github
 implmented,implemented,,github
 intalled,installed,,github
@@ -924,6 +937,7 @@ emtpy,empty,,github
 resouces,resources,,github
 seach,search,title,github
 maxiumum,maximum,,github
+documention,documentation,,github
 represenation,representation,,github
 enviromental,environmental,title upper,ending
 assignement,assignment,,github
@@ -982,7 +996,9 @@ suppport,support,,github
 sepcific,specific,,github
 lables,labels,,github
 finaly,finally,title,github
+ommited,omitted,,github
 priviledged,privileged,,github
+extentions,extensions,,github
 contraints,constraints,,github
 deafult,default,,github
 memebers,members,,github
@@ -1050,6 +1066,7 @@ acccess,access,,github
 varaible,variable,,github
 embeded,embedded,,github
 devided,divided,title,github
+convience,convenience,,github
 usig,using,title upper,github
 usuing,using,,github
 enpoint,endpoint,,github
@@ -4982,20 +4999,3 @@ enironment,environment,title upper,github
 envinronment,environment,upper,github
 envionment,environment,title upper,github
 envirnoment,environment,title upper,github
-enviromnent,environment,title upper,github
-enviromnet,environment,title upper,github
-environemt,environment,title upper,github
-environmnent,environment,title upper,github
-environtment,environment,title upper,github
-envonment,environment,title upper,github
-envoronment,environment,title upper,github
-beingb,being,title upper,github
-efficent,efficient,title upper,github
-effiecient,efficient,title upper,github
-effiicent,efficient,title upper,github
-commnand,command,title upper,github
-conmand,command,title upper,github
-accurancy,accuracy,title upper,github
-accurracy,accuracy,upper,github
-inteactive,interactive,title upper,github
-interacive,interactive,title upper,github
