@@ -1,45 +1,251 @@
-misspelling,correction,why
-alway,always,is a word
-anothe,another,is the start of another
-anual,annual,is a word in another language
-appeares,appears,could also be appeared
-atmospher,atmosphere,is the start of atmosphere
-becaus,because,is the start of because
-boxs,boxes,box or boxes
-committe,committee,is the start of committee
-compleated,completed,is a word
-consultent,consultant,is a word in another language
-cutsomers,customer,could also be customers
-devellops,develop,could also be develops
-develope,develop,is a word
-directer,director,is a word
-directiosn,direction,could also be directions
-experienc,experience,is the start of experience
-gerat,great,is a word in another language
-gettin,getting,is the start of getting
-herat,heart,city in Afghanistan
-hsi,his,Wade-Giles syllable
-idae,idea,Latin species epithet and the suffix -idae
-includ,include,is the start of include
-independance,independence,is a word in another language
-independant,independent,is a word in another language
-lonly,lonely,lonely or only
-ocasion,occasion,is a word in another language
-opposit,opposite,is the start of opposite
-otu,out,is a word in another language
-quater,quarter,is a word in another language
-quaters,quarters,is a word
-responsable,responsible,is a word in another language
-seh,she,is a word in another language
-soem,some,Old Portuguese word
-stroy,story,is a word
-successfull,successful,is the start of successfully
-tath,that,is a word
-tets,test,is a word
-themself,themselves,is a word
-werre,were,Middle Dutch word
-whic,which,is the start of which
-wierd,weird,could also be wired
-withe,with,is a word
-woh,who,Hindi and Urdu word in transliteration
-wroet,wrote,is a word in another language
+misspelling,correction,source,why
+acces,access,github,is the start of access
+achieve,achieved,github,is a word
+actuall,actual,github,is the start of actually
+adress,address,github,is a word in another language
+agains,against,github,is the start of against
+allow,allows,github,is a word
+allows,allow,github,is a word
+alread,already,github,is the start of already
+alway,always,openoffice,is a word
+anothe,another,openoffice,is the start of another
+anual,annual,openoffice,is a word in another language
+appeares,appears,openoffice,could also be appeared
+application,applications,github,is a word
+array,array,github,is a word
+arry,array,github,could also be carry marry
+artefacts,artifacts,github,is a word
+atmospher,atmosphere,openoffice,is the start of atmosphere
+attribute,attributes,github,is a word
+attributes,attribute,github,is a word
+based,base,github,is a word
+basics,basic,github,is a word
+becaus,because,openoffice,is the start of because
+behavior,behaviour,github,is a word
+behaviour,behavior,github,is a word
+bellow,below,github,is a word
+benefitted,benefited,github,is a word
+block,blocks,github,is a word
+boxs,boxes,openoffice,is a word in another language
+bubbles,bubble,github,is a word
+build,builds,github,is a word
+cancelation,cancellation,github,is a word
+cancelled,canceled,github,is a word
+character,characters,github,is a word
+check,checks,github,is a word
+chose,choose,github,is a word
+clas,class,github,is the start of clasp
+commands,command,github,is a word
+committe,committee,openoffice,is the start of committed
+compleated,completed,openoffice,is a word
+complimentary,complementary,github,is a word
+component,components,github,is a word
+components,component,github,is a word
+consultent,consultant,openoffice,is a word in another language
+contain,contains,github,is a word
+container,containers,github,is a word
+containes,contains,github,could also be contained
+contains,contain,github,is a word
+contex,context,github,is the start of context
+controll,control,github,is the start of controller
+correspond,corresponds,github,is a word
+coule,could,github,is a word in another language
+crate,create,github,is a word
+crated,created,github,is a word
+created,create,github,is a word
+custome,custom,github,is the start of customer
+cutsomers,customer,openoffice,could also be customers
+data,date,github,is a word
+date,data,github,is a word
+dedicate,dedicated,github,is a word
+defaul,default,github,is the start of default
+defaults,default,github,is a word
+defaut,default,github,is a word in another language
+dependant,dependent,github,is a word
+deply,deploy,github,could also be deeply
+determin,determine,github,is the start of determine
+devellops,develop,openoffice,could also be develops
+develope,develop,openoffice,is a word
+developper,developer,github,is a word in another language
+directer,director,openoffice,is a word
+directiosn,direction,openoffice,could also be directions
+director,directory,github,is a word
+disable,disabled,github,is a word
+discreet,discrete,github,is a word
+documentations,documentation,github,is a word
+effect,affect,github,is a word
+enabled,enable,github,is a word
+ensure,ensures,github,is a word
+error,errors,github,is a word
+erros,errors,github,is a word in another language
+even,event,github,is a word
+events,event,github,is a word
+ever,every,github,is a word
+every,ever,github,is a word
+example,examples,github,is a word
+exampled,example,github,is a word
+examples,example,github,is a word
+exemple,example,github,is a word in another language
+exit,exist,github,is a word
+exiting,existing,github,is a word
+experienc,experience,openoffice,is the start of experience
+explorer,explored,github,is a word
+export,exports,github,is a word
+expresion,expression,github,is a word in another language
+expression,expressions,github,is a word
+extends,extend,github,is a word
+fails,fail,github,is a word
+feature,features,github,is a word
+features,feature,github,is a word
+file,files,github,is a word
+filed,field,github,is a word
+files,file,github,is a word
+fist,first,github,is a word
+focussed,focused,github,is a word
+follow,follows,github,is a word
+form,from,github,is a word
+from,form,github,is a word
+fron,from,github,is the start of front
+function,functions,github,is a word
+functions,function,github,is a word
+generated,generate,github,is a word
+gerat,great,openoffice,is a word in another language
+gettin,getting,openoffice,is the start of getting
+give,given,github,is a word
+grou,group,github,is the start of group
+help,helps,github,is a word
+herat,heart,openoffice,city in Afghanistan
+hsi,his,openoffice,Wade-Giles syllable
+idae,idea,openoffice,Latin species epithet and the suffix -idae
+ihs,his,openoffice,is a word in another language
+image,images,github,is a word
+implement,implements,github,is a word
+includ,include,openoffice,is the start of include
+include,includes,github,is a word
+included,include,github,is a word
+independance,independence,openoffice,is a word in another language
+independant,independent,openoffice,is a word in another language
+informations,information,github,is a word
+instal,install,github,is a word
+instance,instances,github,is a word
+instances,instance,github,is a word
+instruction,instructions,github,is a word
+insure,ensure,github,is a word
+interface,interfaces,github,is a word
+issue,issues,github,is a word
+items,item,github,is a word
+later,latter,github,is a word
+licence,license,github,is a word
+lonly,lonely,openoffice,lonely or only
+loose,lose,github,is a word
+loosing,losing,github,is a word
+make,makes,github,is a word
+many,may,github,is a word
+mayor,major,github,is a word
+message,messages,github,is a word
+messages,message,github,is a word
+messsages,messages,github,is a word in another language
+method,methods,github,is a word
+metrics,metric,github,is a word
+need,needs,github,is a word
+needs,need,github,is a word
+node,nodes,github,is a word
+numer,number,github,is the start of numeral
+object,objects,github,is a word
+objects,object,github,is a word
+ocasion,occasion,openoffice,is a word in another language
+once,one,github,is a word
+opposit,opposite,openoffice,is the start of opposite
+option,options,github,is a word
+options,option,github,is a word
+orignal,original,github,is a word in another language
+otu,out,openoffice,is a word in another language
+package,packages,github,is a word
+packages,package,github,is a word
+parallell,parallel,github,Swedish and Norwegian word
+parameter,parameters,github,is a word
+pasts,past,github,is a word
+patter,pattern,github,is a word
+persistant,persistent,github,is a word in another language
+practive,practice,github,is a word
+preform,perform,github,is a word
+problem,problems,github,is a word
+proces,process,github,is the start of process
+project,projects,github,is a word
+propery,property,github,could also be properly
+propsl,props,github,could also be propel
+provied,provided,github,could also be provide
+quater,quarter,openoffice,is a word in another language
+quaters,quarters,openoffice,is a word
+refered,referred,github,could also be refereed
+relace,replace,github,is a word
+releated,related,github,could also be relegated repeated
+remove,removed,github,is a word
+reponse,response,github,is a word in another language
+request,requests,github,is a word
+requests,request,github,is a word
+resolve,resolved,github,is a word
+resource,resources,github,is a word
+resources,resource,github,is a word
+responsable,responsible,openoffice,is a word in another language
+ressource,resource,github,is a word in another language
+ressources,resources,github,is a word in another language
+results,result,github,is a word
+return,returns,github,is a word
+returns,return,github,is a word
+rules,rule,github,is a word
+runs,run,github,is a word
+save,safe,github,is a word
+script,scripts,github,is a word
+seh,she,openoffice,is a word in another language
+send,sends,github,is a word
+serialised,serialized,github,is a word
+server,serve,github,is a word
+services,service,github,is a word
+sever,server,github,is a word
+singe,single,github,is a word
+soem,some,openoffice,Old Portuguese word
+starts,start,github,is a word
+stroy,story,openoffice,is a word
+style,styles,github,is a word
+successfull,successful,openoffice,is the start of successfully
+suite,suit,github,is a word
+support,supports,github,is a word
+supports,support,github,is a word
+take,takes,github,is a word
+takes,take,github,is a word
+tath,that,openoffice,is a word
+tests,test,github,is a word
+tets,test,openoffice,is a word
+text,test,github,is a word
+than,then,github,is a word
+themself,themselves,openoffice,is a word
+therefor,therefore,github,is a word
+theses,these,github,is a word
+they,the,github,is a word
+throught,through,github,could also be thought
+trough,through,github,is a word
+ture,true,github,is a word in another language
+type,types,github,is a word
+unknow,unknown,github,is the start of unknown
+update,updated,github,is a word
+value,values,github,is a word
+values,value,github,is a word
+versin,version,github,is a word
+version,versions,github,is a word
+were,where,github,is a word
+werre,were,openoffice,Middle Dutch word
+wether,whether,github,is a word
+where,were,github,is a word
+whic,which,openoffice,is the start of which
+wich,which,github,is a word
+wierd,weird,openoffice,could also be wired
+with,width,github,is a word
+withe,with,openoffice,is a word
+withing,within,github,is a word
+woh,who,openoffice,Hindi and Urdu word in transliteration
+work,works,github,is a word
+works,work,github,is a word
+wroet,wrote,openoffice,is a word in another language
+yoru,your,github,Japanese word in transliteration
+your,you,github,is a word
