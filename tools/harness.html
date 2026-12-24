@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Self Spellcheck browser-check harness</title>
+<style>
+  @font-face { font-family: "Spell"; src: url("/build/SelfSpellcheck-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "SpellPlain"; src: url("/build/SelfSpellcheck-NoUnderline.woff2") format("woff2"); }
+  @font-face { font-family: "Stock"; src: url("/build/Inter-Regular.woff2") format("woff2"); }
+  body { margin: 0; background: #fff; }
+  #sample {
+    position: absolute; left: 0; top: 0;
+    width: 1400px; height: 80px; padding-left: 8px;
+    font-size: 48px; line-height: 80px;
+    white-space: pre; overflow: hidden;
+    color: #000; background: #fff;
+  }
+  #flow {
+    position: absolute; left: 0; top: 100px; width: 800px;
+    font-size: 16px; line-height: 24px; color: #000;
+  }
+</style>
+</head>
+<body>
+<div id="sample"></div>
+<div id="flow"></div>
+</body>
+</html>
