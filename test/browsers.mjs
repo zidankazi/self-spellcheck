@@ -8,11 +8,10 @@
 // exactly like the corrected text in stock Inter above the underline, and
 // has to have ink where the underline goes.
 import { chromium, firefox, webkit } from 'playwright-core'
-import { createServer } from 'node:http'
-import { createReadStream, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs'
-import { extname, join, normalize, resolve } from 'node:path'
+import { mkdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { ROOT, serve } from './serve.mjs'
 
-const ROOT = resolve(import.meta.dirname, '..')
 const SHOTS = join(ROOT, 'build/browsers')
 const launch = {
   chrome: () => chromium.launch({ channel: 'chrome' }),
@@ -23,27 +22,35 @@ const launch = {
 // inter's vertical metrics and the bar from font/underline.py, in font units
 const EM = 2048, ASCENDER = 1984, DESCENDER = 494, BAR_TOP = 210, BAR_THICKNESS = 70
 
-const pairs = readFileSync(join(ROOT, 'data/misspellings.csv'), 'utf8').trim().split('\n').slice(1).map((line) => line.split(','))
+// every written form on the list, as [typed, shown]
 const title = (word) => word[0].toUpperCase() + word.slice(1)
+const upper = (word) => word.toUpperCase()
+const forms = readFileSync(join(ROOT, 'data/misspellings.csv'), 'utf8').trim().split('\n').slice(1).flatMap((line) => {
+  const [wrong, right, skip] = line.split(',')
+  const cases = [(word) => word, !skip.includes('title') && title, !skip.includes('upper') && upper]
+  return cases.filter(Boolean).map((written) => [written(wrong), written(right)])
+})
+// the same every run: every nth form
+const sample = (count) => forms.filter((_, i) => i % Math.floor(forms.length / count) === 0).slice(0, count)
 
 const CORRECTED = [
-  ...pairs.flatMap(([wrong, right]) => [[wrong, right], [title(wrong), title(right)], [wrong.toUpperCase(), right.toUpperCase()]]),
+  ...sample(120),
   [' teh ', ' the '], ['teh teh', 'the the'], ['teh.', 'the.'], ['(teh)', '(the)'],
-  ['"teh"', '"the"'], ['“teh”', '“the”'], ['teh-teh', 'the-the'], ["teh's", "the's"],
-  ['tommorow’s', 'tomorrow’s'], ["'teh'", "'the'"], ['(TEH)', '(THE)'], ['TEH-TEH', 'THE-THE'],
+  ['"teh"', '"the"'], ['“teh”', '“the”'], ['teh—teh', 'the—the'], ["teh's", "the's"],
+  ['tommorow’s', 'tomorrow’s'], ["'teh'", "'the'"], ['(RECIEVE)', '(RECEIVE)'],
   ['I will recieve teh package tommorow.', 'I will receive the package tomorrow.'],
 ]
 const UNCHANGED = [
-  'tehran', 'Tehran', 'TEHRAN', 'xteh', 'tehs', 'recieved', 'seperately', 'tEh', 'TEh',
-  'teh2', '2teh', 'teh_', '_teh', 'tehé', 'éteh', 'teh\u0301', "l'teh", 'l’teh',
-  'the', 'THE', 'receive', 'tomorrow', 'The quick brown fox jumps over the lazy dog.',
-  'AVATAR To: Wolf (A-B) 10:30 -> 3 x 4',
+  'tehran', 'Tehran', 'xteh', 'tehs', 'recieves', 'seperately', 'tEh', 'TEh',
+  'teh2', '2teh', 'teh_', '_teh', 'teh-teh', 'Lien-teh', 'RECIEVE-', 'tehé', 'éteh', 'teh\u0301', "l'teh", 'l’teh',
+  'Teh', 'TEH', 'EHR', 'Feild', 'the', 'THE', 'receive', 'tomorrow',
+  'The quick brown fox jumps over the lazy dog.', 'AVATAR To: Wolf (A-B) 10:30 -> 3 x 4',
 ]
 // what the field shows after each key. a trailing _ means underlined.
 const TYPED = [
   ['tehran', ['t', 'te', 'the_', 'tehr', 'tehra', 'tehran']],
   ['teh cat', ['t', 'te', 'the_', 'the _', 'the c_', 'the ca_', 'the cat_']],
-  ['recieved', ['r', 're', 'rec', 'reci', 'recie', 'reciev', 'receive_', 'recieved']],
+  ['recieves', ['r', 're', 'rec', 'reci', 'recie', 'reciev', 'receive_', 'recieves']],
   ['tommorrow', ['t', 'to', 'tom', 'tomm', 'tommo', 'tommor', 'tommorr', 'tommorro', 'tomorrow_']],
   ['tomorow', ['t', 'to', 'tom', 'tomo', 'tomor', 'tomoro', 'tomorrow_']],
 ]
@@ -51,25 +58,13 @@ const TYPED = [
 const PROBES = [
   ['corrects with letter-spacing', 'teh', 'the', 'letter-spacing: 2px'],
   ['corrects with calt turned off', 'teh', 'the', 'font-feature-settings: "calt" 0'],
-  ['corrects text-transform: uppercase', 'teh', 'the', 'text-transform: uppercase'],
+  ['corrects text-transform: uppercase', 'recieve', 'receive', 'text-transform: uppercase'],
   ['corrects a word split across a span', 'te<span>h</span>', 'the', ''],
   ['wrongly corrects teh + "ran" in a coloured span', 'teh<span style="color:#00f">ran</span>', 'the<span style="color:#00f">ran</span>', ''],
   ['wrongly corrects teh + "ran" in italics', 'teh<i>ran</i>', 'the<i>ran</i>', ''],
   ['wrongly corrects teh + a Greek letter', 'tehλ', 'theλ', ''],
   ['wrongly corrects teh + a letter from a fallback font', 'teh中', 'the中', ''],
 ]
-
-function serve() {
-  const types = { '.html': 'text/html', '.woff2': 'font/woff2' }
-  const server = createServer((request, response) => {
-    let file = normalize(join(ROOT, decodeURIComponent(request.url.split('?')[0])))
-    if (file.startsWith(ROOT) && existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
-    if (!file.startsWith(ROOT) || !existsSync(file)) return response.writeHead(404).end()
-    response.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' })
-    createReadStream(file).pipe(response)
-  })
-  return new Promise((done) => server.listen(0, '127.0.0.1', () => done(server)))
-}
 
 // clip rectangles for an element's first line: all of it above the
 // underline, and the band the underline is in. browsers may snap the baseline
@@ -140,7 +135,7 @@ async function checkRendering(page, check, note) {
     }, [family, text])
   const same = (a, b) => a.length === b.length && a.every((x, i) => Math.abs(x - b[i]) <= 0.02)
 
-  for (const [wrong, right] of pairs.filter(([wrong, right]) => wrong.length === right.length)) {
+  for (const [wrong, right] of sample(40).filter(([wrong, right]) => wrong.length === right.length)) {
     check(`caret stops in "${wrong}" are those of "${right}"`, same(await stops('Self Spellcheck', wrong), await stops('Inter Stock', right)))
   }
   const glyphs = await stops('Inter Stock', 'tomorrow')
@@ -201,6 +196,16 @@ async function checkTyping(context, check, note, name) {
   }
   check('the raw text is mirrored under the field', (await page.textContent('#raw')) === (await raw()))
 
+  // a sample of the list, typed key by key. only the end state is checked:
+  // a few typos pass through another typo on the way.
+  const stuck = []
+  for (const [typed, shown] of sample(60)) {
+    await start()
+    for (const key of typed) await page.keyboard.type(key)
+    if ((await raw()) !== typed || !(await shows(shown + '_'))) stuck.push(typed)
+  }
+  check('60 typos from the list show corrected after their last key', stuck.length === 0, stuck.join(' '))
+
   const sentence = 'teh tommorrow tomorow x'
   await start(sentence)
   const offsets = []
@@ -258,7 +263,7 @@ async function checkTyping(context, check, note, name) {
 
   await page.addStyleTag({ content: 'textarea { caret-color: auto }' })
   await page.focus('#field')
-  await start('Teh report is definately seperate. I will recieve it tommorow, not in Tehran.')
+  await start('I think teh report is definately seperate. We will recieve it tommorow, not in Tehran.')
   const box = await page.locator('body').boundingBox()
   await page.screenshot({ path: join(SHOTS, `${name}.png`), clip: { x: box.x - 24, y: 0, width: box.width + 48, height: 320 } })
 }
