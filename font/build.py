@@ -1,7 +1,7 @@
 # uv run font/build.py [--no-underline]
 # data/misspellings.csv + inter regular -> build/SelfSpellcheck-Regular.{ttf,woff2}
 # also writes the generated feature code, stock inter as woff2 for the demo,
-# and the two licenses that have to travel with the font.
+# and the two licenses and the notice that have to travel with the font.
 
 import hashlib
 import logging
@@ -73,6 +73,7 @@ def main():
     inter.save(out / "Inter-Regular.woff2")
     shutil.copy(INTER / "LICENSE.txt", out / "OFL.txt")
     shutil.copy(ROOT / "data/APACHE-2.0.txt", out / "APACHE-2.0.txt")  # for the word list
+    shutil.copy(ROOT / "data/NOTICE.txt", out / "NOTICE.txt")
 
     size = lambda name: (out / name).stat().st_size
     print(f"{len(words)} written forms")

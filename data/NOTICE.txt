@@ -1,0 +1,16 @@
+Self Spellcheck
+
+The font is Inter 4.1 Regular with substitution rules added.
+Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+SIL Open Font License 1.1, in OFL.txt.
+
+Part of the word list inside the font, 657 pairs, is derived from the English
+autocorrect list of Apache OpenOffice. Only single lowercase words were taken
+and some pairs were dropped.
+Apache License 2.0, in APACHE-2.0.txt.
+
+Apache OpenOffice
+Copyright 2011-2026 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (https://www.apache.org/).

@@ -1,5 +1,5 @@
 // node test/browsers.mjs [chrome] [firefox] [webkit]
-// what real browsers display. needs build/ (uv run font/build.py).
+// what real browsers display. needs build/ and site/ (uv run demo/export.py).
 //
 // chrome is the installed Google Chrome. firefox and webkit are the builds
 // that come with playwright, not retail Firefox or Safari.
@@ -159,7 +159,7 @@ async function checkTyping(context, check, note, name) {
   const page = await context.newPage()
   const reference = await context.newPage()
   for (const p of [page, reference]) {
-    await p.goto('/demo/')
+    await p.goto('/site/')
     await p.addStyleTag({ content: 'textarea { caret-color: transparent }' })
     await p.evaluate(() => Promise.all(['Self Spellcheck', 'Inter Stock'].map((family) => document.fonts.load(`24px "${family}"`))))
     await p.focus('#field')
@@ -268,12 +268,9 @@ async function checkTyping(context, check, note, name) {
   await page.screenshot({ path: join(SHOTS, `${name}.png`), clip: { x: box.x - 24, y: 0, width: box.width + 48, height: 320 } })
 }
 
-mkdirSync(SHOTS, { recursive: true })
-const server = await serve()
-let failures = 0
-for (const name of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(launch)) {
+async function run(name, server) {
   const browser = await launch[name]().catch((error) => console.log(`\n${name}: not tested, ${error.message.split('\n')[0]}`))
-  if (!browser) continue
+  if (!browser) return 0
   const failed = [], notes = []
   let passed = 0
   const check = (what, ok, detail = '') => (ok ? passed++ : failed.push(detail ? `${what} (${detail})` : what))
@@ -287,11 +284,16 @@ for (const name of process.argv.length > 2 ? process.argv.slice(2) : Object.keys
   await checkRendering(await context.newPage(), check, note)
   await checkTyping(context, check, note, name)
 
-  console.log(`\n${name} ${browser.version()}: ${passed} of ${passed + failed.length} checks pass`)
-  for (const what of failed) console.log(`  FAIL ${what}`)
-  for (const line of notes) console.log(`  ${line}`)
-  failures += failed.length
+  const lines = [`\n${name} ${browser.version()}: ${passed} of ${passed + failed.length} checks pass`]
+  console.log([...lines, ...failed.map((what) => `  FAIL ${what}`), ...notes.map((line) => `  ${line}`)].join('\n'))
   await browser.close()
+  return failed.length
 }
+
+// the browsers don't share anything, so they run side by side
+mkdirSync(SHOTS, { recursive: true })
+const server = await serve()
+const names = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(launch)
+const failures = await Promise.all(names.map((name) => run(name, server)))
 server.close()
-process.exit(failures ? 1 : 0)
+process.exit(failures.some(Boolean) ? 1 : 0)

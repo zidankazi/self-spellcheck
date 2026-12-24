@@ -15,10 +15,14 @@ shown   I think the report is definitely separate. We will receive it tomorrow, 
 
 ![the demo page in Chrome](demo/screenshot.png)
 
+To try it:
+
 ```sh
-uv run font/build.py
-uv run python -m http.server    # then open http://localhost:8000/demo/
+uv run demo/serve.py
 ```
+
+That builds the font if it isn't built, and prints the address to open. If
+port 8000 is busy it says so, and `uv run demo/serve.py 8001` picks another.
 
 ## There is no rule for "replace this word"
 
@@ -431,20 +435,52 @@ mattered. It is faster than the 1,000-pair font was, because of the layout in
 data/    the list, the script that makes it, what it dropped and kept by hand, sources
 vendor/  Inter 4.1 Regular, its license, where it came from
 font/    rules, word boundaries, added glyphs, merge into Inter, build
-test/    harfbuzz shaping tests, font file tests, browser checks
+test/    harfbuzz shaping tests, font file tests, browser checks, checks of the exported demo
 bench/   false corrections, coverage, misses by cause, consistency, half-typed words,
          speed, typing latency
-demo/    the page
+demo/    the page, its share image, the scripts that serve and export it
 ```
+
+## Putting the demo somewhere
+
+```sh
+uv run demo/export.py https://example.com/self-spellcheck/
+```
+
+writes `site/`: the page, the two fonts, the share image, and the license and
+notice files that have to go wherever the fonts go. Seven files, 421KB, of
+which the fonts are 360KB. Every path in the page is relative, so the folder
+works at the root of a domain or under a path, on anything that serves files.
+The page asks for nothing outside the folder.
+
+The address is only for the share image, which link previews want as a full
+URL. Without one it is left relative, which some previews won't follow.
+
+`node test/site.mjs` opens the folder under `/self-spellcheck/` and at the
+root in Chrome, Firefox and WebKit, and at the screen sizes of an iPhone 15, a
+Pixel 7 and a 320-pixel phone. Those three are emulated in a desktop browser:
+the size, pixel ratio, touch and user agent, and no phone keyboard. I also
+opened it in Safari in the iOS Simulator (iPhone 17, iOS 26.2) and looked.
+
+On a phone the field asks the keyboard not to autocorrect, capitalise or
+spellcheck, so that the typos reach the font. Whether a given keyboard
+listens is up to the keyboard, and I haven't typed on a real phone, iOS or
+Android.
+
+The page has no link to this repository, because it is private. There is a
+comment in `demo/index.html` where the link goes.
 
 ## Running it yourself
 
 ```sh
 uv run font/build.py          # writes build/
-uv run pytest                 # 24,274 tests, about 45 seconds
+uv run pytest -n 4            # 24,274 tests, about 30 seconds
 npm install
 npx playwright-core install firefox webkit   # chrome is the one you have
-node test/browsers.mjs
+uv run demo/export.py         # writes site/, which the browser checks open
+node test/browsers.mjs        # the three browsers side by side, about two minutes
+node test/site.mjs
+node demo/share.mjs           # redraws demo/share.png
 
 uv run data/fetch.py          # ~1.1GB into sources/
 uv run data/make_list.py      # rewrites data/misspellings.csv, about a minute
@@ -469,5 +505,5 @@ notice and license stay in the font.
 657 pairs of the word list are derived from Apache OpenOffice, under the
 Apache License 2.0. The rest is generated here and ranked with counts from
 the GitHub Typo Corpus (Hagiwara and Mita, 2019); `data/SOURCES.md` has my
-reading of its terms. `build/` gets `OFL.txt` and `APACHE-2.0.txt`, and both should go wherever the
-font goes.
+reading of its terms. `build/` gets `OFL.txt`, `APACHE-2.0.txt` and `NOTICE.txt`, and all three
+should go wherever the font goes.
