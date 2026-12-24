@@ -1,6 +1,6 @@
 import pytest
 
-from rules import align, forms, read_words
+from rules import Lookups, align, forms, read_words
 
 
 def test_same_length_words_align_letter_by_letter():
@@ -41,3 +41,10 @@ def test_bad_word_lists_are_rejected(tmp_path, rows, message):
     path.write_text("misspelling,correction,skip\n" + rows)
     with pytest.raises(ValueError, match=message):
         read_words(path)
+
+
+def test_a_ligature_never_shares_a_lookup_with_a_longer_one_it_starts():
+    lookups = Lookups("ligature")
+    assert lookups.place(("e", "r"), ("r",)) == "spell_ligature_0"
+    assert lookups.place(("m", "m"), ("m",)) == "spell_ligature_0"
+    assert lookups.place(("e", "r", "e"), ("e",)) == "spell_ligature_1"
