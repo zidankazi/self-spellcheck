@@ -1,11 +1,6 @@
 {
-  "name": "self-spellcheck-browser-checks",
   "private": true,
-  "description": "Real-browser checks for the Self Spellcheck font (dev only)",
   "type": "module",
-  "scripts": {
-    "browser-check": "node tools/browser_check.mjs"
-  },
   "devDependencies": {
     "playwright-core": "1.63.0"
   }
