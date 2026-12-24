@@ -15,7 +15,7 @@ from build import load_inter
 from underline import add_underlined
 
 from automaton import Trie, machine
-from lookups import LINE, Plan, add_lookups
+from lookups import Plan, add_lookups
 from vocabulary import read
 
 
@@ -47,11 +47,11 @@ def build_font(words, protected):
     glyph = {c: cmap[ord(c)] for c in ascii_letters + "./"}
     kinds = classify(font)
     trie = Trie(words)
-    states, starts, _ = machine(trie, protected)
-    plan = Plan(trie, states, glyph)
+    states, starts = machine(trie, protected)
+    plan = Plan(trie, states, starts, glyph)
 
-    add_underlined(font, {glyph[c] + LINE: glyph[c] for c in ascii_letters})
-    add_empty(font, plan.glyphs)
+    add_underlined(font, plan.lines)
+    add_empty(font, plan.empty)
     ours = add_lookups(font, trie, states, starts, plan, *kinds)
     for record in font["GSUB"].table.FeatureList.FeatureRecord:
         if record.FeatureTag == "calt":  # one record, shared by every script and language

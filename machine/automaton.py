@@ -1,66 +1,64 @@
 # the words as a map, and a machine that follows typed letters through it.
 #
-# the map is a trie of the words in their three written forms. while a word
-# is typed there can be several places on the map it might be: exactly where
-# its letters lead, or one slip away from there. the machine's state is the
-# set of those places. states that behave the same from then on are merged.
+# the map is a trie of the words in lowercase. while a word is typed there
+# can be several places on the map it might be: exactly where its letters
+# lead, or one slip away from there. the machine's state is the set of those
+# places. states that behave the same from then on are merged.
+#
+# the machine reads letters without their case. a word is lowercase,
+# Titlecase or UPPERCASE as a whole, which its first two letters say, so the
+# three share every state but the first.
 
 from collections import defaultdict
 
+EXACT, SLIPPED, SWAPPING, CAPITAL = range(4)
+WAYS = "lower", "title", "upper"
+
+
+def way(typed):
+    return "lower" if typed.islower() else "upper" if typed.isupper() else "title"
+
 
 class Trie:
-    # node 0 is the root. a lowercase word and its Titlecase form share every
-    # node below the first letter, so a node can have two parents.
+    # node 0 is the root
     def __init__(self, words):
-        self.letter, self.kids, self.parents, self.depth = [""], [{}], [[]], [0]
-        self.ends = set()
-        for word in words:
-            self.ends |= {self.path(word), self.path(word.upper())}
-        self.starts = defaultdict(list)  # a first letter -> the nodes it can mean
-        for letter, node in list(self.kids[0].items()):
-            self.starts[letter].append(node)
-            if letter.islower():
-                capital = self.add(0, letter.upper(), self.kids[node])
-                self.starts[letter.upper()].append(capital)
-                for kid in self.kids[node].values():
-                    self.parents[kid].append(capital)
+        self.letter, self.kids, self.parent, self.depth = [""], [{}], [0], [0]
+        self.ends = {self.add(word) for word in words}
 
-    def add(self, parent, letter, kids):
-        self.letter.append(letter)
-        self.kids.append(kids)
-        self.parents.append([parent])
-        self.depth.append(self.depth[parent] + 1)
-        return len(self.letter) - 1
-
-    def path(self, word):
+    def add(self, word):
         node = 0
         for letter in word:
             if letter not in self.kids[node]:
-                self.kids[node][letter] = self.add(node, letter, {})
+                self.kids[node][letter] = len(self.letter)
+                self.letter.append(letter)
+                self.kids.append({})
+                self.parent.append(node)
+                self.depth.append(self.depth[node] + 1)
             node = self.kids[node][letter]
         return node
 
     def moves(self, places):
-        # {letter: where typing it leads}. a place is (0, node) with no slip
-        # yet, (1, node) with the slip used, or (2, node, letter) half way
-        # through a swap: the node is where the pair ends, the letter is the
-        # one still owed.
+        # {letter: where typing it leads}. a place is a node and how it was
+        # reached: EXACT with no slip yet, SLIPPED with the slip used,
+        # SWAPPING half way through a swap, where the node is the one the pair
+        # ends on and the letter still owed is its parent's. CAPITAL is the
+        # capital of a Titlecase word, which can't be typed twice.
         out = defaultdict(set)
-        for place in places:
-            if place[0] == 2:
-                out[place[2]].add((1, place[1]))
+        for how, node in places:
+            if how == SWAPPING:
+                out[self.letter[self.parent[node]]].add((SLIPPED, node))
                 continue
-            slipped, node = place
             for letter, kid in self.kids[node].items():
-                out[letter].add((slipped, kid))
-            if slipped:
+                out[letter].add((SLIPPED if how == SLIPPED else EXACT, kid))
+            if how == SLIPPED:
                 continue
-            out[self.letter[node]].add((1, node))  # typed twice
+            if how == EXACT:
+                out[self.letter[node]].add((SLIPPED, node))  # typed twice
             for skipped, kid in self.kids[node].items():
                 for letter, far in self.kids[kid].items():
-                    out[letter].add((1, far))  # left out
+                    out[letter].add((SLIPPED, far))  # left out
                     if letter != skipped:
-                        out[letter].add((2, far, skipped))  # swapped
+                        out[letter].add((SWAPPING, far))  # swapped
         return out
 
     def verdict(self, places, letter):
@@ -68,56 +66,60 @@ class Trie:
         # last letter is the right one, ("swap", node) when the last two are
         # swapped, None when it stays as typed. one word has to fit, and only
         # with a slip.
-        if any(not slipped and node in self.ends for slipped, node, *_ in places):
+        if any(how in (EXACT, CAPITAL) and node in self.ends for how, node in places):
             return None
-        fits = {node for slipped, node, *_ in places if slipped == 1 and node in self.ends}
+        fits = {node for how, node in places if how == SLIPPED and node in self.ends}
         if len(fits) == 1:
             return ("match" if letter == self.letter[min(fits)] else "swap", min(fits))
 
 
 class State:
-    def __init__(self, letter, verdict, moves):
-        self.letter, self.verdict, self.moves = letter, verdict, moves
+    # `start` is the way the word is written, on the state of a first letter
+    def __init__(self, letter, start, verdict, moves):
+        self.letter, self.start, self.verdict, self.moves = letter, start, verdict, moves
 
 
-def protected_trie(protected):
-    root = {}
+def protected_tries(protected):
+    roots = {name: {} for name in WAYS}
     for typed in protected:
-        node = root
-        for letter in typed:
+        node = roots[way(typed)]
+        for letter in typed.lower():
             node = node.setdefault(letter, {})
         node[""] = True
-    return root
+    return roots
 
 
 def machine(trie, protected):
-    # returns the states and {first letter: state}. a state remembers the
-    # letter that led to it, since its glyph has to turn back into that letter.
-    # a protected string never gets a verdict: the machine follows it through
-    # its own small trie alongside.
-    made = {}
+    # returns the states and {(way, first letter): state}. a state remembers
+    # the letter that led to it, since its glyph has to turn back into that
+    # letter. a protected string never gets a verdict: the machine follows it
+    # through its own small trie alongside.
+    made, states, same = {}, [], {}
 
-    def state(places, guard, letter):
-        key = (frozenset(places), id(guard), letter)
+    def state(places, guard, letter, start=None):
+        key = (frozenset(places), id(guard), letter, start)
         if key not in made:
-            made[key] = None  # the map has no loops, so this is never read
+            # the map has no loops, so a state is never asked for while it is being made
             moves = {c: state(to, (guard or {}).get(c), c) for c, to in sorted(trie.moves(places).items())}
             moves = {c: to for c, to in moves.items() if to is not None}
             verdict = None if guard and "" in guard else trie.verdict(places, letter)
-            made[key] = merged(letter, verdict, moves)
+            made[key] = merged(letter, start, verdict, moves)
         return made[key]
 
-    states, same = [], {}
-
-    def merged(letter, verdict, moves):
+    def merged(letter, start, verdict, moves):
         if not moves and not verdict:
             return None  # nothing can come of it
-        key = (letter, verdict, tuple(moves.items()))
+        key = (letter, start, verdict, tuple(moves.items()))
         if key not in same:
             same[key] = len(states)
-            states.append(State(letter, verdict, moves))
+            states.append(State(letter, start, verdict, moves))
         return same[key]
 
-    guard = protected_trie(protected)
-    starts = {c: state([(0, node) for node in nodes], guard.get(c), c) for c, nodes in sorted(trie.starts.items())}
-    return states, starts, len(made)
+    guards = protected_tries(protected)
+    starts = {}
+    for name in WAYS:
+        for letter, node in sorted(trie.kids[0].items()):
+            first = state([(CAPITAL if name == "title" else EXACT, node)], guards[name].get(letter), letter, name)
+            if first is not None:
+                starts[name, letter] = first
+    return states, starts

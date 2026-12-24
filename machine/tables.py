@@ -19,26 +19,31 @@ def record(position, lookup_index):
     return r
 
 
-def pairs(rules, ids):
-    # {first glyph: [(second glyph, lookup to run on the second)]}.
-    # format 1 keeps the rules in a list per first glyph, so the shaper finds
-    # a glyph's rules by looking it up, however many glyphs have rules.
+def pairs(rules, classes, ids):
+    # {first glyph: [(class of the second glyph, lookup to run on the second)]}
+    # where `classes` is the glyphs of each class, counted from 1.
+    #
+    # format 2 keeps a list of rules per class of first glyph. every first
+    # glyph gets a class to itself, so the shaper finds a glyph's rules by
+    # looking the glyph up, however many glyphs have rules.
     table = ot.ContextSubst()
-    table.Format = 1
-    firsts = sorted(rules, key=ids.__getitem__)
-    table.Coverage = builder.buildCoverage(firsts, ids)
-    table.SubRuleSet = []
-    for first in firsts:
-        rule_set = ot.SubRuleSet()
-        rule_set.SubRule = []
-        for second, lookup_index in rules[first]:
-            rule = ot.SubRule()
-            rule.Input, rule.GlyphCount = [second], 2
+    table.Format = 2
+    table.Coverage = builder.buildCoverage(list(rules), ids)
+    table.ClassDef = ot.ClassDef()
+    table.ClassDef.classDefs = {glyph: n for n, glyphs in enumerate(classes, 1) for glyph in glyphs}
+    table.SubClassSet = [None] * (len(classes) + 1)
+    for first, seconds in rules.items():
+        table.ClassDef.classDefs[first] = len(table.SubClassSet)
+        rule_set = ot.SubClassSet()
+        rule_set.SubClassRule = []
+        for second, lookup_index in seconds:
+            rule = ot.SubClassRule()
+            rule.Class, rule.GlyphCount = [second], 2
             rule.SubstLookupRecord, rule.SubstCount = [record(1, lookup_index)], 1
-            rule_set.SubRule.append(rule)
-        rule_set.SubRuleCount = len(rule_set.SubRule)
-        table.SubRuleSet.append(rule_set)
-    table.SubRuleSetCount = len(firsts)
+            rule_set.SubClassRule.append(rule)
+        rule_set.SubClassRuleCount = len(rule_set.SubClassRule)
+        table.SubClassSet.append(rule_set)
+    table.SubClassSetCount = len(table.SubClassSet)
     return table
 
 

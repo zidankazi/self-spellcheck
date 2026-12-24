@@ -7,60 +7,80 @@
 # lookups finish every one is a plain letter again, or an underlined one.
 #
 # the lookups run in this order, each over the whole text:
+#   mixed      a letter whose case doesn't fit its word becomes a glyph the
+#              machine can't read, so that it can read the rest without case
 #   start      the first letter of every word becomes its state
 #   step       a state and the letter after it: the letter becomes the next
 #              state. a rule consumes both glyphs, so one pass moves every
 #              word on by one letter, and the lookup is listed once for each
 #              letter of the longest word
 #   verdict    a state at the end of a word, that stands for one word typed
-#              with one slip, becomes the last node of that word
+#              with one slip, becomes the last node of that word, with a mark
+#              after it
 #   underline  right to left: states before a verdict become underlined letters
-#   restore    states that are left become plain letters
+#   restore    states that are left become plain letters, capitals in an
+#              UPPERCASE word
 #   walk       right to left: walk.py
 #   finish     nodes become underlined letters, a left-out letter comes back,
-#              a letter typed twice joins the next one
+#              a letter typed twice joins the next one, the mark goes
+#   capitals   the underlined letters of an UPPERCASE word become capitals
 #   whole      as on main: nothing is safe to break inside a word
 
 from collections import defaultdict
-from string import ascii_letters
+from string import ascii_lowercase, ascii_uppercase
 
 from tables import backwards, chain, ligature, lookup, multiple, pairs, single
+from walk import TITLE
 from walk import rules as walk_rules
 
 LINE = ".spell"  # the underlined copy of a letter, as on main
-SUBTABLE = 3000  # rules in one subtable, to stay inside what a 16-bit offset reaches
-
-
-def state(index):
-    return f"_s{index}"
+FIRST = ".first"  # the capital of a Titlecase word. drawn like any capital
+MIXED = ".mixed"  # a letter the machine can't read
+GONE, END = "_gone", "_end"
+SUBTABLE = 2500  # rules in one subtable, to stay inside what a 16-bit offset reaches
 
 
 class Plan:
     # the walk's rules with glyph names in them, what each verdict becomes,
     # and every glyph that has to be added to the font for the lookups
-    def __init__(self, trie, states, glyph):
+    def __init__(self, trie, states, starts, glyph):
         self.glyph, self.marks = glyph, {}
-        self.nodes = {self.name(("node", n)): self.line(trie.letter[n]) for n in range(len(trie.letter)) if trie.depth[n] >= 2}
+        self.states = [f"_s{i}" for i in range(len(states))]
+        self.nodes = self.stand_ins(trie, states, starts)
         self.walk = [
-            ([[self.line(c) for c in letters] for letters in before], {self.line(c): self.name(to) for c, to in becomes.items()}, [self.name(("node", n)) for n in nodes])
+            ([[self.line(c) for c in letters] for letters in before], {self.line(c): self.name(to) for c, to in becomes.items()}, [self.nodes[n] for n in nodes])
             for before, becomes, nodes in walk_rules(trie)
         ]
         self.verdicts = {}
-        for index, s in enumerate(states):
+        for name, s in zip(self.states, states):
             if s.verdict:
                 how, node = s.verdict
-                swap = ("swap", trie.letter[node], trie.letter[trie.parents[node][0]])
-                self.verdicts[state(index)] = self.name(("node", node) if how == "match" else swap)
-        self.glyphs = [state(i) for i in range(len(states))] + list(self.nodes) + sorted(self.marks)
+                swap = ("swap", trie.letter[node], trie.letter[trie.parent[node]])
+                self.verdicts[name] = [self.name(("node", node) if how == "match" else swap), END]
+        self.mixed = {glyph[c]: glyph[c] + MIXED for c in ascii_lowercase + ascii_uppercase}
+        self.lines = {self.line(c): glyph[c[0]] for c in list(ascii_lowercase + ascii_uppercase) + [c + TITLE for c in ascii_uppercase]}
+        extra = sorted(set(self.nodes.values()) - set(self.states))
+        self.empty = self.states + extra + sorted(self.marks) + [END] + list(self.mixed.values())
+
+    def stand_ins(self, trie, states, starts):
+        # the glyph that stands on each node during the walk. by then no
+        # state is left in the text, so the state the machine is in after
+        # typing a node's letters exactly can be used again.
+        exact = {0: None}
+        for node in range(1, len(trie.letter)):
+            before = exact[trie.parent[node]]
+            first = starts.get(("lower", trie.letter[node]))
+            exact[node] = first if trie.depth[node] == 1 else before is not None and states[before].moves.get(trie.letter[node])
+        return {n: f"_n{n}" if s in (None, False) else self.states[s] for n, s in exact.items() if trie.depth[n] >= 2}
 
     def line(self, letter):
-        return self.glyph[letter] + LINE
+        return self.glyph[letter[0]] + FIRST * letter.endswith(TITLE) + LINE
 
     def name(self, token):
-        kind, *rest = token
+        kind, *letters = token
         if kind == "node":
-            return f"_n{rest[0]}"
-        name = "_" + kind + "".join("." + self.glyph[letter] for letter in rest)
+            return self.nodes[letters[0]]
+        name = "_" + kind + "".join("." + self.line(c).removesuffix(LINE) for c in letters)
         self.marks[name] = token
         return name
 
@@ -69,34 +89,36 @@ class Gsub:
     def __init__(self, font):
         self.lookups = font["GSUB"].table.LookupList.Lookup
         self.ids = font.getReverseGlyphMap()
-        self.first = len(self.lookups)
 
     def add(self, *subtables):
         self.lookups.append(lookup(list(subtables)))
         return len(self.lookups) - 1
 
 
-def steps(gsub, states, glyph):
+def steps(gsub, plan, states):
     # the subtables of the step lookup. the letter's new glyph comes from a
     # small lookup the rule points at. a lookup has one answer per letter, so
-    # the nth move on a letter goes in the nth of them.
-    maps, rules = [], {}
+    # the nth state a letter leads to goes in the nth of them.
+    glyph = plan.glyph
+    letters = [[glyph[c], glyph[c.upper()]] for c in ascii_lowercase]
+    maps, nth, rules = [], {}, {}
     used = defaultdict(int)
-    for index, s in enumerate(states):
+    for name, s in zip(plan.states, states):
         for letter, to in s.moves.items():
-            if used[letter] == len(maps):
-                maps.append({})
-            maps[used[letter]][glyph[letter]] = state(to)
-            rules.setdefault(state(index), []).append((glyph[letter], used[letter]))
-            used[letter] += 1
+            if to not in nth:
+                nth[to], used[letter] = used[letter], used[letter] + 1
+                if nth[to] == len(maps):
+                    maps.append({})
+                maps[nth[to]] |= {glyph[letter]: plan.states[to], glyph[letter.upper()]: plan.states[to]}
+            rules.setdefault(name, []).append((ascii_lowercase.index(letter) + 1, nth[to]))
     at = [gsub.add(single(mapping)) for mapping in maps]
     tables, some = [], {}
     for first, seconds in rules.items():
         some[first] = [(second, at[n]) for second, n in seconds]
         if sum(map(len, some.values())) >= SUBTABLE:
-            tables.append(pairs(some, gsub.ids))
+            tables.append(pairs(some, letters, gsub.ids))
             some = {}
-    return tables + ([pairs(some, gsub.ids)] if some else [])
+    return tables + ([pairs(some, letters, gsub.ids)] if some else [])
 
 
 def add_lookups(font, trie, states, starts, plan, word_glyphs, letter_glyphs, apostrophes):
@@ -104,43 +126,73 @@ def add_lookups(font, trie, states, starts, plan, word_glyphs, letter_glyphs, ap
     # has to list. lookups run in the order they are in the font.
     gsub = Gsub(font)
     ids, glyph, line = gsub.ids, plan.glyph, plan.line
-    lines = [line(c) for c in ascii_letters]
-    every_state = {state(i): s.letter for i, s in enumerate(states)}
+    lower, upper = [glyph[c] for c in ascii_lowercase], [glyph[c] for c in ascii_uppercase]
+    lower_lines, upper_lines = [line(c) for c in ascii_lowercase], [line(c) for c in ascii_uppercase]
+    mixed = list(plan.mixed.values())
+    word_glyphs, letter_glyphs = word_glyphs + mixed, letter_glyphs + mixed
 
-    first_map = gsub.add(single({glyph[c]: state(s) for c, s in starts.items() if s is not None}))
-    verdict_map = gsub.add(single(plan.verdicts))
-    step_tables = steps(gsub, states, glyph)
+    capital = {"lower": str.lower, "title": lambda c: c.upper() + TITLE, "upper": str.upper}
+    first = {name: {glyph[capital[name](c)[0]]: plan.states[s] for (way, c), s in starts.items() if way == name} for name in capital}
+    began = [plan.states[s] for s in starts.values()]
+    inner = {name: s.letter for name, s in zip(plan.states, states) if not s.start}
+    as_typed = {plan.states[s]: capital[way](c) for (way, c), s in starts.items()}
+    targets = sorted({to for to, _ in plan.verdicts.values()})
+    marks = lambda kind: [(name, letters) for name, (k, *letters) in plan.marks.items() if k == kind]
 
-    firsts = [glyph[c] for c, s in starts.items() if s is not None]
-    began = [state(s) for s in starts.values() if s is not None]
+    make_mixed = gsub.add(single(plan.mixed))
+    first_map = gsub.add(single(first["lower"] | first["title"]))
+    upper_map = gsub.add(single(first["upper"]))
+    step_tables = steps(gsub, plan, states)
+    verdict_map = gsub.add(multiple(plan.verdicts))
+    capital_map = gsub.add(single({name: glyph[c.upper()] for name, c in inner.items()}))
+    letter_map = gsub.add(single({name: glyph[c] for name, c in inner.items()} | {name: glyph[c[0]] for name, c in as_typed.items()}))
+    capital_lines = gsub.add(single(dict(zip(lower_lines, upper_lines))))
+
+    firsts = sorted(first["lower"] | first["title"] | first["upper"])
     listed = [gsub.add(
+        chain([lower], upper, [], ids, make_mixed),  # gOvernment
+        chain([upper, lower + upper + mixed], lower, [], ids, make_mixed),  # GOVernment
+    )]
+    listed += [gsub.add(
         chain([word_glyphs + began], firsts, [], ids),  # mid-word: nothing starts here
         chain([apostrophes, letter_glyphs + began], firsts, [], ids),  # l'teh, o'teh
         chain([[glyph["."], glyph["/"]], word_glyphs + began], firsts, [], ids),  # www.adn.com, /pathway/hsa/
+        chain([], [g for g in firsts if g in upper], [upper], ids, upper_map),  # GO
         chain([], firsts, [], ids, first_map),
     )]
     listed += [gsub.add(*step_tables) for _ in range(max(trie.depth))]
     listed += [gsub.add(
-        chain([], list(plan.verdicts), [word_glyphs + list(every_state)], ids),  # more word follows
+        chain([], list(plan.verdicts), [word_glyphs + plan.states], ids),  # more word follows
         chain([], list(plan.verdicts), [], ids, verdict_map),
     )]
-    ends = lines + sorted(set(plan.verdicts.values()))
-    listed += [gsub.add(backwards([], {s: line(c) for s, c in every_state.items()}, [ends], ids))]
-    listed += [gsub.add(single({s: glyph[c] for s, c in every_state.items()}))]
+    underlined = {name: line(c) for name, c in (inner | as_typed).items()}
+    listed += [gsub.add(
+        backwards([], underlined, [list(plan.lines)], ids),
+        backwards([], underlined, [targets, [END]], ids),
+    )]
+    listed += [gsub.add(chain([[plan.states[s] for (way, _), s in starts.items() if way == "upper"] + upper], list(inner), [], ids, capital_map))]
+    listed += [gsub.add(
+        chain([], [t for t in targets if t in underlined], [[END]], ids),  # the verdict stays
+        chain([], list(underlined), [], ids, letter_map),
+    )]
 
-    marks = lambda kind: [(name, letters) for name, (k, *letters) in plan.marks.items() if k == kind]
     swaps = defaultdict(list)  # the letter the left neighbour is shown as -> the marks that say so
     for name, (_, left) in marks("swap"):
         swaps[left].append(name)
     listed += [gsub.add(
         *(backwards(before, becomes, [nodes], ids) for before, becomes, nodes in plan.walk),
-        *(backwards([], {l: line(left) for l in lines}, [names], ids) for left, names in swaps.items()),
+        *(backwards([], {l: line(left) for l in lower_lines}, [names], ids) for left, names in swaps.items()),
     )]
-    listed += [gsub.add(single(plan.nodes | {name: line(shown) for name, (shown, _) in marks("swap")}))]
+    nodes = {name: line(trie.letter[n]) for n, name in plan.nodes.items()}
+    listed += [gsub.add(single(nodes | {name: line(shown) for name, (shown, _) in marks("swap")}))]
     listed += [gsub.add(multiple({name: [line(c) for c in pair] for name, pair in marks("pair")}))]
-    listed += [gsub.add(ligature({("_gone", l): l for l in lines}))]
+    listed += [gsub.add(ligature({(GONE, l): l for l in lower_lines}))]
+    listed += [gsub.add(ligature({(l, END): l for l in lower_lines}))]
+    listed += [gsub.add(chain([upper_lines], lower_lines, [], ids, capital_lines))]
+    listed += [gsub.add(single({mixed: plain for plain, mixed in plan.mixed.items()}))]
     # substitutes nothing. a rule that matches marks its glyphs "unsafe to
     # break", and chrome keeps earlier shaping up to the last safe point when
     # text is edited (main, commit 330625e).
-    listed += [gsub.add(chain([], word_glyphs + lines, [word_glyphs + lines], ids))]
+    everything = word_glyphs + list(plan.lines)
+    listed += [gsub.add(chain([], everything, [everything], ids))]
     return listed

@@ -22,7 +22,9 @@ def slips(word):
             found.add(word[:i] + word[i + 1] + word[i] + word[i + 2 :])  # swapped
     for i in range(len(word)):
         found.add(word[: i + 1] + word[i:])  # typed twice
-    return found - {word}
+    # "GGovernment" is two capitals and then lowercase, which is not a way
+    # words are written, so it is left alone like any other mixed case
+    return {typed for typed in found if typed in forms(typed.lower())} - {word}
 
 
 def fits(words):

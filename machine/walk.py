@@ -8,38 +8,43 @@
 # expects, that is where the slip is, and how the letters there read says
 # which slip it was. everything left of the slip is as typed.
 #
-# glyphs are written as tuples here and named in lookups.py:
+# by now every letter of the word is underlined, and in lowercase apart from
+# the first: "g", "G" in an UPPERCASE word, "G^" in a Titlecase one. what a
+# letter becomes is written as a tuple here and named in lookups.py:
 #   ("node", n)         the letter of trie node n, standing on that node
 #   ("gone",)           a letter typed twice, the copy that is not shown
 #   ("pair", c, d)      c, with the left-out letter d after it
 #   ("swap", c, d)      shown as c, and the letter to its left is shown as d
 
 ORDER = ["twice", "right", "swapped", "left out"]
+TITLE = "^"
 
 
 def path(trie, node):
-    # the letters from a node back to the first one, each as a set, because
-    # the first can be a capital
+    # the letters from a node back to the first one, each as the set of ways
+    # it can be written
     sets = []
     while node:
         sets.append({trie.letter[node]})
-        node = trie.parents[node][0]
-    sets[-1] |= {letter.upper() for letter in sets[-1]}
+        node = trie.parent[node]
+    (first,) = sets[-1]
+    sets[-1] = {first, first.upper(), first.upper() + TITLE}
     return sets
 
 
 def readings(trie, node):
     # what the letters to the left of a node's letter can be, nearest first,
     # for each thing that might have happened there: (name, letters,
-    # {letter: the glyph it becomes}).
+    # {letter: what it becomes}).
     here, *up = path(trie, node)
     (letter,) = here
     found = [("twice", [here] + up, {letter: ("gone",)})]
     if len(up) == 1:  # the first letter is next. it stays as it is
-        found += [("twice", [{first}, {first}], {first: ("gone",)}) for first in sorted(up[0])]
+        first = trie.letter[trie.parent[node]]
+        found += [("twice", [{first}, {first, first.upper()}], {first: ("gone",)})]
         return found + [("right", up, {})]
     (parent,) = up[0]
-    found += [("right", up, {parent: ("node", trie.parents[node][0])})]
+    found += [("right", up, {parent: ("node", trie.parent[node])})]
     if len(up) > 2:
         (before,) = up[1]
         found += [("swapped", [up[1], up[0]] + up[2:], {before: ("swap", parent, before)})]
@@ -68,7 +73,7 @@ def context(reading, others):
 
 
 def rules(trie):
-    # [(letters on the left, nearest first, {letter: glyph}, nodes on the right)]
+    # [(letters on the left, nearest first, {letter: what it becomes}, nodes on the right)]
     # in the order they have to be tried. rules that differ only in the node
     # on the right are one rule.
     grouped = {}
