@@ -252,6 +252,7 @@ async function checkTyping(context, check, note, name) {
   await page.evaluate(() => document.body.appendChild(Object.assign(document.createElement('textarea'), { id: 'paste' })).focus())
   await page.keyboard.press('ControlOrMeta+v')
   const pasted = await page.inputValue('#paste')
+  await page.evaluate(() => document.getElementById('paste').remove())
   if (pasted) check('copy and paste gives the typed text', pasted === 'teh recieve tommorrow', pasted)
   else note('copy and paste', 'could not be driven in this browser, not tested')
 
@@ -259,7 +260,7 @@ async function checkTyping(context, check, note, name) {
   await page.focus('#field')
   await start('Teh report is definately seperate. I will recieve it tommorow, not in Tehran.')
   const box = await page.locator('body').boundingBox()
-  await page.screenshot({ path: join(SHOTS, `${name}.png`), clip: { x: box.x - 24, y: 0, width: box.width + 48, height: 340 } })
+  await page.screenshot({ path: join(SHOTS, `${name}.png`), clip: { x: box.x - 24, y: 0, width: box.width + 48, height: 320 } })
 }
 
 mkdirSync(SHOTS, { recursive: true })

@@ -4,6 +4,7 @@
 # disk), to see how the approach scales.
 
 import io
+import logging
 import random
 import sys
 import time
@@ -14,6 +15,8 @@ import uharfbuzz as hb
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "font"))
 from build import ROOT, build_font, load_inter
 from rules import read_pairs
+
+logging.disable(logging.WARNING)  # fonttools is chatty about offsets at 1,000 pairs
 
 TEXT = (
     "The quick brown fox jumps over the lazy dog and will definately recieve "
