@@ -1,26 +1,146 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Self Spellcheck</title>
+<title>self spellcheck</title>
+<meta name="description" content="a font that fixes your typos. type teh and you see the. no spellchecker is running: about 5,000 common typos are written into the font file.">
+<meta property="og:title" content="self spellcheck">
+<meta property="og:description" content="a font that fixes your typos. type teh and you see the.">
+<meta property="og:type" content="website">
+<!-- link previews want a full address here. demo/export.py fills it in when given one. -->
+<meta property="og:image" content="share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='2' y='11' width='12' height='2' fill='%232b2822'/></svg>">
 <style>
-  @font-face { font-family: "Self Spellcheck"; src: url("../build/SelfSpellcheck-Regular.woff2"); }
-  @font-face { font-family: "Inter Stock"; src: url("../build/Inter-Regular.woff2"); }
-  body { font: 16px/1.5 "Inter Stock", sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; color: #111; }
-  label, h2 { display: block; margin: 1.5rem 0 0.25rem; font-size: 0.875rem; font-weight: normal; color: #555; }
-  textarea { font: 24px/1.5 "Self Spellcheck", sans-serif; width: 100%; box-sizing: border-box; padding: 0.5rem 0.75rem; }
-  pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+  @font-face { font-family: "Self Spellcheck"; src: url("SelfSpellcheck-Regular.woff2") format("woff2"); font-display: block; }
+  @font-face { font-family: "Inter Stock"; src: url("Inter-Regular.woff2") format("woff2"); font-display: swap; }
+  /* colors from zidankazi.com */
+  :root { --paper: #f4eee0; --ink: #2b2822; --faded: rgba(43, 40, 34, 0.6); --rule: rgba(43, 40, 34, 0.16); --link: #64382e; }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); color: var(--ink); font: 16px/1.6 "Inter Stock", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; }
+  main { max-width: 620px; margin: 0 auto; padding: 72px 20px 96px; }
+  h1, h2 { margin: 0; font-weight: normal; }
+  h1 { font-size: 28px; line-height: 1.3; padding-bottom: 12px; margin-bottom: 20px; border-bottom: 1px solid var(--rule); }
+  h2 { font-size: 19px; margin: 44px 0 6px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  label, .small { display: block; font-size: 14px; color: var(--faded); }
+  label, .above { margin: 28px 0 6px; }
+  textarea {
+    display: block; width: 100%; padding: 12px 14px; resize: vertical;
+    font: 24px/1.5 "Self Spellcheck", "Inter Stock", system-ui, sans-serif; color: var(--ink);
+    background: rgba(255, 255, 255, 0.45); border: 1px solid var(--rule); border-radius: 0;
+  }
+  textarea:focus { outline: 2px solid var(--rule); outline-offset: 1px; }
+  #status { min-height: 1.6em; margin: 6px 0 0; }
+  #samples { margin: 14px 0 0; line-height: 2; }
+  #samples button {
+    font: inherit; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 0;
+    padding: 2px 8px; margin: 0 4px 0 0; cursor: pointer;
+  }
+  #samples button:hover { border-color: var(--ink); }
+  pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; min-height: 1.6em; }
+  footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--faded); }
+  footer p { margin-bottom: 6px; }
+  @media (max-width: 480px) {
+    main { padding: 36px 16px 64px; }
+    textarea { font-size: 20px; }
+  }
 </style>
+</head>
+<body>
+<main>
+  <h1>self spellcheck</h1>
+  <!-- the repository is private for now. when it is public its link goes here, beside the title:
+       <a href="https://github.com/zidankazi/self-spellcheck">github</a> -->
 
-<label for="field">Type here. Try: i beleive teh goverment will recieve it tommorow</label>
-<textarea id="field" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+  <p>
+    a font that fixes your typos. type "teh" and you see "the", with a thin line under it so you know the font
+    stepped in.
+  </p>
+  <p>
+    no spellchecker is running and there's no model. about 5,000 common typos are written into the font file as
+    substitution rules, and your browser's own text rendering does the rest. the text doesn't change: copy it and
+    you get what you typed.
+  </p>
 
-<h2>What you typed</h2>
-<pre id="raw"></pre>
+  <label for="field">type here</label>
+  <textarea id="field" rows="4" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">i beleive teh goverment will recieve it tommorow</textarea>
+  <p class="small" id="status" role="status"></p>
 
+  <p class="small" id="samples">
+    some to try:
+    <button type="button">definately</button>
+    <button type="button">seperate</button>
+    <button type="button">doesnt</button>
+    <button type="button">becuase</button>
+    <button type="button">neccessary</button>
+    <button type="button">thier</button>
+    <button type="button">occured</button>
+    <button type="button">peopel</button>
+  </p>
+
+  <p class="small above">what you typed</p>
+  <pre id="raw">i beleive teh goverment will recieve it tommorow</pre>
+
+  <h2>what it won't do</h2>
+  <p>
+    it only knows the typos on its list. a real spellchecker reads the sentence and this can't, so "form" for "from"
+    goes straight past it. it leaves a word alone when it's part of a longer one, which is why "tehran" isn't
+    "theran". and a typo with a capital letter is often left as typed, because most capitalised typos turn out to be
+    somebody's surname.
+  </p>
+  <p>
+    it gets things wrong about once in a million words of ordinary english, mostly words from other languages. "teh"
+    is tea in malay.
+  </p>
+
+  <h2>how it works</h2>
+  <p>
+    a font can swap one shape for another depending on its neighbours. that's how "fi" becomes a single joined
+    shape. here the same mechanism matches a whole misspelled word and swaps the letters that are wrong, one rule
+    per typo. only the shapes change, so the caret, selection and copying all work on the letters you typed.
+  </p>
+
+  <footer>
+    <p><a href="https://zidankazi.com">zidan kazi</a></p>
+    <p>
+      the font is <a href="https://rsms.me/inter/">Inter</a> with the rules added, under the
+      <a href="OFL.txt">SIL Open Font License</a>. part of the word list comes from Apache OpenOffice, under the
+      <a href="APACHE-2.0.txt">Apache License 2.0</a>. <a href="NOTICE.txt">notices</a>.
+    </p>
+  </footer>
+</main>
 <script>
-  // only copies the text down. the font does the correcting.
+  // nothing here corrects anything. it copies the text down, types a sample
+  // into the field, and says whether the font arrived.
   const field = document.getElementById('field')
-  field.oninput = () => (document.getElementById('raw').textContent = field.value)
+  const raw = document.getElementById('raw')
+  const status = document.getElementById('status')
+  const mirror = () => (raw.textContent = field.value)
+  field.oninput = mirror
+  mirror()
+
+  for (const button of document.querySelectorAll('#samples button')) {
+    button.onclick = () => {
+      const gap = field.value && !/\s$/.test(field.value) ? ' ' : ''
+      field.value += gap + button.textContent
+      mirror()
+    }
+  }
+
+  const arrived = () => [...document.fonts].some((face) => face.family.includes('Self Spellcheck') && face.status === 'loaded')
+  const report = () => {
+    status.textContent = arrived()
+      ? 'a line under a word means the font changed how it looks.'
+      : "the font didn't load, so what you see is what you typed. reload to try again."
+  }
+  status.textContent = 'loading the font'
+  document.fonts.load('24px "Self Spellcheck"').then(report, report)
 </script>
+</body>
 </html>

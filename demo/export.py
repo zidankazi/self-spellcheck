@@ -27,7 +27,7 @@ def stale():
 
 def export(address=""):
     if stale():
-        print("building the font, about ten seconds")
+        print("building the font, about ten seconds", flush=True)
         subprocess.run([sys.executable, ROOT / "font/build.py"], check=True)
     shutil.rmtree(SITE, ignore_errors=True)
     SITE.mkdir()
