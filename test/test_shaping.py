@@ -55,7 +55,7 @@ def test_underline_can_be_switched_off(no_underline, inter, wrong, right):
 UNCHANGED = [
     # longer words that merely contain a misspelling
     "tehran", "Tehran", "TEHRAN", "xteh", "Xteh", "XTEH", "tehs", "ateh", "tehteh",
-    "recieves", "unseperated", "seperately", "tommorows",
+    "recievable", "unseperated", "seperates", "tommorows",
     # mixed case is not one of the three written forms
     "tEh", "teH", "TEh", "tEH", "TeH", "rEcieve", "RECIEVe",
     # digits, underscore and hyphen continue a word
@@ -67,6 +67,8 @@ UNCHANGED = [
     "teh\u0301", "e\u0301teh", "teh\u0308", "Z\u0327ehr",
     # letter + apostrophe before the match: one longer word (l'..., o'...)
     "l'teh", "l\u2019teh", "o'teh", "d'independance",
+    # a letter and a dot or slash before the match: a url or a path
+    "www.adn.com", "global.ihs.com", "x.teh", "pathway/hsa/x", "10.1093/ehr/cei124",
     # written forms the list skips: short words only correct in lowercase,
     # longer ones skip a form that is a name
     "Teh", "TEH", "Seh", "EHR", "CNA", "WIHT", "Thier", "Feild", "Cotten", "Freind",
@@ -88,7 +90,7 @@ CORRECTED_IN_CONTEXT = [
     # punctuation and symbols are boundaries
     ("teh.", "the."), ("teh,", "the,"), ("teh!", "the!"), ("teh?", "the?"),
     ("teh:", "the:"), ("teh;", "the;"), ("(teh)", "(the)"), ("[teh]", "[the]"),
-    ('"teh"', '"the"'), ("\u201cteh\u201d", "\u201cthe\u201d"), ("teh/teh", "the/the"),
+    ('"teh"', '"the"'), ("\u201cteh\u201d", "\u201cthe\u201d"), ("teh/teh", "the/teh"),
     ("\u2026teh", "\u2026the"), ("teh\u2014teh", "the\u2014the"), ("teh\u2013teh", "the\u2013the"),
     ("teh&teh", "the&the"), ("*teh*", "*the*"), ("teh=teh", "the=the"),
     # apostrophe after the word, or as a quote mark before it, is a boundary
@@ -159,7 +161,7 @@ ORDINARY = [
     "\u039e\u03b5\u03c3\u03ba\u03b5\u03c0\u03ac\u03b6\u03c9 \u03c4\u03b7\u03bd \u03c8\u03c5\u03c7\u03bf\u03c6\u03b8\u03cc\u03c1\u03b1",
     "the receive separate definitely tomorrow THE Receive",
     "other there ether tether theme them tehn reciept",
-    "x_teh teh_x tehran's Tehran. recieves, unseperate",
+    "x_teh teh_x tehran's Tehran. recievable, unseperate",
 ]
 FEATURES = [
     {},

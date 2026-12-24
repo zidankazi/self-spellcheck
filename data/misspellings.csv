@@ -1,662 +1,1001 @@
-misspelling,correction,skip
-abotu,about,
-abscence,absence,
-accesories,accessories,
-accidant,accident,
-accomodate,accommodate,
-accross,across,
-acheive,achieve,
-acheived,achieved,
-acheiving,achieving,
-acn,can,title upper
-acommodate,accommodate,
-acomodate,accommodate,
-actualyl,actually,
-additinal,additional,
-addtional,additional,
-adequit,adequate,
-adequite,adequate,
-adn,and,title upper
-advanage,advantage,
-affraid,afraid,
-aggresive,aggressive,
-agian,again,
-agreemeent,agreement,
-agreemeents,agreements,
-agreemnet,agreement,
-agreemnets,agreements,
-agressive,aggressive,
-ahppen,happen,
-ahve,have,title upper
-allready,already,
-allwasy,always,
-allwyas,always,
-almots,almost,
-almsot,almost,
-alomst,almost,
-alraedy,already,
-alreayd,already,
-alreday,already,
-alwasy,always,
-alwats,always,
-alwyas,always,
-amde,made,title upper
-amke,make,title upper
-amkes,makes,
-anbd,and,title upper
-apparant,apparent,
-apparrent,apparent,
-appearence,appearance,
-applicaiton,application,
-applicaitons,applications,
-applyed,applied,
-appointiment,appointment,
-approrpiate,appropriate,
-approrpriate,appropriate,
-aquisition,acquisition,
-aquisitions,acquisitions,
-arguement,argument,
-arguements,arguments,
-arond,around,
-artical,article,
-articel,article,
-asdvertising,advertising,
-atention,attention,
-attentioin,attention,
-audeince,audience,
-audiance,audience,
-availalbe,available,
-awya,away,title upper
-aywa,away,title upper
-bakc,back,title upper
-balence,balance,
-ballance,balance,title
-baout,about,
-bcak,back,title upper
-beacuse,because,
-becasue,because,
-becomeing,becoming,
-becomming,becoming,
-becuase,because,
-becuse,because,
-befoer,before,
-beggining,beginning,
-begining,beginning,
-beginining,beginning,
-beleiev,believe,
-beleieve,believe,
-beleif,belief,
-beleive,believe,
-beleived,believed,
-beleives,believes,
-benifit,benefit,
-benifits,benefits,
-betwen,between,
-beutiful,beautiful,
-brodcast,broadcast,
-bve,be,title upper
-caharcter,character,
-calcullated,calculated,
-calulated,calculated,
-candidtae,candidate,
-candidtaes,candidates,
-catagory,category,
-categiory,category,
-certian,certain,
-challange,challenge,
-challanges,challenges,
-chaneg,change,
-chanegs,changes,
-changable,changeable,
-changeing,changing,
-changng,changing,
-charachter,character,
-charachters,characters,
-charactor,character,
-charecter,character,
-charector,character,
-cheif,chief,
-chekc,check,
-chnage,change,
-cieling,ceiling,
-circut,circuit,
-claer,clear,
-claered,cleared,
-claerly,clearly,
-cliant,client,
-cna,can,title upper
-colection,collection,
-comanies,companies,
-comany,company,
-comapnies,companies,
-comapny,company,
-combintation,combination,
-comited,committed,
-comittee,committee,
-commadn,command,
-comming,coming,
-commitee,committee,
-committment,commitment,
-committments,commitments,
-committy,committee,
-comntain,contain,
-comntains,contains,
-compair,compare,
-compleatly,completely,
-compleatness,completeness,
-completly,completely,
-completness,completeness,
-composate,composite,
-comtain,contain,
-comtains,contains,
-comunicate,communicate,
-comunity,community,
-condolances,condolences,
-conected,connected,
-conferance,conference,
-confirmmation,confirmation,
-considerit,considerate,
-considerite,considerate,
-consonent,consonant,
-conspiricy,conspiracy,
-convertable,convertible,
-cooparate,cooperate,
-cooporate,cooperate,
-corproation,corporation,
-corproations,corporations,
-corruptable,corruptible,
-cotten,cotton,title
-coudl,could,
-cpoy,copy,title upper
-ctaegory,category,
-cusotmer,customer,
-cusotmers,customers,
-cutsomer,customer,
-cxan,can,title upper
-danceing,dancing,
-dcument,document,
-deatils,details,
-decison,decision,
-decisons,decisions,
-defendent,defendant,
-definately,definitely,
-deptartment,department,
-desicion,decision,
-desicions,decisions,
-desision,decision,
-desisions,decisions,
-develeoprs,developers,
-devellop,develop,
-develloped,developed,
-develloper,developer,
-devellopers,developers,
-develloping,developing,
-devellopment,development,
-devellopments,developments,
-developement,development,
-developements,developments,
-developor,developer,
-developors,developers,
-develpment,development,
-diaplay,display,
-difefrent,different,
-diferences,differences,
-differance,difference,
-differances,differences,
-differant,different,
-differemt,different,
-differnt,different,
-diffrent,different,
-directers,directors,
-disatisfied,dissatisfied,
-discoverd,discovered,
-disign,design,
-dispaly,display,
-dissonent,dissonant,
-distribusion,distribution,
-divsion,division,
-docuement,document,
-docuemnt,document,
-documetn,document,
-documnet,document,
-documnets,documents,
-doese,does,
-doign,doing,
-doimg,doing,
-doind,doing,
-dollers,dollars,
-donig,doing,
-driveing,driving,
-drnik,drink,
-efel,feel,title upper
-effecient,efficient,
-efort,effort,
-eforts,efforts,
-ehr,her,title upper
-eligable,eligible,
-embarass,embarrass,
-enought,enough,
-equippment,equipment,
-equivalant,equivalent,
-esle,else,title upper
-especally,especially,
-especialyl,especially,
-espesially,especially,
-excellant,excellent,
-excercise,exercise,
-exchagne,exchange,
-exchagnes,exchanges,
-excitment,excitement,
-exhcange,exchange,
-exhcanges,exchanges,
-experiance,experience,
-exprience,experience,
-exprienced,experienced,
-eyt,yet,title upper
-faeture,feature,
-faetures,features,
-familair,familiar,
-familar,familiar,
-familliar,familiar,
-fammiliar,familiar,
-feild,field,title
-feilds,fields,
-fianlly,finally,
-fidn,find,title upper
-finalyl,finally,
-firends,friends,
-firts,first,
-follwo,follow,
-follwoing,following,
-foriegn,foreign,
-forwrd,forward,
-forwrds,forwards,
-foudn,found,
-foward,forward,title
-fowards,forwards,
-freind,friend,title
-freindly,friendly,
-freinds,friends,
-frmo,from,title upper
-furneral,funeral,
-fwe,few,title upper
-garantee,guarantee,
-gaurd,guard,
-gemeral,general,
-geting,getting,
-gievn,given,
-giveing,giving,
-gloabl,global,
-goign,going,
-gonig,going,
-govenment,government,
-goverment,government,
-gruop,group,
-gruops,groups,
-grwo,grow,title upper
-guidlines,guidelines,
-haev,have,title upper
-hapen,happen,
-hapened,happened,
-hapening,happening,
-hapens,happens,
-happend,happened,
-haveing,having,
-hearign,hearing,
-helpfull,helpful,
-hge,he,title upper
-hismelf,himself,
-hlep,help,title upper
-hsa,has,title upper
-hte,the,title upper
-htere,there,
-htese,these,
-htey,they,title upper
-hting,thing,
-htink,think,
-htis,this,title upper
-hvae,have,title upper
-hvaing,having,
-hwich,which,
-idaes,ideas,
-identofy,identify,
-ihs,his,title upper
-imediate,immediate,
-imediatly,immediately,
-immediatly,immediately,
-importent,important,
-importnat,important,
-impossable,impossible,
-improvemnt,improvement,
-improvment,improvement,
-indecate,indicate,
-indenpendence,independence,
-indenpendent,independent,
-indepedent,independent,
-influance,influence,
-infomation,information,
-informatoin,information,
-inital,initial,
-instaleld,installed,
-insted,instead,
-insurence,insurance,
-interum,interim,
-ititial,initial,
-itnerest,interest,
-itnerested,interested,
-itneresting,interesting,
-itnerests,interests,
-iwll,will,title upper
-iwth,with,title upper
-jsut,just,title upper
-jugment,judgment,
-knowldge,knowledge,
-knowlege,knowledge,
-knwo,know,title upper
-knwon,known,
-knwos,knows,
-konwn,known,
-konws,knows,
-labratory,laboratory,
-learnign,learning,
-lenght,length,
-levle,level,
-libary,library,
-librarry,library,
-librery,library,
-liek,like,title upper
-liekd,liked,
-lieutenent,lieutenant,
-liev,live,title upper
-likly,likely,
-lisense,license,
-littel,little,title upper
-litttle,little,
-liuke,like,
-liveing,living,
-loev,love,title upper
-lookign,looking,
-maintenence,maintenance,
-makeing,making,
-managment,management,
-mantain,maintain,
-marraige,marriage,
-memeber,member,
-merchent,merchant,
-mesage,message,
-mesages,messages,
-mispell,misspell,
-mispelling,misspelling,
-mispellings,misspellings,
-mkae,make,title upper
-mkaes,makes,
-mkaing,making,
-moeny,money,
-morgage,mortgage,
-mroe,more,title upper
-mysefl,myself,
-myu,my,title upper
-necassarily,necessarily,
-necassary,necessary,
-neccessarily,necessarily,
-neccessary,necessary,
-necesarily,necessarily,
-necesary,necessary,
-negotiaing,negotiating,
-nkow,know,title upper
-nothign,nothing,
-nver,never,title upper
-nwe,new,title upper
-nwo,now,title upper
-obediant,obedient,
-occassion,occasion,
-occured,occurred,
-occurence,occurrence,
-occurrance,occurrence,
-ocur,occur,title upper
-oeprator,operator,
-oging,going,
-ohter,other,
-omre,more,title upper
-onyl,only,title upper
-oppasite,opposite,
-opperation,operation,
-oppertunity,opportunity,
-opposate,opposite,
-opposible,opposable,
-oppotunities,opportunities,
-oppotunity,opportunity,
-orginization,organization,
-orginized,organized,
-otehr,other,
-owrk,work,title upper
-owuld,would,
-oxident,oxidant,
-papaer,paper,
-parliment,parliament,
-paymetn,payment,
-paymetns,payments,
-pciture,picture,
-peice,piece,
-peices,pieces,
-peolpe,people,
-peopel,people,
-performence,performance,
-perhasp,perhaps,
-perhpas,perhaps,
-permanant,permanent,
-perminent,permanent,
-personalyl,personally,
-pleasent,pleasant,
-poeple,people,
-porblem,problem,
-porblems,problems,
-porvide,provide,
-possable,possible,
-postition,position,
-potentialy,potentially,
-pregnent,pregnant,
-presance,presence,
-probelm,problem,
-probelms,problems,
-prominant,prominent,
-psoition,position,
-ptogress,progress,
-puting,putting,title
-pwoer,power,
-quesion,question,
-quesions,questions,
-questioms,questions,
-questiosn,questions,
-questoin,question,
-quetion,question,
-quetions,questions,
-realyl,really,
-reccomend,recommend,
-reccommend,recommend,
-receieve,receive,
-recieve,receive,
-recieved,received,
-recieving,receiving,
-recomend,recommend,
-recomendation,recommendation,
-recomendations,recommendations,
-recomended,recommended,
-reconize,recognize,
-recrod,record,
-religous,religious,
-reluctent,reluctant,
-remeber,remember,
-reommend,recommend,
-representativs,representatives,
-representives,representatives,
-represetned,represented,
-represnt,represent,
-reserach,research,
-resollution,resolution,
-resorces,resources,
-respomd,respond,
-respomse,response,
-responce,response,
-responsability,responsibility,
-responsibile,responsible,
-responsiblity,responsibility,
-restaraunt,restaurant,
-restuarant,restaurant,
-reult,result,
-reveiw,review,
-reveiwing,reviewing,
-rumers,rumors,
-rwite,write,
-rythm,rhythm,title
-scedule,schedule,
-sceduled,scheduled,
-secratary,secretary,
-sectino,section,
-selectoin,selection,
-sentance,sentence,
-separeate,separate,
-seperate,separate,
-sercumstances,circumstances,
-shcool,school,
-shineing,shining,
-shiped,shipped,
-shoudl,should,
-showinf,showing,
-signifacnt,significant,
-simalar,similar,
-similiar,similar,
-simpyl,simply,
-sincerly,sincerely,
-sitll,still,
-smae,same,title upper
-smoe,some,title upper
-sohw,show,title upper
-soical,social,
-somethign,something,
-someting,something,
-somewaht,somewhat,
-somthing,something,
-somtimes,sometimes,
-soudn,sound,
-soudns,sounds,
-speach,speech,title
-specificaly,specifically,
-specificalyl,specifically,
-statment,statement,
-statments,statements,
-stnad,stand,
-stopry,story,
-stoyr,story,
-stpo,stop,title upper
-strentgh,strength,
-struggel,struggle,
-strugle,struggle,
-studnet,student,
-successfuly,successfully,
-successfulyl,successfully,
-sucess,success,
-sucessfull,successful,
-sufficiant,sufficient,
-suposed,supposed,
-suppossed,supposed,
-suprised,surprised,
-swiming,swimming,
-tahn,than,title upper
-taht,that,title upper
-talekd,talked,
-talkign,talking,
-tecnical,technical,
-teh,the,title upper
-tehy,they,title upper
-termoil,turmoil,
-tghe,the,title upper
-tghis,this,
-thansk,thanks,
-themselfs,themselves,
-theri,their,title
-thgat,that,
-thge,the,title upper
-thier,their,title
-thigsn,things,
-thme,them,title upper
-thna,than,title upper
-thne,then,title upper
-thnig,thing,
-thnigs,things,
-threatend,threatened,
-thsi,this,title upper
-thsoe,those,
-thta,that,title upper
-tihs,this,title upper
-timne,time,title
-tiogether,together,
-tje,the,title upper
-tjhe,the,title upper
-tkae,take,title upper
-tkaes,takes,
-tkaing,taking,
-tlaking,talking,
-todya,today,
-togehter,together,
-tommorow,tomorrow,
-tommorrow,tomorrow,
-tomorow,tomorrow,
-tongiht,tonight,
-tonihgt,tonight,
-totaly,totally,
-totalyl,totally,
-towrad,toward,
-traditionalyl,traditionally,
-transfered,transferred,
-truely,truly,
-truley,truly,
-tryed,tried,
-tthe,the,title upper
-tyhat,that,
-tyhe,the,title upper
-udnerstand,understand,
-understnad,understand,
-unliek,unlike,
-unpleasently,unpleasantly,
-untill,until,
-untilll,until,
-useing,using,
-usualyl,usually,
-veyr,very,title upper
-virtualyl,virtually,
-vrey,very,title upper
-vulnerible,vulnerable,
-waht,what,title upper
-warrent,warrant,
-watn,want,title upper
-wehn,when,title upper
-whcih,which,
-wherre,where,
-whihc,which,
-whta,what,title upper
-wief,wife,title upper
-wihch,which,
-wiht,with,title upper
-windoes,windows,
-wiull,will,
-wnat,want,title upper
-wnated,wanted,
-wnats,wants,
-wohle,whole,
-wokr,work,title upper
-woudl,would,
-wriet,write,
-writting,writing,
-wrod,word,title upper
-wroking,working,
-wtih,with,title upper
-wuould,would,
-wya,way,title upper
-yera,year,title upper
-yeras,years,
-yersa,years,
-yoiu,you,title upper
-ytou,you,title upper
-yuo,you,title upper
-yuor,your,title upper
+misspelling,correction,skip,source
+abilty,ability,,github
+abotu,about,,openoffice
+abscence,absence,,openoffice
+absense,absence,,github
+acccess,access,,github
+accesories,accessories,,openoffice
+accessable,accessible,,github
+accidant,accident,,openoffice
+accomodate,accommodate,,openoffice
+accross,across,,openoffice
+acess,access,,github
+acheive,achieve,,openoffice
+acheived,achieved,,openoffice
+acheiving,achieving,,openoffice
+acn,can,title upper,openoffice
+acommodate,accommodate,,openoffice
+acomodate,accommodate,,openoffice
+actualyl,actually,,openoffice
+additinal,additional,,openoffice
+additionaly,additionally,,github
+additon,addition,title,github
+additonal,additional,,github
+addtional,additional,,openoffice
+adequit,adequate,,openoffice
+adequite,adequate,,openoffice
+aditional,additional,,github
+adn,and,title upper,openoffice
+advanage,advantage,,openoffice
+affraid,afraid,,openoffice
+aggresive,aggressive,,openoffice
+agian,again,,openoffice
+agreemeent,agreement,,openoffice
+agreemeents,agreements,,openoffice
+agreemnet,agreement,,openoffice
+agreemnets,agreements,,openoffice
+agressive,aggressive,,openoffice
+agumented,augmented,,github
+ahppen,happen,,openoffice
+ahve,have,title upper,openoffice
+allready,already,,openoffice
+allwasy,always,,openoffice
+allwyas,always,,openoffice
+almots,almost,,openoffice
+almsot,almost,,openoffice
+alomst,almost,,openoffice
+alraedy,already,,openoffice
+alreayd,already,,openoffice
+alreday,already,,openoffice
+alredy,already,,github
+alternativly,alternatively,,github
+althoguh,although,,github
+alwasy,always,,openoffice
+alwats,always,,openoffice
+alwyas,always,,openoffice
+amde,made,title upper,openoffice
+amke,make,title upper,openoffice
+amkes,makes,,openoffice
+ammended,amended,,github
+ammount,amount,,github
+anbd,and,title upper,openoffice
+apparant,apparent,,openoffice
+apparrent,apparent,,openoffice
+appearence,appearance,,openoffice
+appliation,application,,github
+applicaition,application,,github
+applicaiton,application,,openoffice
+applicaitons,applications,,openoffice
+applicatoin,application,,github
+applyed,applied,,openoffice
+appointiment,appointment,,openoffice
+appropiate,appropriate,,github
+approprite,appropriate,,github
+approriate,appropriate,,github
+approrpiate,appropriate,,openoffice
+approrpriate,appropriate,,openoffice
+aquire,acquire,,github
+aquisition,acquisition,,openoffice
+aquisitions,acquisitions,,openoffice
+arbitary,arbitrary,,github
+arguement,argument,,openoffice
+arguements,arguments,,openoffice
+aribtrary,arbitrary,,github
+arond,around,,openoffice
+artical,article,,openoffice
+articel,article,,openoffice
+arugment,argument,,github
+arugments,arguments,,github
+asdvertising,advertising,,openoffice
+aslo,also,title upper,github
+assignement,assignment,,github
+atention,attention,,openoffice
+attemps,attempts,,github
+attentioin,attention,,openoffice
+attribtues,attributes,,github
+audeince,audience,,openoffice
+audiance,audience,,openoffice
+automaticaly,automatically,,github
+avaiable,available,,github
+avaialble,available,,github
+availabe,available,,github
+availablity,availability,,github
+availalbe,available,,openoffice
+availble,available,,github
+availible,available,,github
+avaliable,available,,github
+avialable,available,,github
+avilable,available,,github
+awya,away,title upper,openoffice
+aywa,away,title upper,openoffice
+bakc,back,title upper,openoffice
+balence,balance,,openoffice
+ballance,balance,title,openoffice
+baout,about,,openoffice
+bcak,back,title upper,openoffice
+beacuse,because,,openoffice
+beahvior,behavior,,github
+becasue,because,,openoffice
+becaues,because,,github
+becomeing,becoming,,openoffice
+becomming,becoming,,openoffice
+becuase,because,,openoffice
+becuse,because,,openoffice
+beeing,being,,github
+befoer,before,,openoffice
+beggining,beginning,,openoffice
+begining,beginning,,openoffice
+beginining,beginning,,openoffice
+beleiev,believe,,openoffice
+beleieve,believe,,openoffice
+beleif,belief,,openoffice
+beleive,believe,,openoffice
+beleived,believed,,openoffice
+beleives,believes,,openoffice
+benifit,benefit,,openoffice
+benifits,benefits,,openoffice
+betweeen,between,,github
+betwen,between,,openoffice
+beutiful,beautiful,,openoffice
+brodcast,broadcast,,openoffice
+brower,browser,title,github
+buid,build,title upper,github
+bulding,building,,github
+bulid,build,,github
+bve,be,title upper,openoffice
+caharcter,character,,openoffice
+calcullated,calculated,,openoffice
+calulated,calculated,,openoffice
+candidtae,candidate,,openoffice
+candidtaes,candidates,,openoffice
+capabilites,capabilities,,github
+catagory,category,,openoffice
+categiory,category,,openoffice
+certian,certain,,openoffice
+challange,challenge,,openoffice
+challanges,challenges,,openoffice
+chaneg,change,,openoffice
+chanegs,changes,,openoffice
+changable,changeable,,openoffice
+changeing,changing,,openoffice
+changges,changes,,github
+changng,changing,,openoffice
+charachter,character,,openoffice
+charachters,characters,,openoffice
+charactor,character,,openoffice
+charecter,character,,openoffice
+charector,character,,openoffice
+cheif,chief,,openoffice
+chekc,check,,openoffice
+chnage,change,,openoffice
+choosen,chosen,,github
+chosing,choosing,,github
+cieling,ceiling,,openoffice
+cildren,children,,github
+circut,circuit,,openoffice
+claer,clear,,openoffice
+claered,cleared,,openoffice
+claerly,clearly,,openoffice
+classses,classes,,github
+cliant,client,,openoffice
+clinet,client,,github
+cna,can,title upper,openoffice
+colection,collection,,openoffice
+colums,columns,,github
+comamnd,command,,github
+comand,command,upper,github
+comanies,companies,,openoffice
+comany,company,,openoffice
+comapnies,companies,,openoffice
+comapny,company,,openoffice
+combintation,combination,,openoffice
+combintion,combination,,github
+combnation,combination,,github
+comited,committed,,openoffice
+comitted,committed,,github
+comittee,committee,,openoffice
+commadn,command,,openoffice
+commerical,commercial,,github
+comming,coming,,openoffice
+commited,committed,,github
+commitee,committee,,openoffice
+commiting,committing,,github
+committment,commitment,,openoffice
+committments,commitments,,openoffice
+committy,committee,,openoffice
+commmand,command,,github
+commnad,command,,github
+comntain,contain,,openoffice
+comntains,contains,,openoffice
+comonent,component,,github
+compair,compare,,openoffice
+comparision,comparison,,github
+compleatly,completely,,openoffice
+compleatness,completeness,,openoffice
+completly,completely,,openoffice
+completness,completeness,,openoffice
+compliation,compilation,,github
+componet,component,,github
+componets,components,,github
+composate,composite,,openoffice
+comtain,contain,,openoffice
+comtains,contains,,openoffice
+comunicate,communicate,,openoffice
+comunity,community,,openoffice
+concurency,concurrency,,github
+conditon,condition,,github
+condolances,condolences,,openoffice
+conected,connected,,openoffice
+conection,connection,,github
+conferance,conference,,openoffice
+configuation,configuration,,github
+configuraiton,configuration,,github
+confirmmation,confirmation,,openoffice
+conjuction,conjunction,,github
+considerit,considerate,,openoffice
+considerite,considerate,,openoffice
+consonent,consonant,,openoffice
+conspiricy,conspiracy,,openoffice
+containter,container,,github
+contianer,container,,github
+continous,continuous,,github
+continously,continuously,,github
+contraints,constraints,,github
+contributer,contributor,,github
+contributers,contributors,,github
+contruct,construct,,github
+convertable,convertible,,openoffice
+convinience,convenience,,github
+convinient,convenient,,github
+cooparate,cooperate,,openoffice
+cooporate,cooperate,,openoffice
+coresponding,corresponding,,github
+corproation,corporation,,openoffice
+corproations,corporations,,openoffice
+correponding,corresponding,,github
+corruptable,corruptible,,openoffice
+cotten,cotton,title,openoffice
+coudl,could,,openoffice
+cpoy,copy,title upper,openoffice
+creats,creates,,github
+ctaegory,category,,openoffice
+curent,current,,github
+curently,currently,,github
+currenly,currently,,github
+cusotmer,customer,,openoffice
+cusotmers,customers,,openoffice
+cutsomer,customer,,openoffice
+cxan,can,title upper,openoffice
+danceing,dancing,,openoffice
+databsae,database,,github
+databse,database,,github
+datbase,database,,github
+dcument,document,,openoffice
+deafult,default,,github
+deatils,details,,openoffice
+decison,decision,,openoffice
+decisons,decisions,,openoffice
+decription,description,,github
+defalt,default,title,github
+defalut,default,,github
+defendent,defendant,,openoffice
+definately,definitely,,openoffice
+definiton,definition,,github
+defintion,definition,,github
+defintions,definitions,,github
+defualt,default,,github
+degredation,degradation,,github
+deptartment,department,,openoffice
+desicion,decision,,openoffice
+desicions,decisions,,openoffice
+desision,decision,,openoffice
+desisions,decisions,,openoffice
+destory,destroy,,github
+determins,determines,,github
+develeoprs,developers,,openoffice
+devellop,develop,,openoffice
+develloped,developed,,openoffice
+develloper,developer,,openoffice
+devellopers,developers,,openoffice
+develloping,developing,,openoffice
+devellopment,development,,openoffice
+devellopments,developments,,openoffice
+developement,development,,openoffice
+developements,developments,,openoffice
+developor,developer,,openoffice
+developors,developers,,openoffice
+developped,developed,,github
+developping,developing,,github
+develpment,development,,openoffice
+diaplay,display,,openoffice
+dictionnary,dictionary,,github
+difefrent,different,,openoffice
+diferences,differences,,openoffice
+diferent,different,,github
+differance,difference,,openoffice
+differances,differences,,openoffice
+differant,different,,openoffice
+differemt,different,,openoffice
+differnt,different,,openoffice
+diffrent,different,,openoffice
+direclty,directly,,github
+direcotry,directory,,github
+directers,directors,,openoffice
+directoy,directory,,github
+diretory,directory,,github
+disatisfied,dissatisfied,,openoffice
+discoverd,discovered,,openoffice
+discpline,discipline,,github
+disign,design,,openoffice
+dispaly,display,,openoffice
+dissonent,dissonant,,openoffice
+distribusion,distribution,,openoffice
+divsion,division,,openoffice
+docuement,document,,openoffice
+docuemnt,document,,openoffice
+documenation,documentation,,github
+documentaion,documentation,,github
+documetn,document,,openoffice
+documnet,document,,openoffice
+documnets,documents,,openoffice
+doese,does,,openoffice
+doign,doing,,openoffice
+doimg,doing,,openoffice
+doind,doing,,openoffice
+dollers,dollars,,openoffice
+donig,doing,,openoffice
+downlaod,download,,github
+driveing,driving,,openoffice
+drnik,drink,,openoffice
+editting,editing,,github
+efel,feel,title upper,openoffice
+effecient,efficient,,openoffice
+efort,effort,,openoffice
+eforts,efforts,,openoffice
+ehr,her,title upper,openoffice
+elemnts,elements,,github
+eligable,eligible,,openoffice
+embarass,embarrass,,openoffice
+embeded,embedded,,github
+emtpy,empty,,github
+enought,enough,,openoffice
+enountered,encountered,,github
+enviornment,environment,,github
+enviroment,environment,,github
+environement,environment,,github
+environemnt,environment,,github
+envrionment,environment,,github
+equippment,equipment,,openoffice
+equivalant,equivalent,,openoffice
+errror,error,,github
+esle,else,title upper,openoffice
+especally,especially,,openoffice
+especialyl,especially,,openoffice
+espesially,especially,,openoffice
+evalute,evaluate,,github
+evironment,environment,,github
+excellant,excellent,,openoffice
+excercise,exercise,,openoffice
+exchagne,exchange,,openoffice
+exchagnes,exchanges,,openoffice
+excitment,excitement,,openoffice
+exection,execution,,github
+exhcange,exchange,,openoffice
+exhcanges,exchanges,,openoffice
+exisiting,existing,,github
+exisitng,existing,,github
+existance,existence,,github
+exmaple,example,,github
+exmaples,examples,,github
+experiance,experience,,openoffice
+explaination,explanation,,github
+explicitely,explicitly,,github
+explicity,explicitly,,github
+explict,explicit,,github
+explictly,explicitly,,github
+exprience,experience,,openoffice
+exprienced,experienced,,openoffice
+extensionn,extension,,github
+extremly,extremely,,github
+eyt,yet,title upper,openoffice
+faeture,feature,,openoffice
+faetures,features,,openoffice
+familair,familiar,,openoffice
+familar,familiar,,openoffice
+familliar,familiar,,openoffice
+fammiliar,familiar,,openoffice
+farmework,framework,,github
+feild,field,title,openoffice
+feilds,fields,,openoffice
+fianlly,finally,,openoffice
+fidn,find,title upper,openoffice
+fileds,fields,,github
+finalyl,finally,,openoffice
+firends,friends,,openoffice
+firsrt,first,,github
+firts,first,,openoffice
+flexiblity,flexibility,,github
+follwing,following,,github
+follwo,follow,,openoffice
+follwoing,following,,openoffice
+folowing,following,,github
+foriegn,foreign,,openoffice
+forwrd,forward,,openoffice
+forwrds,forwards,,openoffice
+foudn,found,,openoffice
+foward,forward,title,openoffice
+fowards,forwards,,openoffice
+framwork,framework,,github
+freind,friend,title,openoffice
+freindly,friendly,,openoffice
+freinds,friends,,openoffice
+frmo,from,title upper,openoffice
+fucntion,function,,github
+fuction,function,,github
+funciton,function,,github
+functionallity,functionality,,github
+fundations,foundations,,github
+funtion,function,,github
+funtionality,functionality,,github
+funtions,functions,,github
+furneral,funeral,,openoffice
+furture,future,,github
+futher,further,,github
+fwe,few,title upper,openoffice
+garantee,guarantee,,openoffice
+gaurantee,guarantee,,github
+gaurd,guard,,openoffice
+gemeral,general,,openoffice
+geting,getting,,openoffice
+gievn,given,,openoffice
+giveing,giving,,openoffice
+gloabl,global,,openoffice
+goign,going,,openoffice
+gonig,going,,openoffice
+govenment,government,,openoffice
+goverment,government,,openoffice
+gruop,group,,openoffice
+gruops,groups,,openoffice
+grwo,grow,title upper,openoffice
+guarenteed,guaranteed,,github
+guidlines,guidelines,,openoffice
+haev,have,title upper,openoffice
+hapen,happen,,openoffice
+hapened,happened,,openoffice
+hapening,happening,,openoffice
+hapens,happens,,openoffice
+happend,happened,,openoffice
+haveing,having,,openoffice
+hearign,hearing,,openoffice
+heighest,highest,,github
+heirarchy,hierarchy,,github
+helpfull,helpful,,openoffice
+hge,he,title upper,openoffice
+hismelf,himself,,openoffice
+hlep,help,title upper,openoffice
+hsa,has,title upper,openoffice
+hte,the,title upper,openoffice
+htere,there,,openoffice
+htese,these,,openoffice
+htey,they,title upper,openoffice
+hting,thing,,openoffice
+htink,think,,openoffice
+htis,this,title upper,openoffice
+hvae,have,title upper,openoffice
+hvaing,having,,openoffice
+hwich,which,,openoffice
+idaes,ideas,,openoffice
+identifer,identifier,,github
+identofy,identify,,openoffice
+imediate,immediate,,openoffice
+imediatly,immediately,,openoffice
+immediatly,immediately,,openoffice
+implemenation,implementation,,github
+implementaiton,implementation,,github
+implmentation,implementation,,github
+implmented,implemented,,github
+importent,important,,openoffice
+importnat,important,,openoffice
+impossable,impossible,,openoffice
+improssible,impossible,,github
+improvemnt,improvement,,openoffice
+improvment,improvement,,openoffice
+improvments,improvements,,github
+incomming,incoming,,github
+indecate,indicate,,openoffice
+indenpendence,independence,,openoffice
+indenpendent,independent,,openoffice
+indepedent,independent,,openoffice
+influance,influence,,openoffice
+infomation,information,,openoffice
+informatoin,information,,openoffice
+inheritence,inheritance,,github
+inital,initial,,openoffice
+inlcude,include,,github
+inprovements,improvements,,github
+instace,instance,,github
+instalation,installation,,github
+instaled,installed,,github
+instaleld,installed,,openoffice
+installtion,installation,,github
+insted,instead,,openoffice
+instnace,instance,,github
+insurence,insurance,,openoffice
+intall,install,,github
+intalled,installed,,github
+intead,instead,,github
+inteded,intended,,github
+inteface,interface,,github
+integate,integrate,,github
+interger,integer,,github
+intergration,integration,,github
+interum,interim,,openoffice
+intial,initial,,github
+intructions,instructions,,github
+ititial,initial,,openoffice
+itnerest,interest,,openoffice
+itnerested,interested,,openoffice
+itneresting,interesting,,openoffice
+itnerests,interests,,openoffice
+iwll,will,title upper,openoffice
+iwth,with,title upper,openoffice
+jsut,just,title upper,openoffice
+jugment,judgment,,openoffice
+keybard,keyboard,,github
+knowldge,knowledge,,openoffice
+knowlege,knowledge,,openoffice
+knwo,know,title upper,openoffice
+knwon,known,,openoffice
+knwos,knows,,openoffice
+konwn,known,,openoffice
+konws,knows,,openoffice
+labled,labeled,,github
+lables,labels,,github
+labratory,laboratory,,openoffice
+langauge,language,,github
+langauges,languages,,github
+lastest,latest,,github
+learnign,learning,,openoffice
+lenght,length,,openoffice
+lenghts,lengths,,github
+levle,level,,openoffice
+libaries,libraries,,github
+libary,library,,openoffice
+librarry,library,,openoffice
+librery,library,,openoffice
+liek,like,title upper,openoffice
+liekd,liked,,openoffice
+lieutenent,lieutenant,,openoffice
+liev,live,title upper,openoffice
+likly,likely,,openoffice
+lisense,license,,openoffice
+listner,listener,,github
+listners,listeners,,github
+littel,little,title upper,openoffice
+litttle,little,,openoffice
+liuke,like,,openoffice
+liveing,living,,openoffice
+loev,love,title upper,openoffice
+lookign,looking,,openoffice
+maintenence,maintenance,,openoffice
+makeing,making,,openoffice
+managment,management,,openoffice
+mantain,maintain,,openoffice
+manualy,manually,,github
+marraige,marriage,,openoffice
+maximun,maximum,,github
+maxiumum,maximum,,github
+maxmimum,maximum,,github
+mechansim,mechanism,,github
+mehtod,method,,github
+memeber,member,,openoffice
+merchent,merchant,,openoffice
+mesage,message,,openoffice
+mesages,messages,,openoffice
+migth,might,,github
+mininal,minimal,,github
+mininum,minimum,,github
+minumum,minimum,,github
+mising,missing,title,github
+mispell,misspell,,openoffice
+mispelling,misspelling,,openoffice
+mispellings,misspellings,,openoffice
+mkae,make,title upper,openoffice
+mkaes,makes,,openoffice
+mkaing,making,,openoffice
+moeny,money,,openoffice
+morgage,mortgage,,openoffice
+mroe,more,title upper,openoffice
+muliple,multiple,,github
+mulitple,multiple,,github
+multipe,multiple,,github
+mutiple,multiple,,github
+mutliple,multiple,,github
+mysefl,myself,,openoffice
+myu,my,title upper,openoffice
+necassarily,necessarily,,openoffice
+necassary,necessary,,openoffice
+neccessarily,necessarily,,openoffice
+neccessary,necessary,,openoffice
+necesarily,necessarily,,openoffice
+necesary,necessary,,openoffice
+negotiaing,negotiating,,openoffice
+netowrk,network,,github
+nkow,know,title upper,openoffice
+nothign,nothing,,openoffice
+nver,never,title upper,openoffice
+nwe,new,title upper,openoffice
+nwo,now,title upper,openoffice
+obediant,obedient,,openoffice
+obejct,object,,github
+occassion,occasion,,openoffice
+occassionally,occasionally,,github
+occured,occurred,,openoffice
+occurence,occurrence,,openoffice
+occuring,occurring,,github
+occurrance,occurrence,,openoffice
+ocur,occur,title upper,openoffice
+oeprator,operator,,openoffice
+offical,official,,github
+oging,going,,openoffice
+ohter,other,,openoffice
+ommitted,omitted,,github
+omre,more,title upper,openoffice
+oncurrent,concurrent,,github
+onyl,only,title upper,openoffice
+oppasite,opposite,,openoffice
+opperation,operation,,openoffice
+oppertunity,opportunity,,openoffice
+opposate,opposite,,openoffice
+opposible,opposable,,openoffice
+oppotunities,opportunities,,openoffice
+oppotunity,opportunity,,openoffice
+optimizaton,optimization,,github
+optionnal,optional,,github
+orginal,original,,github
+orginization,organization,,openoffice
+orginized,organized,,openoffice
+otehr,other,,openoffice
+ouptut,output,,github
+ouput,output,,github
+owrk,work,title upper,openoffice
+owuld,would,,openoffice
+oxident,oxidant,,openoffice
+pacakge,package,,github
+packge,package,,github
+papaer,paper,,openoffice
+paramater,parameter,,github
+paramaters,parameters,,github
+paramter,parameter,,github
+paramters,parameters,,github
+parition,partition,,github
+parliment,parliament,,openoffice
+paymetn,payment,,openoffice
+paymetns,payments,,openoffice
+pciture,picture,,openoffice
+peform,perform,,github
+peice,piece,,openoffice
+peices,pieces,,openoffice
+peolpe,people,,openoffice
+peopel,people,,openoffice
+perfomance,performance,,github
+performace,performance,,github
+performence,performance,,openoffice
+perhasp,perhaps,,openoffice
+perhpas,perhaps,,openoffice
+permanant,permanent,,openoffice
+perminent,permanent,,openoffice
+personalyl,personally,,openoffice
+philosphy,philosophy,,github
+plase,please,title,github
+platfrom,platform,,github
+pleasent,pleasant,,openoffice
+poeple,people,,openoffice
+porblem,problem,,openoffice
+porblems,problems,,openoffice
+porject,project,,github
+porvide,provide,,openoffice
+possable,possible,,openoffice
+postition,position,,openoffice
+postive,positive,,github
+potentialy,potentially,,openoffice
+pratice,practice,,github
+preceeded,preceded,,github
+preceeding,preceding,,github
+prefered,preferred,,github
+pregnent,pregnant,,openoffice
+presance,presence,,openoffice
+presense,presence,,github
+priviledges,privileges,,github
+probelm,problem,,openoffice
+probelms,problems,,openoffice
+proccess,process,,github
+prominant,prominent,,openoffice
+protocal,protocol,,github
+protocl,protocol,,github
+psoition,position,,openoffice
+ptogress,progress,,openoffice
+publising,publishing,,github
+puting,putting,title,openoffice
+pwoer,power,,openoffice
+quesion,question,,openoffice
+quesions,questions,,openoffice
+questioms,questions,,openoffice
+questiosn,questions,,openoffice
+questoin,question,,openoffice
+quetion,question,,openoffice
+quetions,questions,,openoffice
+realyl,really,,openoffice
+reccomend,recommend,,openoffice
+reccommend,recommend,,openoffice
+reccommended,recommended,,github
+receieve,receive,,openoffice
+recieve,receive,,openoffice
+recieved,received,,openoffice
+reciever,receiver,,github
+recieves,receives,,github
+recieving,receiving,,openoffice
+recomend,recommend,,openoffice
+recomendation,recommendation,,openoffice
+recomendations,recommendations,,openoffice
+recomended,recommended,,openoffice
+recommanded,recommended,,github
+reconize,recognize,,openoffice
+recrod,record,,openoffice
+refering,referring,,github
+refernce,reference,,github
+relase,release,,github
+relevent,relevant,title,github
+religous,religious,,openoffice
+reluctent,reluctant,,openoffice
+remeber,remember,,openoffice
+reommend,recommend,,openoffice
+replacememt,replacement,,github
+represenation,representation,,github
+representativs,representatives,,openoffice
+representives,representatives,,openoffice
+represetned,represented,,openoffice
+represnt,represent,,openoffice
+repsonse,response,,github
+reqeusts,requests,,github
+requried,required,,github
+requries,requires,,github
+requst,request,,github
+reserach,research,,openoffice
+resollution,resolution,,openoffice
+resorces,resources,,openoffice
+resouce,resource,,github
+resouces,resources,,github
+respomd,respond,,openoffice
+respomse,response,,openoffice
+responce,response,,openoffice
+responsability,responsibility,,openoffice
+responsibile,responsible,,openoffice
+responsiblity,responsibility,,openoffice
+respository,repository,,github
+restaraunt,restaurant,,openoffice
+restuarant,restaurant,,openoffice
+retreive,retrieve,,github
+retreived,retrieved,,github
+retrive,retrieve,,github
+retrived,retrieved,,github
+retrun,return,,github
+retruns,returns,,github
+retun,return,,github
+retuns,returns,,github
+returs,returns,,github
+reult,result,,openoffice
+reutrn,return,,github
+reveiw,review,,openoffice
+reveiwing,reviewing,,openoffice
+ropository,repository,,github
+rumers,rumors,,openoffice
+runing,running,,github
+runnig,running,,github
+runnning,running,,github
+rwite,write,,openoffice
+rythm,rhythm,title,openoffice
+scedule,schedule,,openoffice
+sceduled,scheduled,,openoffice
+seach,search,title,github
+secratary,secretary,,openoffice
+sectino,section,,openoffice
+selectoin,selection,,openoffice
+sentance,sentence,,openoffice
+separeate,separate,,openoffice
+sepcific,specific,,github
+seperate,separate,,mine
+seperated,separated,,github
+seperately,separately,,github
+sercumstances,circumstances,,openoffice
+serivce,service,,github
+serveral,several,,github
+shcool,school,,openoffice
+shineing,shining,,openoffice
+shiped,shipped,,openoffice
+shold,should,title,github
+shoud,should,,github
+shoudl,should,,openoffice
+showinf,showing,,openoffice
+shuold,should,,github
+signifacnt,significant,,openoffice
+signle,single,,github
+simalar,similar,,openoffice
+similiar,similar,,openoffice
+simpyl,simply,,openoffice
+sincerly,sincerely,,openoffice
+sitll,still,,openoffice
+smae,same,title upper,openoffice
+smoe,some,title upper,openoffice
+sofware,software,,github
+sohw,show,title upper,openoffice
+soical,social,,openoffice
+somethign,something,,openoffice
+someting,something,,openoffice
+somewaht,somewhat,,openoffice
+somthing,something,,openoffice
+somtimes,sometimes,,openoffice
+souce,source,,github
+soudn,sound,,openoffice
+soudns,sounds,,openoffice
+speach,speech,title,openoffice
+specifc,specific,,github
+specifed,specified,,github
+specificaly,specifically,,openoffice
+specificalyl,specifically,,openoffice
+specificed,specified,,github
+ssue,issue,title upper,github
+statment,statement,,openoffice
+statments,statements,,openoffice
+stirng,string,,github
+stnad,stand,,openoffice
+stopry,story,,openoffice
+stoyr,story,,openoffice
+stpo,stop,title upper,openoffice
+strentgh,strength,,openoffice
+struggel,struggle,,openoffice
+strugle,struggle,,openoffice
+studnet,student,,openoffice
+succesful,successful,,github
+succesfully,successfully,,github
+successfullly,successfully,,github
+successfuly,successfully,,openoffice
+successfulyl,successfully,,openoffice
+sucess,success,,openoffice
+sucessful,successful,,github
+sucessfull,successful,,openoffice
+sucessfully,successfully,,github
+sufficent,sufficient,,github
+sufficiant,sufficient,,openoffice
+suport,support,,github
+suposed,supposed,,openoffice
+suppossed,supposed,,openoffice
+supress,suppress,,github
+supressed,suppressed,,github
+suprised,surprised,,openoffice
+swiming,swimming,,openoffice
+sytem,system,,github
+tahn,than,title upper,openoffice
+taht,that,title upper,openoffice
+talekd,talked,,openoffice
+talkign,talking,,openoffice
+targetted,targeted,,github
+targetting,targeting,,github
+tecnical,technical,,openoffice
+teh,the,title upper,openoffice
+tehy,they,title upper,openoffice
+termoil,turmoil,,openoffice
+tghe,the,title upper,openoffice
+tghis,this,,openoffice
+thansk,thanks,,openoffice
+themselfs,themselves,,openoffice
+theri,their,title,openoffice
+thgat,that,,openoffice
+thge,the,title upper,openoffice
+thier,their,title,openoffice
+thigsn,things,,openoffice
+thme,them,title upper,openoffice
+thna,than,title upper,openoffice
+thne,then,title upper,openoffice
+thnig,thing,,openoffice
+thnigs,things,,openoffice
+threatend,threatened,,openoffice
+thsi,this,title upper,openoffice
+thsoe,those,,openoffice
+thta,that,title upper,openoffice
+tihs,this,title upper,openoffice
+timne,time,title,openoffice
+tiogether,together,,openoffice
+tje,the,title upper,openoffice
+tjhe,the,title upper,openoffice
+tkae,take,title upper,openoffice
+tkaes,takes,,openoffice
+tkaing,taking,,openoffice
+tlaking,talking,,openoffice
+todya,today,,openoffice
+togehter,together,,openoffice
+tommorow,tomorrow,,mine
+tommorrow,tomorrow,,mine
+tomorow,tomorrow,,openoffice
+tongiht,tonight,,openoffice
+tonihgt,tonight,,openoffice
+totaly,totally,,openoffice
+totalyl,totally,,openoffice
+towrad,toward,,openoffice
+traditionalyl,traditionally,,openoffice
+tranactions,transactions,,github
+tranform,transform,,github
+tranlate,translate,,github
+transfered,transferred,,openoffice
+transfering,transferring,,github
+truely,truly,,openoffice
+truley,truly,,openoffice
+tryed,tried,,openoffice
+tthe,the,title upper,openoffice
+tyhat,that,,openoffice
+tyhe,the,title upper,openoffice
+udnerstand,understand,,openoffice
+udpate,update,,github
+understnad,understand,,openoffice
+unecessary,unnecessary,,github
+unkown,unknown,,github
+unliek,unlike,,openoffice
+unpleasently,unpleasantly,,openoffice
+unqiue,unique,,github
+unsuccesful,unsuccessful,,github
+untill,until,,openoffice
+untilll,until,,openoffice
+usally,usually,,github
+useage,usage,,github
+usefull,useful,,github
+useing,using,,openoffice
+usig,using,title upper,github
+usualyl,usually,,openoffice
+usuing,using,,github
+utilties,utilities,,github
+varaible,variable,,github
+varaibles,variables,,github
+varible,variable,,github
+verion,version,,github
+verison,version,,github
+veyr,very,title upper,openoffice
+virtualyl,virtually,,openoffice
+vrey,very,title upper,openoffice
+vulnerible,vulnerable,,openoffice
+waht,what,title upper,openoffice
+warrent,warrant,,openoffice
+watn,want,title upper,openoffice
+webiste,website,,github
+wehn,when,title upper,openoffice
+whcih,which,,openoffice
+wherre,where,,openoffice
+wheter,whether,,github
+whihc,which,,openoffice
+whta,what,title upper,openoffice
+wief,wife,title upper,openoffice
+wihch,which,,openoffice
+wiht,with,title upper,openoffice
+wihtout,without,,github
+windoes,windows,,openoffice
+wiull,will,,openoffice
+wnat,want,title upper,openoffice
+wnated,wanted,,openoffice
+wnats,wants,,openoffice
+wohle,whole,,openoffice
+wokr,work,title upper,openoffice
+woudl,would,,openoffice
+wriet,write,,openoffice
+writen,written,,github
+writting,writing,,openoffice
+wrod,word,title upper,openoffice
+wroking,working,,openoffice
+wtih,with,title upper,openoffice
+wuould,would,,openoffice
+wya,way,title upper,openoffice
+yera,year,title upper,openoffice
+yeras,years,,openoffice
+yersa,years,,openoffice
+yoiu,you,title upper,openoffice
+ytou,you,title upper,openoffice
+yuo,you,title upper,openoffice
+yuor,your,title upper,openoffice

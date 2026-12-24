@@ -20,6 +20,78 @@ Apache 2.0 lets the pairs be redistributed inside an OFL font as long as the
 license and the notice above travel with it. `font/build.py` puts
 `APACHE-2.0.txt` in `build/` next to `OFL.txt`.
 
+The other 340 pairs are not taken from anywhere. `make_list.py` treats every
+single slip of a common English word (two letters swapped, a letter dropped,
+doubled or mistyped) as a candidate, and uses the GitHub Typo Corpus only to
+count how many repositories fixed each one. The next section is why.
+
+## The GitHub Typo Corpus, and what its terms say
+
+This is my reading of the terms. It is not legal advice, and where I say
+something is uncertain, it is.
+
+What the sources state:
+
+- The dataset's own README, under
+  [Terms](https://github.com/mhagiwara/github-typo-corpus#terms): "The
+  copyright and license terms of the individual commits and texts contained
+  in the dataset follow the terms of the repositories they belong to. We
+  collect and publish the GitHub Typo Corpus under GitHub's Acceptable Use
+  Policies—5. Scraping and API Usage Restrictions. Let us know if you find
+  any copyright issues regarding the dataset." The repository has no license
+  file, and GitHub reports no license for it.
+- The paper ([Hagiwara and Mita, 2019](https://arxiv.org/abs/1911.12893),
+  section 4.1): a repository "has to be distributed under a permissive
+  license to allow derived work", and "we allowed apache-2.0 [...], mit [...],
+  bsd-3-clause [...], bsd-2-clause [...], cc0-1.0 [...], unlicense [...],
+  cc-by-4.0 [...], and bsl-1.0". Also: "A repository's number of stars, size,
+  and license are determined as of the event", meaning at the time of a pull
+  request between November 2017 and September 2019.
+- The collection code agrees:
+  [`VALID_LICENSES`](https://github.com/mhagiwara/github-typo-corpus/blob/master/src/collect_repositories.py)
+  is the same eight.
+- GitHub's [Acceptable Use Policies](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies#7-information-usage-restrictions),
+  the section the README points to (now numbered 7): "You may use information
+  from our Service for the following reasons [...]: Researchers may use
+  public, non-personal information from the Service for research purposes,
+  only if any publications resulting from that research are open access.
+  Archivists may use public information from the Service for archival
+  purposes." And: "You may not use information from the Service [...] for
+  spamming purposes".
+- The copy. The download link in the README returns 404. `fetch.py` takes the
+  Wayback Machine's capture of that same URL from 17 February 2026 (SHA-256
+  `98219d27...`). Every record in it has the repository URL and commit hash,
+  so each one can be traced. A copy on Hugging Face with those fields
+  stripped and no license is what I used before I found this one; it is no
+  longer used.
+
+Three ways to use it:
+
+1. **Only to count, with the pairs written here.** Nothing from the corpus is
+   reproduced, in the repository or in the font: what comes out is a number
+   per candidate. None of the terms above restrict that. What stays
+   uncertain: the corpus as a compilation has no license of its own, and
+   GitHub's policy speaks of research and archival use and doesn't mention
+   anything else. No attribution is required by the terms; the paper is
+   credited here anyway. **This is the one I built.**
+2. **Taking word pairs from records traced to permissively licensed
+   repositories.** The terms point to each repository's license, and by the
+   paper and the code all of them were one of eight permissive licenses when
+   collected. Those allow reuse; MIT, BSD, Apache and BSL ask that the
+   copyright and license notice stay with "all copies or substantial
+   portions", and CC BY asks for attribution. What stays uncertain: whether a
+   two-word pair is a portion of anything, whether a license has changed
+   since 2019, and again the compilation. Done carefully it would mean
+   recording, for each pair, the repositories it came from and their
+   licenses.
+3. **Taking pairs from the whole corpus without tracing.** The same terms as
+   2, on the authors' word that every repository qualified, with nothing
+   checked.
+
+The list comes out nearly the same under 1 as it would under 2, because a
+typo that many people make is a single slip of a common word. The difference
+is where the words come from: under 1 the corpus contributes counts.
+
 ## Used to filter the list, not included
 
 | What | Where | License |
@@ -37,16 +109,12 @@ to the list, so their terms don't reach the font.
 
 | What | Where | License |
 |---|---|---|
-| English Wikipedia shards 19, 20 and 21 of 41 | as above | CC BY-SA 3.0 and GFDL |
-| GitHub Typo Corpus (Hagiwara and Mita, 2019), a copy without its metadata | https://huggingface.co/datasets/chirunder/github_typo_corrections at `57d581f` | None stated on this copy. The authors' terms are those of the repositories each commit came from. Their own download link no longer works |
+| English Wikipedia shards 19 to 22 of 41: false corrections, half-typed words | as above | CC BY-SA 3.0 and GFDL |
+| GitHub Typo Corpus, the half of its repositories that no word was ranked on: coverage | as above | as above |
 
 ## Considered and not used
 
 - Wikipedia's lists of common misspellings, and the lists built on them
   (codespell, typos, misspell): CC BY-SA at the root, which doesn't fit an
   OFL font.
-- The GitHub Typo Corpus as a source of words. It has the best evidence of
-  how often each typo is made, but its terms are a mix of per-repository
-  licenses and the only copy I could find carries no license at all. It is
-  used here to measure coverage and nothing else.
 - Birkbeck, Holbrook, Aspell and Norvig's error lists: no clear license.

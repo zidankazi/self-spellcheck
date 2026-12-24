@@ -44,13 +44,18 @@ FILES = {
         f"{WIKI}/train-00020-of-00041.parquet",
         "79ee06627f4ba2fec056fcd23c077a29238bbcbacc3187e8d1a0b47e663e9c7a",
     ),
+    "wiki-heldout2.parquet": (
+        f"{WIKI}/train-00022-of-00041.parquet",
+        "50ba80435bf2fd0b818533a1ca3118454a3ae275dc2250e0b68dc852dd03f3d2",
+    ),
     "wiki-heldout.parquet": (
         f"{WIKI}/train-00021-of-00041.parquet",
         "e9f695672d916793439d8f48893ecde94c61b0eb038a0034c4e1f1f194205979",
     ),
-    "github-typos.parquet": (
-        f"{HF}/chirunder/github_typo_corrections/resolve/57d581ff2bb13cec9c7d56d71f27d40319446c59/data/train-00000-of-00001-aeb59e07ad0a4436.parquet",
-        "4ff2fccd363f519a11447e079513b4c51b6275a6a17b6b483f81e078c6f0a9fe",
+    # the original download is gone. this is the wayback machine's copy of it.
+    "github-typo-corpus.jsonl.gz": (
+        "http://web.archive.org/web/20260217103607id_/https://github-typo-corpus.s3.amazonaws.com/data/github-typo-corpus.v1.0.0.jsonl.gz",
+        "98219d275a49ad28fca832891876c255581b890d893b6d9c974ceb454ba2909d",
     ),
 }
 

@@ -1,6 +1,12 @@
 # uv run data/make_list.py
-# openoffice's autocorrect list -> data/misspellings.csv, with every pair it
-# drops and why in data/dropped.csv. needs sources/ (uv run data/fetch.py).
+# writes data/misspellings.csv, and every pair it drops and why to
+# data/dropped.csv. needs sources/ (uv run data/fetch.py).
+#
+# the pairs come from two places. openoffice's autocorrect list goes in
+# first. then, up to 1,000 pairs, the typos developers most often fix on
+# github. those are not copied from anywhere: a candidate is any single slip
+# of a common english word, and the github typo corpus only says how many
+# repositories fixed it. data/SOURCES.md has the reasoning.
 #
 # a pair is dropped when the typo is a word in its own right, in english or
 # in one of six other languages, when it is the start of a word ("whic"
@@ -14,19 +20,22 @@
 
 import csv
 import re
+from collections import Counter, defaultdict
 import tarfile
 import unicodedata
 import zipfile
 from pathlib import Path
 
 from corpus import SOURCES, word_counts
+from typos import typos
 
 DATA = Path(__file__).resolve().parent
 ROWS = "qwertyuiop", "asdfghjkl", "zxcvbnm"
 VOWELS = "aeiou"
 
-# the five words the prototype started with, and its two length-changing ones
-PROTOTYPE = [("seperate", "separate"), ("tommorow", "tomorrow"), ("tommorrow", "tomorrow")]
+# from the prototype, and not in openoffice's list
+MINE = [("seperate", "separate"), ("tommorow", "tomorrow"), ("tommorrow", "tomorrow")]
+SIZE = 1000
 
 
 def openoffice_pairs():
@@ -92,8 +101,30 @@ def foreign(lowercase):
     return {s for s in stems if s.islower()} if lowercase else {s.lower() for s in stems if not s.islower()}
 
 
+def github_pairs(common, counts):
+    # most-fixed first. the correction has to be a word a general writer
+    # uses: common in scowl and at least three times per million words of
+    # wikipedia. that keeps "boolean" and "async" out.
+    fixes = defaultdict(Counter)
+    for (typed, fixed), repos in typos("chosen").items():
+        typo, right = typed.lower(), fixed.lower()
+        if right in common and counts[right] >= 150 and right in slips(typo):
+            fixes[typo][right] += len(repos)
+    pairs = []
+    for typo, rights in fixes.items():
+        (right, repos), *others = rights.most_common()
+        # fixed in at least five projects, and not fixed to something else a
+        # fifth as often. four letters or more: on wikipedia most of the wrong
+        # corrections came from three-letter typos, and "amd", "usd" and "tp"
+        # would be more of the same.
+        if len(typo) >= 4 and repos >= 5 and not (others and others[0][1] * 5 >= repos):
+            pairs.append((repos, typo, right))
+    return [(typo, right) for _, typo, right in sorted(pairs, key=lambda p: (-p[0], p[1]))]
+
+
 def main():
     words = {w for w in scowl("-words", 80) if w.islower()}
+    common = {w for w in scowl("-words", 60) if w.islower()}
     names = {w.lower() for w in scowl("-upper", 95) | scowl("-proper-names", 95)} | foreign(lowercase=False)
     names |= {w.lower() for w in (SOURCES / "first-names.txt").read_text().split()}
     with open(SOURCES / "surnames.csv") as f:
@@ -110,8 +141,7 @@ def main():
     with open(DATA / "exclude.csv") as f:
         excluded = {row["form"]: row["reason"] for row in csv.DictReader(f)}
 
-    kept, dropped = [], []
-    for typo, right in sorted(set(openoffice_pairs() + PROTOTYPE)):
+    def why_not(typo, right):
         # a rival is another word the typo could stand for: reached by a slip
         # no stranger than the listed correction needs, and at least a
         # twentieth as common
@@ -121,32 +151,48 @@ def main():
             if word in words and word != right and rank <= near.get(right, 5) and counts[word] * 20 >= counts[right]
         )
         if typo in words:
-            dropped.append((typo, right, "is a word"))
-        elif right not in words:
-            dropped.append((typo, right, "correction is not a word"))
-        elif typo in starts:
-            dropped.append((typo, right, f"is the start of {starts[typo]}"))
-        elif typo in elsewhere:
-            dropped.append((typo, right, "is a word in another language"))
-        elif rivals:
-            dropped.append((typo, right, "could also be " + " ".join(rivals)))
-        elif typo in excluded:
-            dropped.append((typo, right, excluded[typo]))
-        else:
-            short = len(typo) <= 4
-            skip = []
-            if short or typo in names or typo.capitalize() in excluded:
-                skip.append("title")
-            if short or typo in abbreviations or typo.upper() in excluded:
-                skip.append("upper")
-            kept.append((typo, right, " ".join(skip)))
+            return "is a word"
+        if right not in words:
+            return "correction is not a word"
+        if typo in starts:
+            return f"is the start of {starts[typo]}"
+        if typo in elsewhere or typo.removesuffix("s") in elsewhere:  # "ressources" is a french plural
+            return "is a word in another language"
+        if rivals:
+            return "could also be " + " ".join(rivals)
+        return excluded.get(typo)
 
-    for name, header, rows in (("misspellings.csv", "misspelling,correction,skip", kept), ("dropped.csv", "misspelling,correction,why", dropped)):
+    def skipped(typo):
+        short = len(typo) <= 4
+        title = short or typo in names or typo.capitalize() in excluded
+        upper = short or typo in abbreviations or typo.upper() in excluded
+        return " ".join(name for name, skip in (("title", title), ("upper", upper)) if skip)
+
+    candidates = [(typo, right, "openoffice") for typo, right in sorted(openoffice_pairs())]
+    candidates += [(typo, right, "mine") for typo, right in MINE]
+    candidates += [(typo, right, "github") for typo, right in github_pairs(common, counts)]
+
+    kept, dropped, seen = [], [], set()
+    for typo, right, source in candidates:
+        if typo in seen or len(kept) >= SIZE:
+            continue
+        seen.add(typo)
+        reason = why_not(typo, right)
+        if reason:
+            dropped.append((typo, right, source, reason))
+        else:
+            kept.append((typo, right, skipped(typo), source))
+
+    for name, header, rows in (
+        ("misspellings.csv", "misspelling,correction,skip,source", sorted(kept)),
+        ("dropped.csv", "misspelling,correction,source,why", sorted(dropped)),
+    ):
         with open(DATA / name, "w", newline="") as f:
             writer = csv.writer(f, lineterminator="\n")
             writer.writerow(header.split(","))
             writer.writerows(rows)
-    print(f"{len(kept)} pairs kept, {len(dropped)} dropped")
+    by_source = Counter(source for *_, source in kept)
+    print(f"{len(kept)} pairs kept ({', '.join(f'{n} {s}' for s, n in by_source.items())}), {len(dropped)} dropped")
 
 
 if __name__ == "__main__":
