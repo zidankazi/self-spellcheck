@@ -41,7 +41,7 @@ const CORRECTED = [
   ['I will recieve teh package tommorow.', 'I will receive the package tomorrow.'],
 ]
 const UNCHANGED = [
-  'tehran', 'Tehran', 'xteh', 'tehs', 'recieves', 'seperately', 'tEh', 'TEh',
+  'tehran', 'Tehran', 'xteh', 'tehs', 'recievable', 'seperates', 'tEh', 'TEh', 'www.adn.com', 'pathway/hsa/x',
   'teh2', '2teh', 'teh_', '_teh', 'teh-teh', 'Lien-teh', 'RECIEVE-', 'tehé', 'éteh', 'teh\u0301', "l'teh", 'l’teh',
   'Teh', 'TEH', 'EHR', 'Feild', 'the', 'THE', 'receive', 'tomorrow',
   'The quick brown fox jumps over the lazy dog.', 'AVATAR To: Wolf (A-B) 10:30 -> 3 x 4',
@@ -50,7 +50,7 @@ const UNCHANGED = [
 const TYPED = [
   ['tehran', ['t', 'te', 'the_', 'tehr', 'tehra', 'tehran']],
   ['teh cat', ['t', 'te', 'the_', 'the _', 'the c_', 'the ca_', 'the cat_']],
-  ['recieves', ['r', 're', 'rec', 'reci', 'recie', 'reciev', 'receive_', 'recieves']],
+  ['recieveable', ['r', 're', 'rec', 'reci', 'recie', 'reciev', 'receive_', 'recievea', 'recieveab', 'recieveabl', 'recieveable']],
   ['tommorrow', ['t', 'to', 'tom', 'tomm', 'tommo', 'tommor', 'tommorr', 'tommorro', 'tomorrow_']],
   ['tomorow', ['t', 'to', 'tom', 'tomo', 'tomor', 'tomoro', 'tomorrow_']],
 ]
@@ -248,8 +248,8 @@ async function checkTyping(context, check, note, name) {
 
   await start('seperate teh')
   await caret(8)
-  await page.keyboard.type('d')
-  check('"seperated teh": only the second word stays corrected', await shows('seperated the_'))
+  await page.keyboard.type('s')
+  check('"seperates teh": only the second word stays corrected', await shows('seperates the_'))
 
   await start('teh recieve tommorrow')
   await page.keyboard.press('ControlOrMeta+a')
