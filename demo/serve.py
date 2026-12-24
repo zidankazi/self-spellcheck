@@ -23,7 +23,7 @@ except OSError as error:
     sys.exit(f"port {port} is taken by something else. try another one:\n\n  uv run demo/serve.py {port + 1}\n")
 
 export()
-print(f"\n  http://localhost:{port}/\n\nctrl-c to stop")
+print(f"\n  http://localhost:{port}/\n\nctrl-c to stop", flush=True)
 try:
     server.serve_forever()
 except KeyboardInterrupt:
