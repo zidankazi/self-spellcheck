@@ -12,11 +12,12 @@ import csv
 SUFFIX = ".spell"  # the underlined copy of a glyph
 
 
-def read_pairs(path):
+def read_words(path):
+    # every written form of every pair, as (typed, shown)
     with open(path, newline="") as f:
-        pairs = [(row["misspelling"], row["correction"]) for row in csv.DictReader(f)]
-    wrongs = [wrong for wrong, _ in pairs]
-    for wrong, right in pairs:
+        rows = [(row["misspelling"], row["correction"], row["skip"].split()) for row in csv.DictReader(f)]
+    wrongs = [wrong for wrong, _, _ in rows]
+    for wrong, right, _ in rows:
         for word in (wrong, right):
             if not (word.isascii() and word.isalpha() and word.islower()):
                 raise ValueError(f"{word!r}: entries must be lowercase a-z")
@@ -26,21 +27,22 @@ def read_pairs(path):
             raise ValueError(f"{wrong!r}: listed more than once")
         if right in wrongs:
             raise ValueError(f"{right!r}: a correction is itself a misspelling")
-    return pairs
+    return [form for row in rows for form in forms(*row)]
 
 
-def cased(pairs):
-    # longest first. rules are tried in order, and every word has a "followed
-    # by a word character: do nothing" rule that would swallow a longer
-    # misspelling starting with the same letters.
-    words = [(case(wrong), case(right)) for wrong, right in pairs for case in (str.lower, str.capitalize, str.upper)]
-    return sorted(words, key=lambda word: (-len(word[0]), word[0]))
+def forms(wrong, right, skip=()):
+    # lowercase, Titlecase, UPPERCASE. a pair can skip one: "Teh" is a
+    # surname and "EHR" an abbreviation, though "teh" and "ehr" are nothing.
+    cases = {"lower": str.lower, "title": str.capitalize, "upper": str.upper}
+    return [(case(wrong), case(right)) for name, case in cases.items() if name not in skip]
 
 
 def align(wrong, right):
     # edit-distance alignment, as (typed, shown) pieces. only the pieces that
     # differ in length change the glyph count, so everywhere else the caret
     # still has one glyph per typed character.
+    if len(wrong) == len(right):
+        return list(zip(wrong, right))  # letter for letter, even if "aywa" is a shorter edit away
     n, m = len(wrong), len(right)
     cost = [[i + j if not i or not j else 0 for j in range(m + 1)] for i in range(n + 1)]
     for i in range(1, n + 1):
@@ -105,7 +107,7 @@ class Lookups:
             yield f"lookup spell_{self.kind}_{i} {{\n{subs}}} spell_{self.kind}_{i};\n"
 
 
-def feature_code(pairs, glyph, word_glyphs, letter_glyphs, apostrophes, underline=True):
+def feature_code(words, glyph, word_glyphs, letter_glyphs, apostrophes, underline=True):
     # returns the feature file text and the underlined glyphs it refers to,
     # as {copy: original}. `glyph` maps a character to its glyph name.
     copies = {}
@@ -132,7 +134,10 @@ def feature_code(pairs, glyph, word_glyphs, letter_glyphs, apostrophes, underlin
             f"  sub {' '.join(marked)};\n"
         )
 
-    words = cased(pairs)
+    # longest first. rules are tried in order, and every word has a "more
+    # word follows: do nothing" rule that would swallow a longer misspelling
+    # starting with the same letters.
+    words = sorted(words, key=lambda word: (-len(word[0]), word[0]))
     starts = sorted({glyph[wrong[0]] for wrong, _ in words})
     word_lookup = (
         "lookup spell_words {\n"
