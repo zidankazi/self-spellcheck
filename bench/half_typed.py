@@ -14,7 +14,7 @@ from rules import read_words
 
 typed = {wrong for wrong, _ in read_words(ROOT / "data/misspellings.csv")}
 known = {w.lower() for kind in ("-words", "-upper", "-proper-names") for w in scowl(kind, 80)}
-counts = word_counts("wiki-heldout2")
+counts = word_counts("wiki-heldout3")
 total = sum(counts.values())
 
 flashes = []

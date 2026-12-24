@@ -1,4 +1,5 @@
-# underlined copies of letters, for words the font has corrected.
+# the glyphs the rules need: underlined copies of letters, for words the font
+# has corrected, and end-of-word letters.
 #
 # each copy is a composite: the original letter (so its outline and hinting
 # are reused) plus one shared bar stretched to the letter's advance width.
@@ -95,3 +96,17 @@ def position_like_originals(font, copies):
                         anchors = subtable.BaseArray.BaseRecord[bases.index(original)]
                         subtable.BaseArray.BaseRecord.append(copy.deepcopy(anchors))
                         bases.append(name)
+
+
+def add_ends(font, ends):
+    # the end-of-word glyphs. they only exist while the rules run and are
+    # never drawn, so a bare copy of the letter is enough.
+    classes = font["GDEF"].table.GlyphClassDef.classDefs
+    for name, original in ends.items():
+        pen = TTGlyphPen(font.getGlyphSet())
+        pen.addComponent(original, (1, 0, 0, 1, 0, 0))
+        glyph = pen.glyph()
+        glyph.components[0].flags |= _g_l_y_f.USE_MY_METRICS
+        add_glyph(font, name, glyph, font["hmtx"][original][0])
+        if original in classes:
+            classes[name] = classes[original]

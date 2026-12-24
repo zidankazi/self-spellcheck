@@ -1,15 +1,12 @@
 misspelling,correction,skip,source
-abilty,ability,,github
+dont,don't,title upper,included
+arent,aren't,title upper,included
 abotu,about,,openoffice
 abscence,absence,,openoffice
-absense,absence,,github
-acccess,access,,github
 accesories,accessories,,openoffice
-accessable,accessible,,github
 accidant,accident,,openoffice
 accomodate,accommodate,,openoffice
 accross,across,,openoffice
-acess,access,,github
 acheive,achieve,,openoffice
 acheived,achieved,,openoffice
 acheiving,achieving,,openoffice
@@ -18,13 +15,9 @@ acommodate,accommodate,,openoffice
 acomodate,accommodate,,openoffice
 actualyl,actually,,openoffice
 additinal,additional,,openoffice
-additionaly,additionally,,github
-additon,addition,title,github
-additonal,additional,,github
 addtional,additional,,openoffice
 adequit,adequate,,openoffice
 adequite,adequate,,openoffice
-aditional,additional,,github
 adn,and,title upper,openoffice
 advanage,advantage,,openoffice
 affraid,afraid,,openoffice
@@ -35,7 +28,6 @@ agreemeents,agreements,,openoffice
 agreemnet,agreement,,openoffice
 agreemnets,agreements,,openoffice
 agressive,aggressive,,openoffice
-agumented,augmented,,github
 ahppen,happen,,openoffice
 ahve,have,title upper,openoffice
 allready,already,,openoffice
@@ -47,65 +39,35 @@ alomst,almost,,openoffice
 alraedy,already,,openoffice
 alreayd,already,,openoffice
 alreday,already,,openoffice
-alredy,already,,github
-alternativly,alternatively,,github
-althoguh,although,,github
 alwasy,always,,openoffice
 alwats,always,,openoffice
 alwyas,always,,openoffice
 amde,made,title upper,openoffice
 amke,make,title upper,openoffice
 amkes,makes,,openoffice
-ammended,amended,,github
-ammount,amount,,github
 anbd,and,title upper,openoffice
 apparant,apparent,,openoffice
 apparrent,apparent,,openoffice
 appearence,appearance,,openoffice
-appliation,application,,github
-applicaition,application,,github
 applicaiton,application,,openoffice
 applicaitons,applications,,openoffice
-applicatoin,application,,github
 applyed,applied,,openoffice
 appointiment,appointment,,openoffice
-appropiate,appropriate,,github
-approprite,appropriate,,github
-approriate,appropriate,,github
 approrpiate,appropriate,,openoffice
 approrpriate,appropriate,,openoffice
-aquire,acquire,,github
 aquisition,acquisition,,openoffice
 aquisitions,acquisitions,,openoffice
-arbitary,arbitrary,,github
 arguement,argument,,openoffice
 arguements,arguments,,openoffice
-aribtrary,arbitrary,,github
 arond,around,,openoffice
 artical,article,,openoffice
 articel,article,,openoffice
-arugment,argument,,github
-arugments,arguments,,github
 asdvertising,advertising,,openoffice
-aslo,also,title upper,github
-assignement,assignment,,github
-atention,attention,,openoffice
-attemps,attempts,,github
+atention,attention,title,openoffice
 attentioin,attention,,openoffice
-attribtues,attributes,,github
 audeince,audience,,openoffice
 audiance,audience,,openoffice
-automaticaly,automatically,,github
-avaiable,available,,github
-avaialble,available,,github
-availabe,available,,github
-availablity,availability,,github
 availalbe,available,,openoffice
-availble,available,,github
-availible,available,,github
-avaliable,available,,github
-avialable,available,,github
-avilable,available,,github
 awya,away,title upper,openoffice
 aywa,away,title upper,openoffice
 bakc,back,title upper,openoffice
@@ -114,14 +76,11 @@ ballance,balance,title,openoffice
 baout,about,,openoffice
 bcak,back,title upper,openoffice
 beacuse,because,,openoffice
-beahvior,behavior,,github
 becasue,because,,openoffice
-becaues,because,,github
 becomeing,becoming,,openoffice
 becomming,becoming,,openoffice
 becuase,because,,openoffice
 becuse,because,,openoffice
-beeing,being,,github
 befoer,before,,openoffice
 beggining,beginning,,openoffice
 begining,beginning,,openoffice
@@ -134,21 +93,15 @@ beleived,believed,,openoffice
 beleives,believes,,openoffice
 benifit,benefit,,openoffice
 benifits,benefits,,openoffice
-betweeen,between,,github
 betwen,between,,openoffice
 beutiful,beautiful,,openoffice
 brodcast,broadcast,,openoffice
-brower,browser,title,github
-buid,build,title upper,github
-bulding,building,,github
-bulid,build,,github
 bve,be,title upper,openoffice
 caharcter,character,,openoffice
 calcullated,calculated,,openoffice
 calulated,calculated,,openoffice
 candidtae,candidate,,openoffice
 candidtaes,candidates,,openoffice
-capabilites,capabilities,,github
 catagory,category,,openoffice
 categiory,category,,openoffice
 certian,certain,,openoffice
@@ -158,7 +111,6 @@ chaneg,change,,openoffice
 chanegs,changes,,openoffice
 changable,changeable,,openoffice
 changeing,changing,,openoffice
-changges,changes,,github
 changng,changing,,openoffice
 charachter,character,,openoffice
 charachters,characters,,openoffice
@@ -168,130 +120,73 @@ charector,character,,openoffice
 cheif,chief,,openoffice
 chekc,check,,openoffice
 chnage,change,,openoffice
-choosen,chosen,,github
-chosing,choosing,,github
 cieling,ceiling,,openoffice
-cildren,children,,github
 circut,circuit,,openoffice
 claer,clear,,openoffice
 claered,cleared,,openoffice
 claerly,clearly,,openoffice
-classses,classes,,github
 cliant,client,,openoffice
-clinet,client,,github
 cna,can,title upper,openoffice
 colection,collection,,openoffice
-colums,columns,,github
-comamnd,command,,github
-comand,command,upper,github
 comanies,companies,,openoffice
 comany,company,,openoffice
 comapnies,companies,,openoffice
 comapny,company,,openoffice
 combintation,combination,,openoffice
-combintion,combination,,github
-combnation,combination,,github
 comited,committed,,openoffice
-comitted,committed,,github
 comittee,committee,,openoffice
 commadn,command,,openoffice
-commerical,commercial,,github
 comming,coming,,openoffice
-commited,committed,,github
 commitee,committee,,openoffice
-commiting,committing,,github
 committment,commitment,,openoffice
 committments,commitments,,openoffice
 committy,committee,,openoffice
-commmand,command,,github
-commnad,command,,github
 comntain,contain,,openoffice
 comntains,contains,,openoffice
-comonent,component,,github
-compair,compare,,openoffice
-comparision,comparison,,github
+compair,compare,title,openoffice
 compleatly,completely,,openoffice
 compleatness,completeness,,openoffice
 completly,completely,,openoffice
 completness,completeness,,openoffice
-compliation,compilation,,github
-componet,component,,github
-componets,components,,github
 composate,composite,,openoffice
 comtain,contain,,openoffice
 comtains,contains,,openoffice
 comunicate,communicate,,openoffice
 comunity,community,,openoffice
-concurency,concurrency,,github
-conditon,condition,,github
 condolances,condolences,,openoffice
 conected,connected,,openoffice
-conection,connection,,github
 conferance,conference,,openoffice
-configuation,configuration,,github
-configuraiton,configuration,,github
 confirmmation,confirmation,,openoffice
-conjuction,conjunction,,github
 considerit,considerate,,openoffice
 considerite,considerate,,openoffice
 consonent,consonant,,openoffice
 conspiricy,conspiracy,,openoffice
-containter,container,,github
-contianer,container,,github
-continous,continuous,,github
-continously,continuously,,github
-contraints,constraints,,github
-contributer,contributor,,github
-contributers,contributors,,github
-contruct,construct,,github
 convertable,convertible,,openoffice
-convinience,convenience,,github
-convinient,convenient,,github
 cooparate,cooperate,,openoffice
 cooporate,cooperate,,openoffice
-coresponding,corresponding,,github
 corproation,corporation,,openoffice
 corproations,corporations,,openoffice
-correponding,corresponding,,github
 corruptable,corruptible,,openoffice
 cotten,cotton,title,openoffice
 coudl,could,,openoffice
 cpoy,copy,title upper,openoffice
-creats,creates,,github
 ctaegory,category,,openoffice
-curent,current,,github
-curently,currently,,github
-currenly,currently,,github
 cusotmer,customer,,openoffice
 cusotmers,customers,,openoffice
 cutsomer,customer,,openoffice
 cxan,can,title upper,openoffice
 danceing,dancing,,openoffice
-databsae,database,,github
-databse,database,,github
-datbase,database,,github
 dcument,document,,openoffice
-deafult,default,,github
 deatils,details,,openoffice
 decison,decision,,openoffice
 decisons,decisions,,openoffice
-decription,description,,github
-defalt,default,title,github
-defalut,default,,github
 defendent,defendant,,openoffice
 definately,definitely,,openoffice
-definiton,definition,,github
-defintion,definition,,github
-defintions,definitions,,github
-defualt,default,,github
-degredation,degradation,,github
-deptartment,department,,openoffice
+deptartment,department,title,openoffice
 desicion,decision,,openoffice
 desicions,decisions,,openoffice
 desision,decision,,openoffice
 desisions,decisions,,openoffice
-destory,destroy,,github
-determins,determines,,github
 develeoprs,developers,,openoffice
 devellop,develop,,openoffice
 develloped,developed,,openoffice
@@ -304,37 +199,26 @@ developement,development,,openoffice
 developements,developments,,openoffice
 developor,developer,,openoffice
 developors,developers,,openoffice
-developped,developed,,github
-developping,developing,,github
 develpment,development,,openoffice
 diaplay,display,,openoffice
-dictionnary,dictionary,,github
 difefrent,different,,openoffice
 diferences,differences,,openoffice
-diferent,different,,github
 differance,difference,,openoffice
 differances,differences,,openoffice
 differant,different,,openoffice
 differemt,different,,openoffice
 differnt,different,,openoffice
 diffrent,different,,openoffice
-direclty,directly,,github
-direcotry,directory,,github
 directers,directors,,openoffice
-directoy,directory,,github
-diretory,directory,,github
 disatisfied,dissatisfied,,openoffice
 discoverd,discovered,,openoffice
-discpline,discipline,,github
 disign,design,,openoffice
 dispaly,display,,openoffice
 dissonent,dissonant,,openoffice
 distribusion,distribution,,openoffice
-divsion,division,,openoffice
+divsion,division,title,openoffice
 docuement,document,,openoffice
 docuemnt,document,,openoffice
-documenation,documentation,,github
-documentaion,documentation,,github
 documetn,document,,openoffice
 documnet,document,,openoffice
 documnets,documents,,openoffice
@@ -344,106 +228,61 @@ doimg,doing,,openoffice
 doind,doing,,openoffice
 dollers,dollars,,openoffice
 donig,doing,,openoffice
-downlaod,download,,github
 driveing,driving,,openoffice
 drnik,drink,,openoffice
-editting,editing,,github
 efel,feel,title upper,openoffice
 effecient,efficient,,openoffice
 efort,effort,,openoffice
 eforts,efforts,,openoffice
 ehr,her,title upper,openoffice
-elemnts,elements,,github
 eligable,eligible,,openoffice
 embarass,embarrass,,openoffice
-embeded,embedded,,github
-emtpy,empty,,github
 enought,enough,,openoffice
-enountered,encountered,,github
-enviornment,environment,,github
-enviroment,environment,,github
-environement,environment,,github
-environemnt,environment,,github
-envrionment,environment,,github
 equippment,equipment,,openoffice
 equivalant,equivalent,,openoffice
-errror,error,,github
 esle,else,title upper,openoffice
 especally,especially,,openoffice
 especialyl,especially,,openoffice
 espesially,especially,,openoffice
-evalute,evaluate,,github
-evironment,environment,,github
 excellant,excellent,,openoffice
 excercise,exercise,,openoffice
 exchagne,exchange,,openoffice
 exchagnes,exchanges,,openoffice
 excitment,excitement,,openoffice
-exection,execution,,github
 exhcange,exchange,,openoffice
 exhcanges,exchanges,,openoffice
-exisiting,existing,,github
-exisitng,existing,,github
-existance,existence,,github
-exmaple,example,,github
-exmaples,examples,,github
 experiance,experience,,openoffice
-explaination,explanation,,github
-explicitely,explicitly,,github
-explicity,explicitly,,github
-explict,explicit,,github
-explictly,explicitly,,github
 exprience,experience,,openoffice
 exprienced,experienced,,openoffice
-extensionn,extension,,github
-extremly,extremely,,github
 eyt,yet,title upper,openoffice
 faeture,feature,,openoffice
 faetures,features,,openoffice
 familair,familiar,,openoffice
 familar,familiar,,openoffice
-familliar,familiar,,openoffice
+familliar,familiar,title,openoffice
 fammiliar,familiar,,openoffice
-farmework,framework,,github
 feild,field,title,openoffice
 feilds,fields,,openoffice
 fianlly,finally,,openoffice
 fidn,find,title upper,openoffice
-fileds,fields,,github
 finalyl,finally,,openoffice
 firends,friends,,openoffice
-firsrt,first,,github
 firts,first,,openoffice
-flexiblity,flexibility,,github
-follwing,following,,github
 follwo,follow,,openoffice
 follwoing,following,,openoffice
-folowing,following,,github
 foriegn,foreign,,openoffice
 forwrd,forward,,openoffice
 forwrds,forwards,,openoffice
 foudn,found,,openoffice
 foward,forward,title,openoffice
 fowards,forwards,,openoffice
-framwork,framework,,github
 freind,friend,title,openoffice
 freindly,friendly,,openoffice
 freinds,friends,,openoffice
 frmo,from,title upper,openoffice
-fucntion,function,,github
-fuction,function,,github
-funciton,function,,github
-functionallity,functionality,,github
-fundations,foundations,,github
-funtion,function,,github
-funtionality,functionality,,github
-funtions,functions,,github
 furneral,funeral,,openoffice
-furture,future,,github
-futher,further,,github
 fwe,few,title upper,openoffice
 garantee,guarantee,,openoffice
-gaurantee,guarantee,,github
 gaurd,guard,,openoffice
 gemeral,general,,openoffice
 geting,getting,,openoffice
@@ -457,7 +296,6 @@ goverment,government,,openoffice
 gruop,group,,openoffice
 gruops,groups,,openoffice
 grwo,grow,title upper,openoffice
-guarenteed,guaranteed,,github
 guidlines,guidelines,,openoffice
 haev,have,title upper,openoffice
 hapen,happen,,openoffice
@@ -467,8 +305,6 @@ hapens,happens,,openoffice
 happend,happened,,openoffice
 haveing,having,,openoffice
 hearign,hearing,,openoffice
-heighest,highest,,github
-heirarchy,hierarchy,,github
 helpfull,helpful,,openoffice
 hge,he,title upper,openoffice
 hismelf,himself,,openoffice
@@ -485,23 +321,15 @@ hvae,have,title upper,openoffice
 hvaing,having,,openoffice
 hwich,which,,openoffice
 idaes,ideas,,openoffice
-identifer,identifier,,github
 identofy,identify,,openoffice
 imediate,immediate,,openoffice
 imediatly,immediately,,openoffice
 immediatly,immediately,,openoffice
-implemenation,implementation,,github
-implementaiton,implementation,,github
-implmentation,implementation,,github
-implmented,implemented,,github
 importent,important,,openoffice
 importnat,important,,openoffice
 impossable,impossible,,openoffice
-improssible,impossible,,github
 improvemnt,improvement,,openoffice
 improvment,improvement,,openoffice
-improvments,improvements,,github
-incomming,incoming,,github
 indecate,indicate,,openoffice
 indenpendence,independence,,openoffice
 indenpendent,independent,,openoffice
@@ -509,29 +337,11 @@ indepedent,independent,,openoffice
 influance,influence,,openoffice
 infomation,information,,openoffice
 informatoin,information,,openoffice
-inheritence,inheritance,,github
 inital,initial,,openoffice
-inlcude,include,,github
-inprovements,improvements,,github
-instace,instance,,github
-instalation,installation,,github
-instaled,installed,,github
 instaleld,installed,,openoffice
-installtion,installation,,github
 insted,instead,,openoffice
-instnace,instance,,github
 insurence,insurance,,openoffice
-intall,install,,github
-intalled,installed,,github
-intead,instead,,github
-inteded,intended,,github
-inteface,interface,,github
-integate,integrate,,github
-interger,integer,,github
-intergration,integration,,github
 interum,interim,,openoffice
-intial,initial,,github
-intructions,instructions,,github
 ititial,initial,,openoffice
 itnerest,interest,,openoffice
 itnerested,interested,,openoffice
@@ -541,7 +351,6 @@ iwll,will,title upper,openoffice
 iwth,with,title upper,openoffice
 jsut,just,title upper,openoffice
 jugment,judgment,,openoffice
-keybard,keyboard,,github
 knowldge,knowledge,,openoffice
 knowlege,knowledge,,openoffice
 knwo,know,title upper,openoffice
@@ -549,17 +358,10 @@ knwon,known,,openoffice
 knwos,knows,,openoffice
 konwn,known,,openoffice
 konws,knows,,openoffice
-labled,labeled,,github
-lables,labels,,github
 labratory,laboratory,,openoffice
-langauge,language,,github
-langauges,languages,,github
-lastest,latest,,github
 learnign,learning,,openoffice
 lenght,length,,openoffice
-lenghts,lengths,,github
 levle,level,,openoffice
-libaries,libraries,,github
 libary,library,,openoffice
 librarry,library,,openoffice
 librery,library,,openoffice
@@ -569,34 +371,21 @@ lieutenent,lieutenant,,openoffice
 liev,live,title upper,openoffice
 likly,likely,,openoffice
 lisense,license,,openoffice
-listner,listener,,github
-listners,listeners,,github
 littel,little,title upper,openoffice
 litttle,little,,openoffice
 liuke,like,,openoffice
-liveing,living,,openoffice
+liveing,living,title,openoffice
 loev,love,title upper,openoffice
 lookign,looking,,openoffice
 maintenence,maintenance,,openoffice
 makeing,making,,openoffice
 managment,management,,openoffice
 mantain,maintain,,openoffice
-manualy,manually,,github
 marraige,marriage,,openoffice
-maximun,maximum,,github
-maxiumum,maximum,,github
-maxmimum,maximum,,github
-mechansim,mechanism,,github
-mehtod,method,,github
 memeber,member,,openoffice
 merchent,merchant,,openoffice
 mesage,message,,openoffice
 mesages,messages,,openoffice
-migth,might,,github
-mininal,minimal,,github
-mininum,minimum,,github
-minumum,minimum,,github
-mising,missing,title,github
 mispell,misspell,,openoffice
 mispelling,misspelling,,openoffice
 mispellings,misspellings,,openoffice
@@ -606,11 +395,6 @@ mkaing,making,,openoffice
 moeny,money,,openoffice
 morgage,mortgage,,openoffice
 mroe,more,title upper,openoffice
-muliple,multiple,,github
-mulitple,multiple,,github
-multipe,multiple,,github
-mutiple,multiple,,github
-mutliple,multiple,,github
 mysefl,myself,,openoffice
 myu,my,title upper,openoffice
 necassarily,necessarily,,openoffice
@@ -620,28 +404,21 @@ neccessary,necessary,,openoffice
 necesarily,necessarily,,openoffice
 necesary,necessary,,openoffice
 negotiaing,negotiating,,openoffice
-netowrk,network,,github
 nkow,know,title upper,openoffice
 nothign,nothing,,openoffice
 nver,never,title upper,openoffice
 nwe,new,title upper,openoffice
 nwo,now,title upper,openoffice
 obediant,obedient,,openoffice
-obejct,object,,github
 occassion,occasion,,openoffice
-occassionally,occasionally,,github
 occured,occurred,,openoffice
 occurence,occurrence,,openoffice
-occuring,occurring,,github
 occurrance,occurrence,,openoffice
 ocur,occur,title upper,openoffice
 oeprator,operator,,openoffice
-offical,official,,github
 oging,going,,openoffice
 ohter,other,,openoffice
-ommitted,omitted,,github
 omre,more,title upper,openoffice
-oncurrent,concurrent,,github
 onyl,only,title upper,openoffice
 oppasite,opposite,,openoffice
 opperation,operation,,openoffice
@@ -650,72 +427,42 @@ opposate,opposite,,openoffice
 opposible,opposable,,openoffice
 oppotunities,opportunities,,openoffice
 oppotunity,opportunity,,openoffice
-optimizaton,optimization,,github
-optionnal,optional,,github
-orginal,original,,github
 orginization,organization,,openoffice
 orginized,organized,,openoffice
 otehr,other,,openoffice
-ouptut,output,,github
-ouput,output,,github
 owrk,work,title upper,openoffice
 owuld,would,,openoffice
 oxident,oxidant,,openoffice
-pacakge,package,,github
-packge,package,,github
-papaer,paper,,openoffice
-paramater,parameter,,github
-paramaters,parameters,,github
-paramter,parameter,,github
-paramters,parameters,,github
-parition,partition,,github
+papaer,paper,title,openoffice
 parliment,parliament,,openoffice
 paymetn,payment,,openoffice
 paymetns,payments,,openoffice
 pciture,picture,,openoffice
-peform,perform,,github
 peice,piece,,openoffice
 peices,pieces,,openoffice
 peolpe,people,,openoffice
 peopel,people,,openoffice
-perfomance,performance,,github
-performace,performance,,github
 performence,performance,,openoffice
 perhasp,perhaps,,openoffice
 perhpas,perhaps,,openoffice
 permanant,permanent,,openoffice
 perminent,permanent,,openoffice
 personalyl,personally,,openoffice
-philosphy,philosophy,,github
-plase,please,title,github
-platfrom,platform,,github
-pleasent,pleasant,,openoffice
+pleasent,pleasant,title,openoffice
 poeple,people,,openoffice
 porblem,problem,,openoffice
 porblems,problems,,openoffice
-porject,project,,github
 porvide,provide,,openoffice
 possable,possible,,openoffice
 postition,position,,openoffice
-postive,positive,,github
 potentialy,potentially,,openoffice
-pratice,practice,,github
-preceeded,preceded,,github
-preceeding,preceding,,github
-prefered,preferred,,github
 pregnent,pregnant,,openoffice
 presance,presence,,openoffice
-presense,presence,,github
-priviledges,privileges,,github
 probelm,problem,,openoffice
 probelms,problems,,openoffice
-proccess,process,,github
 prominant,prominent,,openoffice
-protocal,protocol,,github
-protocl,protocol,,github
 psoition,position,,openoffice
 ptogress,progress,,openoffice
-publising,publishing,,github
 puting,putting,title,openoffice
 pwoer,power,,openoffice
 quesion,question,,openoffice
@@ -728,98 +475,55 @@ quetions,questions,,openoffice
 realyl,really,,openoffice
 reccomend,recommend,,openoffice
 reccommend,recommend,,openoffice
-reccommended,recommended,,github
 receieve,receive,,openoffice
 recieve,receive,,openoffice
 recieved,received,,openoffice
-reciever,receiver,,github
-recieves,receives,,github
 recieving,receiving,,openoffice
 recomend,recommend,,openoffice
 recomendation,recommendation,,openoffice
 recomendations,recommendations,,openoffice
 recomended,recommended,,openoffice
-recommanded,recommended,,github
 reconize,recognize,,openoffice
 recrod,record,,openoffice
-refering,referring,,github
-refernce,reference,,github
-relase,release,,github
-relevent,relevant,title,github
 religous,religious,,openoffice
 reluctent,reluctant,,openoffice
 remeber,remember,,openoffice
 reommend,recommend,,openoffice
-replacememt,replacement,,github
-represenation,representation,,github
 representativs,representatives,,openoffice
 representives,representatives,,openoffice
 represetned,represented,,openoffice
 represnt,represent,,openoffice
-repsonse,response,,github
-reqeusts,requests,,github
-requried,required,,github
-requries,requires,,github
-requst,request,,github
 reserach,research,,openoffice
 resollution,resolution,,openoffice
 resorces,resources,,openoffice
-resouce,resource,,github
-resouces,resources,,github
 respomd,respond,,openoffice
 respomse,response,,openoffice
-responce,response,,openoffice
+responce,response,title,openoffice
 responsability,responsibility,,openoffice
 responsibile,responsible,,openoffice
 responsiblity,responsibility,,openoffice
-respository,repository,,github
 restaraunt,restaurant,,openoffice
 restuarant,restaurant,,openoffice
-retreive,retrieve,,github
-retreived,retrieved,,github
-retrive,retrieve,,github
-retrived,retrieved,,github
-retrun,return,,github
-retruns,returns,,github
-retun,return,,github
-retuns,returns,,github
-returs,returns,,github
 reult,result,,openoffice
-reutrn,return,,github
 reveiw,review,,openoffice
 reveiwing,reviewing,,openoffice
-ropository,repository,,github
 rumers,rumors,,openoffice
-runing,running,,github
-runnig,running,,github
-runnning,running,,github
 rwite,write,,openoffice
 rythm,rhythm,title,openoffice
 scedule,schedule,,openoffice
 sceduled,scheduled,,openoffice
-seach,search,title,github
 secratary,secretary,,openoffice
 sectino,section,,openoffice
 selectoin,selection,,openoffice
-sentance,sentence,,openoffice
+sentance,sentence,title,openoffice
 separeate,separate,,openoffice
-sepcific,specific,,github
-seperate,separate,,mine
-seperated,separated,,github
-seperately,separately,,github
 sercumstances,circumstances,,openoffice
-serivce,service,,github
-serveral,several,,github
 shcool,school,,openoffice
 shineing,shining,,openoffice
 shiped,shipped,,openoffice
-shold,should,title,github
-shoud,should,,github
 shoudl,should,,openoffice
 showinf,showing,,openoffice
-shuold,should,,github
 signifacnt,significant,,openoffice
-signle,single,,github
 simalar,similar,,openoffice
 similiar,similar,,openoffice
 simpyl,simply,,openoffice
@@ -827,7 +531,6 @@ sincerly,sincerely,,openoffice
 sitll,still,,openoffice
 smae,same,title upper,openoffice
 smoe,some,title upper,openoffice
-sofware,software,,github
 sohw,show,title upper,openoffice
 soical,social,,openoffice
 somethign,something,,openoffice
@@ -835,19 +538,13 @@ someting,something,,openoffice
 somewaht,somewhat,,openoffice
 somthing,something,,openoffice
 somtimes,sometimes,,openoffice
-souce,source,,github
 soudn,sound,,openoffice
 soudns,sounds,,openoffice
 speach,speech,title,openoffice
-specifc,specific,,github
-specifed,specified,,github
 specificaly,specifically,,openoffice
 specificalyl,specifically,,openoffice
-specificed,specified,,github
-ssue,issue,title upper,github
 statment,statement,,openoffice
 statments,statements,,openoffice
-stirng,string,,github
 stnad,stand,,openoffice
 stopry,story,,openoffice
 stoyr,story,,openoffice
@@ -856,31 +553,19 @@ strentgh,strength,,openoffice
 struggel,struggle,,openoffice
 strugle,struggle,,openoffice
 studnet,student,,openoffice
-succesful,successful,,github
-succesfully,successfully,,github
-successfullly,successfully,,github
 successfuly,successfully,,openoffice
 successfulyl,successfully,,openoffice
 sucess,success,,openoffice
-sucessful,successful,,github
 sucessfull,successful,,openoffice
-sucessfully,successfully,,github
-sufficent,sufficient,,github
 sufficiant,sufficient,,openoffice
-suport,support,,github
 suposed,supposed,,openoffice
 suppossed,supposed,,openoffice
-supress,suppress,,github
-supressed,suppressed,,github
 suprised,surprised,,openoffice
 swiming,swimming,,openoffice
-sytem,system,,github
 tahn,than,title upper,openoffice
 taht,that,title upper,openoffice
 talekd,talked,,openoffice
 talkign,talking,,openoffice
-targetted,targeted,,github
-targetting,targeting,,github
 tecnical,technical,,openoffice
 teh,the,title upper,openoffice
 tehy,they,title upper,openoffice
@@ -913,9 +598,7 @@ tkaes,takes,,openoffice
 tkaing,taking,,openoffice
 tlaking,talking,,openoffice
 todya,today,,openoffice
-togehter,together,,openoffice
-tommorow,tomorrow,,mine
-tommorrow,tomorrow,,mine
+togehter,together,title,openoffice
 tomorow,tomorrow,,openoffice
 tongiht,tonight,,openoffice
 tonihgt,tonight,,openoffice
@@ -923,41 +606,21 @@ totaly,totally,,openoffice
 totalyl,totally,,openoffice
 towrad,toward,,openoffice
 traditionalyl,traditionally,,openoffice
-tranactions,transactions,,github
-tranform,transform,,github
-tranlate,translate,,github
 transfered,transferred,,openoffice
-transfering,transferring,,github
 truely,truly,,openoffice
-truley,truly,,openoffice
+truley,truly,title,openoffice
 tryed,tried,,openoffice
 tthe,the,title upper,openoffice
 tyhat,that,,openoffice
 tyhe,the,title upper,openoffice
 udnerstand,understand,,openoffice
-udpate,update,,github
 understnad,understand,,openoffice
-unecessary,unnecessary,,github
-unkown,unknown,,github
 unliek,unlike,,openoffice
 unpleasently,unpleasantly,,openoffice
-unqiue,unique,,github
-unsuccesful,unsuccessful,,github
 untill,until,,openoffice
 untilll,until,,openoffice
-usally,usually,,github
-useage,usage,,github
-usefull,useful,,github
 useing,using,,openoffice
-usig,using,title upper,github
 usualyl,usually,,openoffice
-usuing,using,,github
-utilties,utilities,,github
-varaible,variable,,github
-varaibles,variables,,github
-varible,variable,,github
-verion,version,,github
-verison,version,,github
 veyr,very,title upper,openoffice
 virtualyl,virtually,,openoffice
 vrey,very,title upper,openoffice
@@ -965,17 +628,14 @@ vulnerible,vulnerable,,openoffice
 waht,what,title upper,openoffice
 warrent,warrant,,openoffice
 watn,want,title upper,openoffice
-webiste,website,,github
 wehn,when,title upper,openoffice
 whcih,which,,openoffice
 wherre,where,,openoffice
-wheter,whether,,github
 whihc,which,,openoffice
 whta,what,title upper,openoffice
 wief,wife,title upper,openoffice
 wihch,which,,openoffice
 wiht,with,title upper,openoffice
-wihtout,without,,github
 windoes,windows,,openoffice
 wiull,will,,openoffice
 wnat,want,title upper,openoffice
@@ -985,7 +645,6 @@ wohle,whole,,openoffice
 wokr,work,title upper,openoffice
 woudl,would,,openoffice
 wriet,write,,openoffice
-writen,written,,github
 writting,writing,,openoffice
 wrod,word,title upper,openoffice
 wroking,working,,openoffice
@@ -999,3 +658,4344 @@ yoiu,you,title upper,openoffice
 ytou,you,title upper,openoffice
 yuo,you,title upper,openoffice
 yuor,your,title upper,openoffice
+seperate,separate,,mine
+tommorow,tomorrow,,mine
+tommorrow,tomorrow,,mine
+couldnt,couldn't,,contraction
+didnt,didn't,,contraction
+doesnt,doesn't,title,contraction
+hadnt,hadn't,,contraction
+hasnt,hasn't,,contraction
+havent,haven't,,contraction
+isnt,isn't,title upper,contraction
+oclock,o'clock,,contraction
+shouldnt,shouldn't,,contraction
+theyd,they'd,,contraction
+theyre,they're,title,contraction
+theyve,they've,,contraction
+wasnt,wasn't,,contraction
+werent,weren't,,contraction
+wouldnt,wouldn't,,contraction
+youll,you'll,title,contraction
+youre,you're,title,contraction
+youve,you've,,contraction
+succesfully,successfully,,github
+succesful,successful,,github
+seperated,separated,,github
+overriden,overridden,,github
+offical,official,title,github
+intial,initial,,github
+existance,existence,,github
+langauge,language,,github
+enviroment,environment,,github
+beeing,being,,github
+compatability,compatibility,,github
+succesfull,successful,,github
+futher,further,,github
+sofware,software,,github
+continous,continuous,,github
+occus,occurs,title upper,ending
+explicitely,explicitly,,github
+explictly,explicitly,,github
+verion,version,,github
+funciton,function,,github
+ouput,output,,github
+combnation,combination,,github
+throught,through,,github
+unkown,unknown,title,github
+maxmimum,maximum,,github
+betweeen,between,,github
+prefered,preferred,,github
+verison,version,,github
+avilable,available,,github
+occuring,occurring,,github
+sytem,system,,github
+paramters,parameters,,github
+avaiable,available,,github
+follwing,following,,github
+lastest,latest,,github
+availble,available,,github
+paramter,parameter,,github
+sucessfully,successfully,,github
+commiting,committing,,github
+comparision,comparison,,github
+wheter,whether,,github
+preceeding,preceding,,github
+availabe,available,,github
+exmaple,example,,github
+chosing,choosing,,github
+writen,written,,github
+installtion,installation,,github
+mutiple,multiple,,github
+documenation,documentation,,github
+mutliple,multiple,,github
+avaliable,available,,github
+occurences,occurrences,,github
+signle,single,,github
+defintion,definition,,github
+containg,containing,,github
+retreive,retrieve,,github
+retrive,retrieve,,github
+funtion,function,,github
+choosen,chosen,,github
+orginal,original,,github
+refered,referred,,github
+sucessful,successful,,github
+recieves,receives,,github
+performace,performance,,github
+relase,release,,github
+enviornment,environment,,github
+ammended,amended,,github
+langauges,languages,,github
+mulitple,multiple,,github
+conjuction,conjunction,,github
+presense,presence,,github
+availible,available,,github
+seperately,separately,,github
+aslo,also,title upper,github
+requried,required,,github
+destory,destroy,,github
+runing,running,,github
+specifiy,specify,,github
+implemenation,implementation,,github
+recommanded,recommended,,github
+heirarchy,hierarchy,,github
+manualy,manually,,github
+shoud,should,,github
+serivce,service,,github
+avaialble,available,,github
+acess,access,,github
+pacakge,package,,github
+instalation,installation,,github
+duplcate,duplicate,,github
+determinstic,deterministic,,github
+environemnt,environment,,github
+conditon,condition,,github
+supress,suppress,,github
+farmework,framework,,github
+continously,continuously,,github
+propogate,propagate,,github
+serveral,several,,github
+specifed,specified,,github
+folowing,following,title,github
+standart,standard,title upper,github
+additonal,additional,,github
+accessable,accessible,,github
+implemention,implementation,,github
+successfullly,successfully,,github
+paramaters,parameters,,github
+exectuable,executable,,github
+bulding,building,,github
+perfomance,performance,,github
+envrionment,environment,,github
+commmand,command,,github
+preceeded,preceded,,github
+runnig,running,,github
+extention,extension,,github
+optimizaton,optimization,,github
+retuns,returns,,github
+platfrom,platform,,github
+intially,initially,title upper,ending
+souce,source,,github
+boostrap,bootstrap,,github
+unsuccesful,unsuccessful,,github
+transfering,transferring,,github
+minumum,minimum,,github
+defualt,default,,github
+commerical,commercial,,github
+heighest,highest,,github
+maintainance,maintenance,,github
+althoguh,although,,github
+lineraize,linearize,,github
+intented,intended,,github
+improssible,impossible,,github
+instnace,instance,,github
+respository,repository,,github
+suport,support,,github
+wihtout,without,,github
+componets,components,,github
+direclty,directly,,github
+firsrt,first,,github
+intead,instead,,github
+compatiblity,compatibility,,github
+fuction,function,,github
+libaries,libraries,,github
+peform,perform,,github
+webiste,website,,github
+trival,trivial,title,github
+convertion,conversion,,github
+pratice,practice,,github
+bitcon,bitcoin,,github
+compliation,compilation,,github
+explaination,explanation,,github
+seperator,separator,,github
+appropiate,appropriate,,github
+exection,execution,,github
+attemps,attempts,,github
+containes,contains,,github
+arbitary,arbitrary,,github
+additon,addition,title,github
+poriod,period,,github
+mising,missing,title,github
+classses,classes,,github
+intialized,initialized,,github
+repsonse,response,,github
+proccess,process,,github
+aditional,additional,,github
+comand,command,upper,github
+unqiue,unique,,github
+unneceesarily,unnecessarily,,github
+contructor,constructor,,github
+exisiting,existing,,github
+databse,database,title,github
+precendence,precedence,,github
+shold,should,title,github
+reciever,receiver,,github
+inlcude,include,,github
+aquire,acquire,,github
+cildren,children,,github
+postive,positive,,github
+fisrt,first,title,github
+reccommended,recommended,,github
+ommitted,omitted,,github
+incuding,including,,github
+dependecies,dependencies,,github
+furture,future,,github
+provied,provided,,github
+refering,referring,,github
+philosphy,philosophy,,github
+capabilites,capabilities,,github
+evironment,environment,,github
+paramater,parameter,,github
+ammount,amount,,github
+preferrably,preferably,,github
+initally,initially,,github
+tranactions,transactions,,github
+specifc,specific,,github
+analagous,analogous,,github
+determins,determines,,github
+deamon,daemon,,github
+postion,position,,github
+avialable,available,,github
+backgroud,background,,github
+unecessary,unnecessary,,github
+absense,absence,,github
+inteface,interface,,github
+usally,usually,,github
+direcotry,directory,,github
+booleamn,boolean,,github
+refernce,reference,,github
+multipe,multiple,,github
+combintion,combination,,github
+instace,instance,,github
+incude,include,,github
+maintaing,maintaining,,github
+retrun,return,,github
+rigth,right,,github
+relevent,relevant,title,github
+colums,columns,,github
+maximun,maximum,,github
+occurrances,occurrences,,github
+agaist,against,,github
+intergration,integration,,github
+inteded,intended,,github
+exisitng,existing,,github
+reccomended,recommended,,github
+contines,continues,title upper,ending
+instanciate,instantiate,,github
+fucntion,function,,github
+curent,current,,github
+limitted,limited,,github
+retreived,retrieved,,github
+publising,publishing,,github
+comitted,committed,,github
+runnning,running,,github
+incomming,incoming,,github
+convinient,convenient,,github
+curently,currently,,github
+mehtod,method,,github
+contributers,contributors,,github
+lenghts,lengths,,github
+includedd,included,title upper,ending
+compability,compatibility,,github
+buid,build,title upper,github
+implmented,implemented,,github
+intalled,installed,,github
+decription,description,,github
+mininal,minimal,,github
+discpline,discipline,,github
+convinience,convenience,,github
+ropository,repository,,github
+replacememt,replacement,,github
+migth,might,,github
+additionaly,additionally,,github
+flexiblity,flexibility,,github
+changges,changes,,github
+becaues,because,,github
+fundations,foundations,,github
+emtpy,empty,,github
+resouces,resources,,github
+seach,search,title,github
+maxiumum,maximum,,github
+documention,documentation,,github
+represenation,representation,,github
+enviromental,environmental,title upper,ending
+assignement,assignment,,github
+particulary,particularly,,github
+occassionally,occasionally,,github
+abilty,ability,,github
+languge,language,,github
+whithout,without,,github
+authorites,authorities,,github
+diferent,different,,github
+comamnd,command,,github
+netowrk,network,,github
+developping,developing,,github
+porject,project,,github
+betweem,between,,github
+resouce,resource,,github
+requries,requires,,github
+defintions,definitions,,github
+elemnts,elements,,github
+creats,creates,,github
+pusblishing,publishing,,github
+tranform,transform,,github
+varible,variable,,github
+shuold,should,,github
+currenly,currently,,github
+secuirty,security,,github
+editting,editing,,github
+reutrn,return,,github
+integate,integrate,,github
+explict,explicit,,ending
+conection,connection,,github
+exmaples,examples,,github
+mantained,maintained,,github
+sufficent,sufficient,,github
+muliple,multiple,,github
+applicaition,application,,github
+nubmer,number,,github
+decribed,described,,github
+builing,building,,github
+beahvior,behavior,,github
+respecitvely,respectively,,github
+respectivly,respectively,,github
+contruct,construct,,github
+uknown,unknown,,github
+existad,existed,title upper,ending
+neccesary,necessary,,github
+resposible,responsible,,github
+approriate,appropriate,,github
+correponding,corresponding,,github
+peformance,performance,,github
+preformance,performance,,github
+obejct,object,,github
+mininum,minimum,,github
+opreation,operation,,github
+suppport,support,,github
+sepcific,specific,,github
+lables,labels,,github
+finaly,finally,title,github
+ommited,omitted,,github
+priviledged,privileged,,github
+extentions,extensions,,github
+contraints,constraints,,github
+deafult,default,,github
+memebers,members,,github
+maxium,maximum,,github
+varaibles,variables,,github
+extremly,extremely,,github
+intialize,initialize,,github
+serverd,served,title upper,ending
+enountered,encountered,,github
+colleciton,collection,,github
+extensionn,extension,,github
+explicity,explicitly,,github
+strucutre,structure,,github
+mentionned,mentioned,,github
+intructions,instructions,,github
+receieved,received,,github
+accomodation,accommodation,title upper,ending
+pased,passed,,github
+mechansim,mechanism,,github
+containsed,contained,title upper,ending
+containsing,containing,title upper,ending
+containss,contains,title upper,ending
+assocated,associated,,github
+featuers,features,,github
+annd,and,title upper,github
+credentails,credentials,,github
+relatinoship,relationship,,github
+addtion,addition,,ending
+lanugage,language,,github
+inprovements,improvements,,github
+progess,progress,,github
+arugment,argument,,github
+retrived,retrieved,,github
+dependecy,dependency,,github
+introducinc,introducing,,github
+supressed,suppressed,,github
+downlaod,download,,github
+inadvertantly,inadvertently,,github
+retun,return,,github
+databsae,database,,github
+instaled,installed,,github
+intall,install,,github
+differnet,different,,github
+tranlate,translate,,github
+renderered,rendered,,github
+identifer,identifier,,github
+inclue,include,,github
+requiered,required,,github
+requirments,requirements,,github
+parition,partition,,github
+fromt,from,,github
+aribtrary,arbitrary,,github
+slighly,slightly,,github
+openend,opened,,github
+seperation,separation,title upper,ending
+keybard,keyboard,,github
+availablity,availability,,github
+writter,writer,,ending
+writters,writers,title upper,ending
+evnet,event,,github
+miliseconds,milliseconds,,github
+definiton,definition,,github
+implmentation,implementation,,github
+acccess,access,,github
+varaible,variable,,github
+embeded,embedded,,github
+devided,divided,title,github
+convience,convenience,,github
+usig,using,title upper,github
+usuing,using,,github
+enpoint,endpoint,,github
+funtions,functions,title,github
+condtion,condition,,github
+configuraiton,configuration,,github
+propogated,propagated,,github
+framwork,framework,,github
+useage,usage,,github
+brige,bridge,,github
+udpate,update,,github
+statmeent,statement,,github
+inheritence,inheritance,,github
+preferrable,preferable,,github
+environement,environment,,github
+contaning,containing,,github
+commnad,command,,github
+nuber,number,title,github
+fileds,fields,,github
+protocal,protocol,,github
+protocl,protocol,,github
+componts,components,,github
+similarily,similarly,,github
+perfomed,performed,,github
+imporant,important,,github
+registerd,registered,,github
+noticable,noticeable,,github
+reponsible,responsible,,github
+seting,setting,,github
+acitve,active,,github
+perforamnce,performance,,github
+labled,labeled,,github
+listners,listeners,,github
+amout,amount,,github
+kown,known,title upper,github
+dictionnary,dictionary,title,github
+realease,release,,github
+packge,package,,github
+mananger,manager,,github
+versoin,version,,github
+verson,version,title,github
+asigned,assigned,,github
+improvments,improvements,,github
+guarenteed,guaranteed,,github
+buiding,building,,github
+degredation,degradation,,github
+whith,with,,github
+witha,with,title,github
+machien,machine,,github
+suppported,supported,,github
+infomration,information,,github
+variuos,various,,github
+retruns,returns,,github
+currnet,current,,github
+commom,common,title,github
+beacause,because,title,github
+protoype,prototype,,github
+minmal,minimal,,github
+compatibilty,compatibility,,github
+maintenace,maintenance,,github
+possiblity,possibility,,github
+forseeable,foreseeable,,github
+thorugh,through,,github
+specifing,specifying,,github
+suppy,supply,title,github
+contributer,contributor,,github
+configuation,configuration,,github
+priviledges,privileges,,github
+produciton,production,,github
+feautures,features,,github
+automaticaly,automatically,,github
+funtionality,functionality,,github
+ouptut,output,,github
+strenght,strength,,github
+initialy,initially,,github
+gaurantee,guarantee,,github
+approprite,appropriate,,github
+contibuting,contributing,,github
+isntead,instead,,github
+bulid,build,,github
+desinged,designed,,github
+contraint,constraint,,github
+tranformation,transformation,,github
+witout,without,,github
+avarage,average,,github
+avarege,average,,github
+whne,when,title upper,github
+continious,continuous,,github
+componet,component,,github
+descibed,described,,github
+mathods,methods,,github
+occures,occurs,,github
+possition,position,,github
+stirng,string,,github
+servcie,service,,github
+psuedo,pseudo,,github
+permenantly,permanently,,github
+uncommited,uncommitted,,github
+durring,during,,github
+requst,request,,github
+necesarry,necessary,,github
+weigth,weight,,github
+bandwith,bandwidth,,github
+retreiving,retrieving,,github
+propably,probably,,github
+againt,against,,github
+aginst,against,,github
+contructed,constructed,,github
+immidiately,immediately,,github
+calss,class,,github
+applicatoin,application,,github
+currenlty,currently,,github
+guage,gauge,title,github
+apparantly,apparently,,github
+infered,inferred,,github
+provdies,provides,,github
+exectued,executed,,github
+hisotry,history,,github
+datbase,database,,github
+asyncronously,asynchronously,,github
+everyting,everything,,github
+adviced,advised,,github
+secound,second,,github
+dipatcher,dispatcher,,github
+optionaly,optionally,,github
+signficantly,significantly,,github
+eariler,earlier,,github
+controled,controlled,,github
+lable,label,,github
+heigth,height,,github
+returs,returns,,github
+desing,design,title,github
+overide,override,,github
+priviliged,privileged,,github
+offically,officially,title upper,ending
+ocurred,occurred,,github
+includeing,including,,github
+underyling,underlying,,github
+satisified,satisfied,,github
+indentity,identity,,github
+depedency,dependency,,github
+fininshed,finished,,github
+procesing,processing,,github
+brower,browser,title,github
+botom,bottom,,github
+accidentially,accidentally,,github
+opration,operation,,github
+tipically,typically,,github
+provded,provided,,github
+unitl,until,,github
+witin,within,,github
+primay,primary,,github
+primarly,primarily,,github
+folow,follow,,github
+properies,properties,,github
+propertes,properties,,github
+architechture,architecture,title,github
+coresponding,corresponding,,github
+threshhold,threshold,,github
+imporve,improve,,github
+assocation,association,,github
+agumented,augmented,,github
+speial,special,,github
+boundry,boundary,,github
+browers,browsers,title,github
+actuallly,actually,title upper,ending
+coverate,coverage,,github
+resonse,response,,github
+respone,response,,github
+utilties,utilities,,github
+implementaiton,implementation,,github
+comonent,component,,github
+namend,named,,github
+simlar,similar,,github
+simliar,similar,,github
+pysical,physical,,github
+listner,listener,,github
+perfrom,perform,,github
+feauture,feature,,github
+resonable,reasonable,,github
+arugments,arguments,,github
+implicitely,implicitly,,github
+necessarly,necessarily,,github
+possbile,possible,,github
+saveing,saving,,github
+informaiton,information,,github
+samem,same,,github
+gettign,getting,,github
+opended,opened,,github
+unknwon,unknown,,github
+currrent,current,,github
+unambigious,unambiguous,,github
+prject,project,,github
+chlid,child,,github
+adminstrators,administrators,,github
+maintenamce,maintenance,,github
+tempalte,template,,github
+soruce,source,,github
+alternativly,alternatively,,github
+funcitons,functions,,ending
+backgound,background,,github
+evalute,evaluate,,github
+followign,following,,github
+assocations,associations,,github
+concurency,concurrency,,github
+delcared,declared,,github
+libarary,library,,github
+accountm,account,,github
+tpye,type,title upper,github
+appliation,application,,github
+peristent,persistent,,github
+receiveing,receiving,,github
+faild,failed,,github
+attempeting,attempting,,github
+exsists,exists,,github
+numberic,numeric,,github
+requied,required,,github
+specifiying,specifying,,github
+instad,instead,,github
+instread,instead,,github
+excercises,exercises,,github
+gorup,group,title,github
+contorl,control,,github
+susbsystem,subsystem,,github
+adddress,address,,github
+fasion,fashion,,github
+errror,error,,github
+beause,because,,github
+consequenses,consequences,,github
+collction,collection,,github
+colletion,collection,,github
+contians,contains,,github
+higly,highly,title,github
+exmample,example,,github
+whereever,wherever,,github
+sturcture,structure,,github
+arround,around,,github
+apperance,appearance,,github
+sthe,the,title upper,github
+thte,the,title upper,github
+diplay,display,,github
+dislay,display,,github
+commision,commission,,github
+determind,determined,title upper,ending
+reqeusts,requests,,github
+calcutor,calculator,,github
+assocaited,associated,,github
+feautres,features,,github
+fetures,features,,github
+expresssion,expression,,github
+langugage,language,,github
+whehter,whether,,github
+restirctions,restrictions,,github
+initalize,initialize,,github
+anaylsis,analysis,,github
+yeild,yield,,github
+certficate,certificate,,github
+diretory,directory,,github
+editted,edited,,github
+relased,released,title upper,ending
+optionnal,optional,,github
+searh,search,,github
+welwl,well,,github
+officical,official,,github
+specfic,specific,,github
+attemmps,attempts,,github
+atttempts,attempts,,github
+provies,provides,,github
+ammendment,amendment,upper,ending
+authorative,authoritative,,github
+donwload,download,,github
+dowload,download,,github
+excuted,executed,,github
+exectuted,executed,,github
+faciliate,facilitate,,github
+everthing,everything,,github
+buildig,building,,github
+buildling,building,,github
+buliding,building,,github
+specificed,specified,,github
+officals,officials,title upper,ending
+reponsibility,responsibility,,github
+functionallity,functionality,,github
+attribtues,attributes,,github
+reffers,refers,,github
+encoutering,encountering,,github
+healty,healthy,,github
+msot,most,title upper,github
+purhcase,purchase,,github
+depedencies,dependencies,,github
+asyncronous,asynchronous,,github
+syncronous,synchronous,,github
+univeral,universal,,github
+addditional,additional,,github
+commlunity,community,,github
+experiement,experiment,,github
+aquired,acquired,,github
+extenstion,extension,,github
+programatic,programmatic,,github
+budled,bundled,,github
+inmediately,immediately,,github
+distrubution,distribution,,github
+ditribution,distribution,,github
+isntance,instance,,github
+msut,must,title upper,github
+genral,general,,github
+documentaion,documentation,,github
+considerd,considered,,github
+oout,out,title upper,github
+manay,many,title,github
+gropus,groups,,github
+mecanism,mechanism,,github
+rougly,roughly,,github
+dictonary,dictionary,,github
+exessive,excessive,,github
+resuable,reusable,,github
+referece,reference,,github
+ttile,title,,github
+controling,controlling,,github
+vesion,version,,github
+implemetation,implementation,,github
+implentation,implementation,,github
+emited,emitted,,github
+stoppped,stopped,,github
+aproximately,approximately,,github
+openning,opening,,github
+coordiantes,coordinates,,github
+buld,build,title upper,github
+toghether,together,,github
+charater,character,,github
+furhter,further,,github
+furthur,further,title,github
+ruless,rules,title upper,ending
+introducting,introducing,,github
+interger,integer,,github
+traditionnal,traditional,,github
+desribe,describe,,github
+pubilc,public,,github
+althought,although,,github
+altough,although,,github
+introdution,introduction,,github
+destoryed,destroyed,title upper,ending
+absed,based,,github
+auxilary,auxiliary,,github
+auxilliary,auxiliary,,github
+aggregrate,aggregate,,github
+compilaton,compilation,,github
+contianer,container,,github
+mimimal,minimal,,github
+suceeds,succeeds,,github
+direcitves,directives,,github
+controlls,controls,,github
+depenency,dependency,,github
+beatiful,beautiful,,github
+secion,section,,github
+seciton,section,,github
+unneccessary,unnecessary,,github
+deploymnet,deployment,,github
+sicne,since,,github
+replacment,replacement,,github
+rendererer,renderer,,github
+varibles,variables,,github
+supprt,support,,github
+porvided,provided,,github
+componenets,components,,github
+preperation,preparation,,github
+stanard,standard,title,github
+comunication,communication,,github
+inerited,inherited,,github
+prediciton,prediction,,github
+hightlight,highlight,,github
+functino,function,,github
+classifcation,classification,,github
+classificaion,classification,,github
+assesment,assessment,,github
+progam,program,,github
+definitly,definitely,,github
+tranferred,transferred,,github
+casued,caused,,github
+previosly,previously,,github
+intersted,interested,,github
+extremeley,extremely,,github
+plaform,platform,,github
+hanlder,handler,,github
+bunldes,bundles,,github
+crypric,cryptic,,github
+indvidual,individual,,github
+invidual,individual,,github
+methid,method,,github
+occassinally,occasionally,,github
+libray,library,,github
+meams,means,,github
+retured,returned,,github
+returend,returned,,github
+incluide,include,,github
+inlude,include,,github
+targett,target,title upper,ending
+licnese,license,,github
+apperas,appears,,github
+suports,supports,,github
+exluding,excluding,,github
+fucntions,functions,,github
+ingegrated,integrated,,github
+unfortunatly,unfortunately,,github
+compatable,compatible,,github
+exersize,exercise,,github
+withold,withhold,,github
+targetts,targets,title upper,ending
+lcoal,local,,github
+mouted,mounted,,github
+interchangably,interchangeably,,github
+enviroments,environments,,github
+makoe,make,title,github
+arbtrary,arbitrary,,github
+reamining,remaining,,github
+suppored,supported,,github
+suppoted,supported,,github
+duplucated,duplicated,,github
+inforamtion,information,,github
+informtion,information,,github
+symetric,symmetric,,github
+succesfullly,successfully,title upper,ending
+benfits,benefits,,github
+omited,omitted,,github
+regsiter,register,,github
+authenication,authentication,,github
+udpated,updated,,github
+traning,training,,github
+intialization,initialization,,github
+acheivements,achievements,title upper,ending
+nextwork,network,,github
+specfied,specified,,github
+speficied,specified,,github
+hexidecimal,hexadecimal,,github
+projcet,project,,github
+propject,project,,github
+clinet,client,,github
+equivelant,equivalent,,github
+equivilant,equivalent,,github
+equivilent,equivalent,,github
+avaible,available,,github
+awailable,available,,github
+sanbox,sandbox,,github
+exampe,example,,github
+exaple,example,,github
+deterimine,determine,,github
+esepcially,especially,,github
+espeically,especially,,github
+proeprty,property,,github
+proprety,property,,github
+whithin,within,,github
+alreay,already,,github
+themsevles,themselves,,github
+varialbe,variable,,github
+architeture,architecture,,github
+acount,account,,github
+bdoy,body,title upper,github
+standlone,standalone,,github
+niether,neither,,github
+acording,according,,github
+suceeded,succeeded,,github
+retreives,retrieves,,github
+retrives,retrieves,,github
+direcitve,directive,,github
+sotres,stores,title,github
+allways,always,,github
+sesssion,session,,github
+certicate,certificate,,github
+wokring,working,,github
+woring,working,,github
+incldues,includes,,github
+includs,includes,,github
+inlcudes,includes,,github
+inifinite,infinite,,github
+multple,multiple,,github
+ceate,create,,github
+acceptible,acceptable,,github
+continuoous,continuous,,github
+ommit,omit,,github
+isntances,instances,,github
+seperating,separating,,github
+dissapeared,disappeared,,github
+gauranteed,guaranteed,,github
+previus,previous,,github
+prevoius,previous,,github
+delimeter,delimiter,,github
+containter,container,,github
+particpate,participate,,github
+somwhere,somewhere,,github
+visted,visited,,github
+experiemental,experimental,,github
+abandonded,abandoned,,github
+abandonned,abandoned,,github
+repsectively,respectively,,github
+conditons,conditions,title upper,ending
+prcedure,procedure,,github
+winodw,window,,github
+supression,suppression,title upper,ending
+detailled,detailed,,github
+unknonw,unknown,,github
+unkonwn,unknown,,github
+necesssary,necessary,,github
+developemnt,development,,github
+devlopment,development,,github
+techincally,technically,,github
+sequnce,sequence,,github
+reliablity,reliability,,github
+adminstrator,administrator,,github
+interchangable,interchangeable,,github
+intresting,interesting,,github
+comitting,committing,,github
+whther,whether,,github
+corresonding,corresponding,,github
+attemped,attempted,,github
+alternativelly,alternatively,,github
+sytems,systems,,github
+coverting,converting,,github
+enviornmental,environmental,title upper,ending
+propogation,propagation,,ending
+timout,timeout,,github
+charactors,characters,title,github
+charaters,characters,,github
+caculate,calculate,,github
+folllowing,following,,github
+folloing,following,,github
+folloiwng,following,,github
+overrading,overriding,,github
+realese,release,,github
+relese,release,,github
+perserve,preserve,,github
+onlly,only,,github
+exhange,exchange,,github
+autorization,authorization,,github
+ussually,usually,,github
+usuallly,usually,,github
+ususally,usually,,github
+exsiting,existing,,github
+priviliges,privileges,,github
+timetamp,timestamp,,github
+algoritm,algorithm,,github
+highligting,highlighting,,github
+returnsed,returned,title upper,ending
+assing,assign,title,github
+anythign,anything,,github
+bascially,basically,,github
+conjuntion,conjunction,,github
+scoll,scroll,,github
+varibales,variables,,github
+exeucting,executing,,github
+consiting,consisting,,github
+expirience,experience,,github
+tranformed,transformed,,github
+becase,because,,github
+becaue,because,,github
+similary,similarly,,github
+reseting,resetting,,github
+runnign,running,,github
+diplayed,displayed,,github
+oportunity,opportunity,,github
+definining,defining,,github
+skiping,skipping,,github
+colelction,collection,,github
+hiearchy,hierarchy,,github
+hierachy,hierarchy,,github
+represnting,representing,,github
+whenver,whenever,,github
+fullfilled,fulfilled,,github
+invovle,involve,,github
+orgin,origin,,github
+demostrates,demonstrates,,github
+stucture,structure,,github
+acomplish,accomplish,,github
+featuress,features,title upper,ending
+opearations,operations,,github
+opertaions,operations,,github
+particpation,participation,,github
+supporing,supporting,,github
+supporitng,supporting,,github
+accidentaly,accidentally,,github
+constrcutor,constructor,,github
+seved,served,title upper,ending
+seving,serving,title upper,ending
+measurments,measurements,,github
+commercialy,commercially,,github
+asociated,associated,,github
+assoicated,associated,,github
+configration,configuration,,github
+configurtion,configuration,,github
+additonally,additionally,,github
+protcol,protocol,,github
+featues,features,,github
+asychronous,asynchronous,,github
+refrence,reference,,github
+laguage,language,,github
+lanuage,language,,github
+verision,version,,github
+versino,version,,github
+itslef,itself,,github
+enalbed,enabled,,github
+intepreted,interpreted,,github
+interpretted,interpreted,,github
+proeprties,properties,,github
+aplication,application,,github
+applciation,application,,github
+appliaction,application,,github
+appplication,application,,github
+localy,locally,,github
+emptry,empty,,github
+desireable,desirable,,github
+imcomplete,incomplete,,github
+optinal,optional,,github
+peiece,piece,,github
+creted,created,,github
+easilly,easily,,github
+easly,easily,title,github
+wihout,without,,github
+withouth,without,,github
+matcing,matching,,github
+definied,defined,,github
+attepts,attempts,,github
+attmpts,attempts,,github
+consitent,consistent,,github
+adjecent,adjacent,,github
+decribe,describe,,github
+lanugages,languages,,github
+behavour,behaviour,,github
+behoviour,behaviour,,github
+plase,please,title,github
+retuen,return,,github
+paticular,particular,,github
+comands,commands,,github
+commmands,commands,,github
+conenction,connection,,github
+conncetion,connection,,github
+connetion,connection,,github
+connnection,connection,,github
+serivice,service,,github
+servie,service,title upper,github
+enbale,enable,,github
+acheivement,achievement,title upper,ending
+compatble,compatible,,github
+compatiable,compatible,,github
+utalized,utilized,,github
+chnaged,changed,,github
+allowsed,allowed,title upper,ending
+traget,target,,github
+theese,these,,github
+directoy,directory,,github
+serivces,services,title upper,ending
+valeu,value,,github
+vlaue,value,,github
+interpeter,interpreter,,github
+provding,providing,,github
+immediatelly,immediately,,github
+ammendments,amendments,title upper,ending
+commiment,commitment,title upper,ending
+keyboad,keyboard,,github
+currenty,currently,title,github
+sercurity,security,,github
+aplications,applications,,github
+appications,applications,,github
+applciations,applications,,github
+destionation,destination,,github
+extenstions,extensions,,github
+disinguish,distinguish,,github
+completd,completed,title upper,ending
+completeley,completely,,github
+instanciated,instantiated,,github
+disabed,disabled,,github
+proudct,product,,github
+apropriate,appropriate,,github
+marknigs,markings,,github
+negaive,negative,,github
+reduntant,redundant,,github
+puspose,purpose,,github
+initilized,initialized,,github
+alows,allows,,github
+recommened,recommended,,github
+weigths,weights,,github
+otherise,otherwise,,github
+lopp,loop,title upper,github
+reuseable,reusable,,github
+subsitution,substitution,,github
+maintaned,maintained,,github
+detatch,detach,,github
+stpe,step,title upper,github
+depdencies,dependencies,,github
+homestaed,homestead,,github
+varibale,variable,,github
+ouputs,outputs,,github
+happended,happened,,github
+happenned,happened,,github
+liscense,license,,github
+fuctions,functions,,github
+explcitly,explicitly,,github
+atributes,attributes,,github
+attibutes,attributes,,github
+interally,internally,,github
+concreate,concrete,,github
+assiting,assisting,,github
+defalut,default,,github
+execept,except,,github
+alterntive,alternative,,github
+absoulte,absolute,,github
+aquiring,acquiring,,github
+appling,applying,title,github
+instrospection,introspection,,github
+installtions,installations,title upper,ending
+ownersip,ownership,,github
+genereate,generate,,github
+formaion,formation,title upper,ending
+formaions,formations,title upper,ending
+virutal,virtual,,github
+linera,linear,title upper,ending
+convetions,conventions,,github
+envionrment,environment,,github
+environmet,environment,,github
+environmnet,environment,,github
+envitonment,environment,,github
+erorr,error,,github
+contianing,containing,,github
+specfication,specification,,github
+sufix,suffix,,github
+optimzation,optimization,,github
+regsitries,registries,,github
+appied,applied,,github
+dyanmic,dynamic,,github
+exptected,expected,,github
+dinamically,dynamically,,github
+submiting,submitting,,github
+clousures,closures,,github
+souces,sources,title upper,ending
+runnger,runner,,github
+examle,example,,github
+concering,concerning,,github
+supoort,support,,github
+provieded,provided,,github
+delted,deleted,,github
+oustanding,outstanding,,github
+immidiate,immediate,,github
+sandard,standard,,github
+stadard,standard,,github
+stardard,standard,,github
+commuication,communication,,github
+communcation,communication,,github
+hanlding,handling,,github
+fullfill,fulfill,,github
+seprate,separate,,github
+hanldes,handles,,github
+recepient,recipient,,github
+sytnax,syntax,upper,github
+excpetion,exception,,github
+exeception,exception,,github
+execption,exception,,github
+hierachical,hierarchical,,github
+alltogether,altogether,,github
+temporrary,temporary,,github
+temprary,temporary,,github
+shuld,should,,github
+assigments,assignments,,github
+maximim,maximum,,github
+chatper,chapter,,github
+imakes,makes,,github
+orginally,originally,title upper,ending
+happends,happens,,github
+plataform,platform,,github
+plateform,platform,,github
+platfom,platform,,github
+pletform,platform,,github
+booelan,boolean,,github
+boolen,boolean,,github
+triggerd,triggered,,github
+branchs,branches,,github
+sciprt,script,,github
+scipt,script,,github
+percantage,percentage,,github
+attibute,attribute,,github
+indentifier,identifier,,github
+likelyhood,likelihood,,github
+respose,response,,github
+resposne,response,,github
+disovery,discovery,,github
+environemntal,environmental,title upper,ending
+exaples,examples,,github
+separtors,separators,,github
+infrastucture,infrastructure,,github
+primative,primitive,,github
+primitave,primitive,,github
+primitve,primitive,,github
+delagate,delegate,,github
+miscelaneous,miscellaneous,,github
+succefully,successfully,,github
+commitees,committees,title upper,ending
+relatinships,relationships,,github
+limitting,limiting,,github
+actaully,actually,,github
+acutally,actually,,github
+guranteed,guaranteed,,github
+peformed,performed,title upper,ending
+uniqe,unique,,github
+uniqueue,unique,,github
+unhealty,unhealthy,,github
+exlusive,exclusive,,github
+resuse,reuse,,github
+dirver,driver,,github
+sccale,scale,,github
+fetchs,fetches,,github
+suported,supported,,github
+concurently,concurrently,,github
+informatino,information,,github
+informaton,information,,github
+primatives,primitives,,github
+depricated,deprecated,,github
+breif,brief,,github
+traslation,translation,,github
+desciribing,describing,,github
+desribing,describing,,github
+metadadata,metadata,,github
+metdata,metadata,,github
+beenfits,benefits,,github
+beneftis,benefits,,github
+perpsective,perspective,,github
+simulatenously,simultaneously,,github
+simultaniously,simultaneously,,github
+conenct,connect,,github
+connnect,connect,,github
+notifcation,notification,,github
+nework,network,,github
+partiton,partition,,github
+enitity,entity,,github
+entitiy,entity,,github
+projrect,project,,github
+manfiest,manifest,,github
+segement,segment,,github
+deplying,deploying,,github
+deplyoing,deploying,,github
+addreses,addresses,,github
+addressess,addresses,,github
+builer,builder,,github
+equivelent,equivalent,,github
+avaialable,available,,github
+avaialbe,available,,github
+availabel,available,,github
+availaible,available,,github
+disek,disk,,github
+instllation,installation,,github
+deteremine,determine,,github
+posibility,possibility,,github
+dicussion,discussion,,github
+flexiable,flexible,,github
+initilize,initialize,,github
+elments,elements,,github
+synchrorously,synchronously,,github
+propety,property,,github
+aleady,already,,github
+alrady,already,,github
+uunconfirmed,unconfirmed,,github
+delets,deletes,,github
+configuraion,configuration,,github
+configuraton,configuration,,github
+aslias,alias,,github
+seperates,separates,,ending
+simplifed,simplified,,github
+pratical,practical,,github
+visisble,visible,,github
+upate,update,,github
+impelementation,implementation,,github
+implementaion,implementation,,github
+implimentation,implementation,,github
+parrallel,parallel,,github
+intializing,initializing,,github
+forumla,formula,,github
+diretly,directly,,github
+peforming,performing,title upper,ending
+suddently,suddenly,,github
+alwaus,always,,github
+instaed,instead,,github
+keywork,keyword,title,github
+servicess,services,title upper,ending
+mdoel,model,,github
+comsumption,consumption,,github
+feeback,feedback,title,github
+promt,prompt,,github
+verticies,vertices,,github
+hieararchy,hierarchy,,github
+conatins,contains,title,github
+constains,contains,,github
+descripton,description,,github
+discription,description,,github
+contaner,container,,github
+contanier,container,,github
+sepcified,specified,,github
+superseeded,superseded,,github
+unavilable,unavailable,,github
+defalt,default,title,github
+initalized,initialized,,github
+instrucitons,instructions,,github
+instuctions,instructions,,github
+worksed,worked,title upper,ending
+indepdently,independently,,github
+independantly,independently,,github
+independetly,independently,,github
+suplied,supplied,,github
+workss,works,title upper,ending
+usefule,useful,,github
+konw,know,title upper,github
+baisc,basic,,github
+databses,databases,,github
+requset,request,,github
+necssary,necessary,,github
+mihght,might,,github
+aditionally,additionally,,github
+implictly,implicitly,,github
+prepeare,prepare,,github
+interesing,interesting,,github
+accces,access,,github
+adition,addition,title upper,ending
+hearbeat,heartbeat,title,github
+predicatable,predictable,,github
+experssion,expression,,github
+proceedures,procedures,,github
+disbale,disable,,github
+decalre,declare,,github
+messge,message,,github
+objectss,objects,title upper,ending
+sequencially,sequentially,,github
+unneceesary,unnecessary,title upper,ending
+applcation,application,,github
+mimimum,minimum,,github
+minimun,minimum,,github
+cerficates,certificates,,github
+argment,argument,,github
+perfer,prefer,,github
+consitency,consistency,,github
+conflicuting,conflicting,,github
+resoures,resources,,github
+elemnt,element,,github
+seatch,search,,github
+suceed,succeed,,github
+respresentation,representation,,github
+pyhton,python,,github
+developpment,development,title upper,ending
+contructing,constructing,title upper,ending
+contruction,construction,title upper,ending
+contructions,constructions,title upper,ending
+contructs,constructs,,ending
+differenciate,differentiate,,github
+exectured,executed,,github
+exsisting,existing,,github
+considerationg,consideration,,github
+envrionmental,environmental,title upper,ending
+everyhing,everything,,github
+everythig,everything,,github
+everythign,everything,,github
+verions,versions,,github
+succint,succinct,,github
+isntall,install,,github
+specifiies,specifies,title upper,ending
+visiblity,visibility,,github
+modifed,modified,,github
+provison,provision,,github
+cannnot,cannot,,github
+internel,internal,,github
+precended,preceded,title upper,ending
+undestand,understand,,github
+hidding,hiding,title upper,github
+ambigious,ambiguous,,github
+effiently,efficiently,,github
+optinally,optionally,,github
+supresses,suppresses,,github
+buldings,buildings,title upper,ending
+rectange,rectangle,,github
+compatbility,compatibility,,github
+inlcuding,including,title upper,ending
+usernane,username,,github
+anwser,answer,,github
+woker,worker,title,github
+propagtion,propagation,,github
+registation,registration,,github
+simarly,similarly,,github
+cannonical,canonical,,github
+abitrary,arbitrary,,github
+arbatrary,arbitrary,,github
+intermedate,intermediate,,github
+vaule,value,,github
+exension,extension,,github
+extenion,extension,,github
+relases,releases,,github
+concensus,consensus,,github
+wriers,writers,title upper,ending
+settting,setting,,github
+reproducable,reproducible,,github
+statemens,statements,,github
+exeeds,exceeds,,github
+dependece,dependence,title upper,ending
+browswer,browser,,github
+overridding,overriding,,github
+continuosly,continuously,,github
+mechanisim,mechanism,,github
+retart,restart,,github
+correclty,correctly,,github
+corrrectly,correctly,,github
+strech,stretch,title,github
+perferred,preferred,,github
+laoding,loading,,github
+definitons,definitions,,github
+allowsing,allowing,title upper,ending
+elimnate,eliminate,,github
+syles,styles,title,github
+referenece,reference,,github
+refference,reference,,github
+allowss,allows,title upper,ending
+fasle,false,title,github
+vesrion,version,,github
+anotation,annotation,,github
+intermidiery,intermediary,,github
+unilkely,unlikely,,github
+propertties,properties,,github
+variabe,variable,,github
+synatx,syntax,,github
+catastropic,catastrophic,,github
+attestiations,attestations,,github
+addding,adding,,github
+automtically,automatically,,github
+expesne,expense,,github
+manange,manage,,github
+doamin,domain,,github
+attribbutes,attributes,,github
+easyily,easily,,github
+conenctions,connections,,github
+connnections,connections,,github
+predfined,predefined,,github
+predifined,predefined,,github
+desigining,designing,,github
+definde,defined,,github
+deprected,deprecated,,github
+cosistent,consistent,,github
+apropriately,appropriately,,github
+andorid,android,,github
+plese,please,title,github
+seee,see,title upper,github
+replacable,replaceable,,github
+imlemented,implemented,,github
+guarentees,guarantees,,github
+isntalled,installed,,github
+redy,ready,title upper,github
+objetcs,objects,,github
+atribute,attribute,,github
+conneciton,connection,,github
+specificaiton,specification,,github
+enterpise,enterprise,,github
+separatelly,separately,,github
+separatly,separately,,github
+concetps,concepts,,github
+verifcation,verification,,github
+tranpose,transpose,,github
+laod,load,title upper,github
+convienent,convenient,,github
+compoment,component,,github
+componenet,component,,github
+componnet,component,,github
+luanching,launching,,github
+depandant,dependent,,github
+depedent,dependent,,github
+intances,instances,,github
+insance,instance,,github
+intance,instance,,github
+exaclty,exactly,,github
+exacly,exactly,,github
+excatly,exactly,,github
+asymetric,asymmetric,,github
+contibute,contribute,,github
+kesy,keys,title upper,github
+argments,arguments,,github
+exlude,exclude,,github
+anmazon,amazon,,github
+behvaior,behavior,,github
+behvior,behavior,,github
+overivew,overview,title,github
+offest,offset,,github
+outputing,outputting,,github
+caculated,calculated,,github
+wriing,writing,title upper,ending
+analag,analog,title upper,ending
+sancutary,sanctuary,,github
+contstruct,construct,,github
+identifing,identifying,,github
+accesed,accessed,,github
+wirte,write,title,github
+collission,collision,,github
+diabled,disabled,,github
+disbled,disabled,,github
+definetely,definitely,,github
+appropirate,appropriate,,github
+approprate,appropriate,,github
+containt,contain,,github
+inlcuded,included,title upper,ending
+obeject,object,,github
+ojbect,object,,github
+instrumentaiton,instrumentation,,github
+troublshooting,troubleshooting,,github
+recommeded,recommended,,github
+otherwhise,otherwise,,github
+wanring,warning,,github
+transforamtion,transformation,,github
+combinding,combining,,github
+synchonrously,synchronously,,github
+sensative,sensitive,,github
+sensistive,sensitive,,github
+corret,correct,title,github
+dimenions,dimensions,,github
+overwritting,overwriting,,github
+aproximate,approximate,,github
+setings,settings,,github
+settins,settings,,github
+settongs,settings,,github
+anonymouse,anonymous,,github
+destorying,destroying,title upper,ending
+overrite,overwrite,,github
+mainainer,maintainer,,github
+usign,using,,github
+priorty,priority,,github
+asign,assign,,github
+deafault,default,,github
+enchancements,enhancements,,github
+transaciton,transaction,,github
+downlaoded,downloaded,,github
+ingore,ignore,,github
+utilitiy,utility,,github
+utiltiy,utility,,github
+exsits,exists,,github
+signles,singles,title upper,ending
+direcotr,director,title upper,ending
+direcotrs,directors,title upper,ending
+temrinal,terminal,,github
+passowrd,password,,github
+varialbles,variables,,github
+exerises,exercises,,github
+resgister,register,,github
+virual,virtual,,github
+environmetn,environment,,github
+probabilty,probability,,github
+cmmand,command,,github
+notificaiton,notification,,github
+tranlations,translations,,github
+metriculously,meticulously,,github
+invetory,inventory,,github
+multipled,multiplied,,github
+retreival,retrieval,title upper,ending
+retrival,retrieval,title upper,ending
+conatiner,container,,github
+contaienr,container,,github
+funcitonal,functional,title upper,ending
+singluar,singular,,github
+uplaod,upload,,github
+executeable,executable,,github
+generats,generates,,github
+maintaed,maintained,title upper,ending
+absolutly,absolutely,,github
+sematics,semantics,title,github
+analagy,analogy,title upper,ending
+discrimanted,discriminated,,github
+retruned,returned,title upper,ending
+poiting,pointing,,github
+intput,input,,github
+resovled,resolved,,github
+virtualzation,virtualization,,github
+provie,provide,title upper,ending
+repositry,repository,,github
+reuqests,requests,,github
+swtich,switch,title,github
+cofiguration,configuration,,github
+confifuration,configuration,,github
+configruation,configuration,,github
+configutation,configuration,,github
+coniguration,configuration,,github
+cluser,cluster,,github
+clusterm,cluster,,github
+clutser,cluster,,github
+vunerabilities,vulnerabilities,,github
+propperly,properly,,github
+librarires,libraries,,github
+classifer,classifier,,github
+prefereable,preferable,,github
+intergrated,integrated,title upper,ending
+propogating,propagating,,github
+attacment,attachment,,github
+commmander,commander,title upper,ending
+seemlessly,seamlessly,,github
+exectuion,execution,,github
+executon,execution,,github
+sccript,script,,github
+sript,script,,github
+syncronization,synchronization,,github
+allocaiton,allocation,,github
+asumption,assumption,,github
+eexceptions,exceptions,,github
+wrapps,wraps,,github
+actication,activation,,github
+insatll,install,,github
+guarunteed,guaranteed,,github
+excute,execute,,github
+exectute,execute,,github
+arrray,array,,github
+moduels,modules,,github
+satisifed,satisfied,,github
+spcified,specified,,github
+enconding,encoding,,github
+strign,string,,github
+satify,satisfy,,github
+satisify,satisfy,,github
+statisfy,satisfy,,github
+mailling,mailing,title,github
+basedd,based,title upper,ending
+yeilds,yields,,github
+benificial,beneficial,,github
+sumbit,submit,,github
+genearted,generated,,github
+publised,published,title upper,ending
+calback,callback,,github
+correpsonding,corresponding,,github
+correspnding,corresponding,,github
+corresponing,corresponding,,github
+corrosponding,corresponding,,github
+incomme,income,title upper,ending
+comparisions,comparisons,title upper,ending
+priviledge,privilege,title,github
+intallation,installation,,github
+steup,setup,title,github
+coyp,copy,title upper,github
+confrim,confirm,,github
+similtaneous,simultaneous,,github
+implementaions,implementations,,github
+elecrton,electron,,github
+proceding,proceeding,,github
+documentaiton,documentation,,github
+documentatation,documentation,,github
+constuctor,constructor,,github
+contaienrs,containers,,github
+priveleges,privileges,,github
+asume,assume,upper,github
+spliting,splitting,,github
+succesion,succession,title upper,ending
+algortihm,algorithm,,github
+implemetnation,implementation,,github
+implemntation,implementation,,github
+implemtation,implementation,,github
+notifcations,notifications,,github
+instalations,installations,title upper,ending
+gurantee,guarantee,,github
+eaiser,easier,,github
+incuded,included,title upper,ending
+compatibiliy,compatibility,,github
+biuld,build,,github
+buidl,build,,github
+evalutated,evaluated,,github
+resoruce,resource,,github
+neeed,need,,github
+duplcation,duplication,title upper,ending
+depracated,deprecated,,github
+tablular,tabular,title,github
+tranaction,transaction,title upper,ending
+delimitted,delimited,,github
+craetes,creates,,github
+gaget,gadget,,github
+famework,framework,,github
+framemork,framework,,github
+uage,usage,title upper,github
+heighly,highly,title upper,ending
+desciption,description,,github
+descriptino,description,,github
+descrition,description,,github
+descrption,description,,github
+subsytem,subsystem,title,github
+awkard,awkward,title,github
+eventss,events,title upper,ending
+eror,error,title upper,github
+unweildy,unwieldy,,github
+tookit,toolkit,title,github
+simplicty,simplicity,,github
+depencency,dependency,,github
+prototying,prototyping,,github
+unlimeted,unlimited,,github
+borwser,browser,,github
+compansate,compensate,,github
+dowloads,downloads,,github
+evalaute,evaluate,,github
+evaludate,evaluate,,github
+evaulate,evaluate,,github
+dynamicaly,dynamically,,github
+polimorphic,polymorphic,,github
+vecctor,vector,,github
+unnecesary,unnecessary,,github
+deplyment,deployment,,github
+reqest,request,,github
+requet,request,,github
+rquest,request,,github
+needsed,needed,title upper,ending
+intepret,interpret,,github
+intergrate,integrate,,github
+mappping,mapping,,github
+reove,remove,,github
+conponents,components,,github
+worksing,working,title upper,ending
+flexability,flexibility,,github
+evironmental,environmental,title upper,ending
+delcare,declare,,github
+changged,changed,title upper,ending
+messgae,message,,github
+annotaion,annotation,,github
+enbaled,enabled,,github
+unsuccesfully,unsuccessfully,title upper,ending
+synax,syntax,,github
+sytax,syntax,,github
+fundation,foundation,title,ending
+persitent,persistent,,github
+lamdba,lambda,,github
+impelment,implement,,github
+commmit,commit,,github
+prerequisities,prerequisites,,github
+prerequisuites,prerequisites,,github
+destoryer,destroyer,title upper,ending
+distrobutions,distributions,,github
+idiosynchracies,idiosyncrasies,,github
+copile,compile,,github
+pipeine,pipeline,,github
+pipline,pipeline,,github
+deleteing,deleting,,github
+dasboard,dashboard,,github
+scaning,scanning,,github
+seperators,separators,,github
+emthod,method,,github
+effeciently,efficiently,,github
+efficently,efficiently,,github
+impldoe,implode,,github
+milisecond,millisecond,,github
+lazyily,lazily,,github
+unfortunatelly,unfortunately,,github
+compatile,compatible,,github
+dafault,default,,github
+contirbutors,contributors,,github
+containeing,containing,title upper,ending
+valuse,values,,github
+arbitray,arbitrary,,github
+addressible,addressable,,github
+graident,gradient,,github
+overwriten,overwritten,,github
+startsed,started,title upper,ending
+quering,querying,,github
+continally,continually,title upper,ending
+checkpoing,checkpoint,,github
+metatadata,metadata,,github
+vaild,valid,,github
+lauched,launched,title upper,ending
+repliaction,replication,,github
+configre,configure,,github
+authenticaiton,authentication,,github
+authetication,authentication,,github
+recursivly,recursively,,github
+recusrively,recursively,,github
+triger,trigger,title,github
+extenions,extensions,,github
+parantheses,parentheses,,github
+developp,develop,title upper,ending
+orignally,originally,upper,ending
+itterating,iterating,,github
+imperitive,imperative,,github
+requrie,require,title upper,ending
+requriements,requirements,title upper,ending
+identation,indentation,,github
+aggreation,aggregation,,github
+cofigured,configured,,github
+creatd,created,title upper,ending
+referening,referencing,,github
+incremeting,incrementing,,github
+follwed,followed,title upper,ending
+intreface,interface,,github
+pusblished,published,title upper,ending
+enabledd,enabled,title upper,ending
+concatinate,concatenate,,github
+tranfer,transfer,title upper,ending
+errros,errors,,github
+ovewrite,overwrite,,github
+convienence,convenience,,github
+convienience,convenience,,github
+optimzer,optimizer,,github
+automaticlly,automatically,,github
+garabage,garbage,,github
+compliling,compiling,,github
+funcionality,functionality,,github
+outout,output,,github
+mehtods,methods,title upper,ending
+edittion,edition,title upper,ending
+edittions,editions,title upper,ending
+stadalone,standalone,,github
+approriately,appropriately,,github
+adressed,addressed,title upper,ending
+retireve,retrieve,,github
+reutrned,returned,title upper,ending
+accessiblity,accessibility,,github
+integal,integral,title upper,ending
+integated,integrated,title upper,ending
+integation,integration,title upper,ending
+booleam,boolean,,github
+guaratees,guarantees,,github
+genreate,generate,,github
+initalizes,initializes,,github
+utlities,utilities,,github
+infinte,infinite,,github
+comander,commander,title upper,ending
+conole,console,title,github
+conveninent,convenient,,github
+covenient,convenient,,github
+comopnent,component,,github
+componnt,component,,github
+contrained,constrained,,github
+aggreated,aggregated,,github
+remined,remained,title upper,ending
+remining,remaining,title upper,ending
+remins,remains,title upper,ending
+pixesl,pixels,,github
+listerner,listener,,github
+bindinds,bindings,,github
+zookeper,zookeeper,title,github
+reccurent,recurrent,,github
+cintainer,container,,github
+cotainer,container,,github
+arguemtns,arguments,,github
+prefes,prefers,title upper,ending
+exececutable,executable,,github
+duplcated,duplicated,title upper,ending
+tranfers,transfers,title upper,ending
+helfpul,helpful,,github
+publiser,publisher,title upper,ending
+immutible,immutable,,github
+reposiotry,repository,,github
+reppository,repository,,github
+repsitory,repository,,github
+hierarchial,hierarchical,,github
+undesireable,undesirable,,github
+paremeter,parameter,,github
+emmitted,emitted,,github
+performaces,performances,title upper,ending
+optins,options,,github
+optiosn,options,,github
+obect,object,,github
+obejcts,objects,title upper,ending
+objcet,object,,github
+bacward,backward,,github
+pacakging,packaging,title upper,ending
+endpint,endpoint,,github
+aritfact,artifact,,github
+naviagate,navigate,,github
+opreated,operated,title upper,ending
+opreations,operations,title upper,ending
+caluculate,calculate,,github
+delte,delete,,github
+setttings,settings,,github
+mulit,multi,title,github
+sepcial,special,upper,ending
+sepcies,species,title upper,ending
+postions,positions,title upper,ending
+miscellanous,miscellaneous,,github
+datset,dataset,,github
+forearded,forwarded,,github
+forwared,forwarded,,github
+enhancments,enhancements,,github
+transcation,transaction,,github
+variabes,variables,,github
+vizualization,visualization,,github
+idom,idiom,title upper,github
+intials,initials,title upper,ending
+notificaion,notification,,github
+iteraton,iteration,,github
+preceeds,precedes,,github
+enounter,encounter,title upper,ending
+remebered,remembered,title upper,ending
+insterting,inserting,,github
+foat,float,title upper,github
+imlements,implements,,github
+initalization,initialization,,github
+initilization,initialization,,github
+strucutres,structures,title upper,ending
+benefitts,benefits,title upper,ending
+smeantics,semantics,,github
+interupt,interrupt,,github
+intruction,instruction,title upper,ending
+transfomer,transformer,,github
+insenstive,insensitive,,github
+officias,officials,title upper,ending
+reuests,requests,,github
+comfiguration,configuration,,github
+configuratoin,configuration,,github
+configureation,configuration,,github
+confiuration,configuration,,github
+cronologically,chronologically,,github
+inconsistancy,inconsistency,,github
+custer,cluster,title,github
+emiting,emitting,,github
+crednetials,credentials,,github
+insruct,instruct,,github
+updaye,update,,github
+verisons,versions,title upper,ending
+inprovement,improvement,title upper,ending
+conversly,conversely,,github
+relacement,replacement,title upper,ending
+pyton,python,title,github
+deperecated,deprecated,,github
+mispelled,misspelled,,github
+pleae,please,,github
+discplines,disciplines,title upper,ending
+intallment,installment,title upper,ending
+multipling,multiplying,,github
+comamnds,commands,,github
+commads,commands,,github
+tranlated,translated,title upper,ending
+tranlates,translates,title upper,ending
+tranlation,translation,title upper,ending
+improt,import,,github
+specifid,specified,,github
+specififed,specified,,github
+speified,specified,,github
+developpments,developments,title upper,ending
+minimzes,minimizes,,github
+cient,client,title,github
+missmatch,mismatch,,github
+identifed,identified,title upper,ending
+identifes,identifies,upper,ending
+incluing,including,title upper,ending
+initialze,initialize,,github
+overidden,overridden,,github
+directorty,directory,,github
+packege,package,,github
+functionnalities,functionalities,,github
+shorhand,shorthand,,github
+shortahnd,shorthand,,github
+cryptograhic,cryptographic,,github
+seutp,setup,,github
+verifiy,verify,,github
+metircs,metrics,,github
+keybards,keyboards,title upper,ending
+donwloading,downloading,,github
+implemenations,implementations,,github
+implmentations,implementations,,github
+supressing,suppressing,title upper,ending
+envoking,invoking,,github
+intalling,installing,,github
+isntalling,installing,,github
+contianers,containers,,github
+continers,containers,,github
+pusblisher,publisher,title upper,ending
+needss,needs,title upper,ending
+dettach,detach,,github
+flusing,flushing,,github
+runers,runners,title upper,ending
+depdendencies,dependencies,,github
+dependenceis,dependencies,,github
+parameteres,parameters,,github
+notificaitons,notifications,,github
+caculates,calculates,,github
+calcualtes,calculates,,github
+expresed,expressed,title upper,ending
+outpus,outputs,,github
+thead,thread,title,github
+thrad,thread,,github
+compatibily,compatibility,,github
+exisit,exist,title upper,ending
+acknowldgment,acknowledgment,,github
+defailt,default,,github
+defeault,default,,github
+unavailibility,unavailability,,github
+condtions,conditions,title upper,ending
+packges,packages,,github
+accomodations,accommodations,title upper,ending
+applicaitions,applications,title upper,ending
+deafults,defaults,,github
+defualts,defaults,,github
+aggreations,aggregations,,github
+unsuported,unsupported,,github
+configue,configure,,github
+contans,contains,title upper,ending
+effection,affection,title upper,ending
+releations,relations,title upper,ending
+opreating,operating,title upper,ending
+depdendency,dependency,,github
+brwoser,browser,,github
+manully,manually,,github
+propogates,propagates,,github
+dynmically,dynamically,,github
+unneded,unneeded,,github
+refreh,refresh,,github
+subsribe,subscribe,,github
+polute,pollute,,github
+analzyer,analyzer,,github
+worfklow,workflow,,github
+shorcuts,shortcuts,,github
+prerequisits,prerequisites,,github
+enpoints,endpoints,,github
+epochss,epochs,,github
+legibilty,legibility,,github
+mdoule,module,,github
+moduel,module,,github
+mudule,module,,github
+spinkle,sprinkle,,github
+sidercar,sidecar,,github
+ehco,echo,title upper,github
+attirbute,attribute,,github
+atttribute,attribute,,github
+succintly,succinctly,,github
+fodler,folder,,github
+dashbaords,dashboards,,github
+idempotant,idempotent,,github
+peicing,piecing,,github
+crytographically,cryptographically,,github
+boostrapped,bootstrapped,,github
+righwards,rightwards,,github
+outputed,outputted,,github
+autentication,authentication,,github
+authentiation,authentication,,github
+authnetication,authentication,,github
+recusively,recursively,,github
+verfires,verifies,,github
+beautifer,beautifier,,github
+instantation,instantiation,,github
+persmissions,permissions,,github
+asychronously,asynchronously,,github
+resolveable,resolvable,,github
+comitter,committer,,github
+compliler,compiler,,github
+overrieds,overrides,,github
+sentinal,sentinel,title,github
+configred,configured,,github
+configuered,configured,,github
+tempaltes,templates,,github
+versionned,versioned,,github
+syncronously,synchronously,,github
+valiation,validation,,github
+validaton,validation,,github
+unsubsribe,unsubscribe,,github
+configureable,configurable,,github
+chocolately,chocolatey,,github
+passsword,password,,github
+pasword,password,,github
+schama,schema,title,github
+versionning,versioning,,github
+oyur,your,title upper,github
+mantainers,maintainers,,github
+directoryies,directories,,github
+sigleton,singleton,,github
+conainer,container,,github
+contaier,container,,github
+contrainer,container,,github
+instatiated,instantiated,,github
+excutable,executable,,github
+repoistory,repository,,github
+repositiry,repository,,github
+repostiory,repository,,github
+endpoing,endpoint,,github
+cacheing,caching,,github
+pacakges,packages,,ending
+installl,install,,github
+templte,template,,github
+sepcify,specify,,github
+sepecify,specify,,github
+ovverride,override,,github
+consturctor,constructor,,github
+contsructor,constructor,,github
+contstructor,constructor,,github
+deprectated,deprecated,,github
+andriod,android,,github
+pleaes,please,,github
+iitialize,initialize,,github
+initailize,initialize,,github
+mardown,markdown,,github
+dbug,debug,title upper,github
+dependcies,dependencies,,github
+depenencies,dependencies,,github
+defautl,default,,github
+defaulst,defaults,,github
+reqeust,request,,ending
+dcoker,docker,,github
+boolian,boolean,title,github
+callack,callback,,github
+convered,converted,,ending
+containts,contains,,ending
+recommand,recommend,,ending
+recived,received,,ending
+exsit,exist,,ending
+resuls,results,,ending
+attribtue,attribute,,ending
+deployement,deployment,,ending
+finsihed,finished,,ending
+serice,service,,ending
+wth,with,title upper,ending
+gurantees,guarantees,,ending
+faily,family,title,ending
+comparsion,comparison,,ending
+devide,divide,,ending
+expecation,expectation,,ending
+proove,prove,,ending
+referneces,references,,ending
+broswer,browser,,ending
+messags,messages,,ending
+globaly,globally,,ending
+wwhich,which,title upper,slip
+whhich,which,title upper,slip
+whch,which,title upper,slip
+whiich,which,title upper,slip
+whih,which,title upper,slip
+whicch,which,title upper,slip
+whichh,which,title upper,slip
+ffirst,first,title upper,slip
+ifrst,first,title upper,slip
+frst,first,title upper,slip
+fiirst,first,title upper,slip
+firrst,first,title upper,slip
+firt,first,title upper,slip
+firsst,first,title upper,slip
+firstt,first,title upper,slip
+ttheir,their,title upper,slip
+hteir,their,title upper,slip
+teir,their,title upper,slip
+thheir,their,title upper,slip
+tehir,their,title upper,slip
+theeir,their,title upper,slip
+theiir,their,title upper,slip
+theirr,their,title upper,slip
+pplayers,players,title upper,slip
+lpayers,players,title upper,slip
+pllayers,players,title upper,slip
+palyers,players,title upper,slip
+plaayers,players,title upper,slip
+plyaers,players,title upper,slip
+plaers,players,title upper,slip
+playyers,players,title upper,slip
+plaeyrs,players,title upper,slip
+playrs,players,title upper,slip
+playeers,players,title upper,slip
+playres,players,title upper,slip
+playerrs,players,title upper,slip
+playesr,players,title upper,slip
+playerss,players,title upper,slip
+ppeople,people,title upper,slip
+epople,people,title upper,slip
+pople,people,title upper,slip
+peeople,people,title upper,slip
+peple,people,title upper,slip
+peoople,people,title upper,slip
+pepole,people,title upper,slip
+peole,people,title upper,slip
+peopple,people,title upper,slip
+peope,people,title upper,slip
+peoplle,people,title upper,slip
+peoplee,people,title upper,slip
+aafter,after,title upper,slip
+fater,after,title upper,slip
+affter,after,title upper,slip
+atfer,after,title upper,slip
+aftter,after,title upper,slip
+afetr,after,title upper,slip
+aftr,after,title upper,slip
+afteer,after,title upper,slip
+aftre,after,title upper,slip
+afterr,after,title upper,slip
+llinks,links,title upper,slip
+ilnks,links,title upper,slip
+lnks,links,title upper,slip
+liinks,links,title upper,slip
+lniks,links,title upper,slip
+linnks,links,title upper,slip
+likns,links,title upper,slip
+linkks,links,title upper,slip
+linsk,links,title upper,slip
+sseason,season,title upper,slip
+esason,season,title upper,slip
+sason,season,title upper,slip
+seeason,season,title upper,slip
+saeson,season,title upper,slip
+seson,season,title upper,slip
+seaason,season,title upper,slip
+sesaon,season,title upper,slip
+seaon,season,title upper,slip
+seasson,season,title upper,slip
+seaosn,season,title upper,slip
+seasn,season,title upper,slip
+seasoon,season,title upper,slip
+seasno,season,title upper,slip
+seasonn,season,title upper,slip
+oother,other,title upper,slip
+toher,other,title upper,slip
+oher,other,title upper,slip
+otther,other,title upper,slip
+othher,other,title upper,slip
+othr,other,title upper,slip
+otheer,other,title upper,slip
+othre,other,title upper,slip
+otherr,other,title upper,slip
+dduring,during,title upper,slip
+udring,during,title upper,slip
+duuring,during,title upper,slip
+druing,during,title upper,slip
+duing,during,title upper,slip
+duirng,during,title upper,slip
+durng,during,title upper,slip
+duriing,during,title upper,slip
+durnig,during,title upper,slip
+durig,during,title upper,slip
+durinng,during,title upper,slip
+durign,during,title upper,slip
+duringg,during,title upper,slip
+wwhere,where,title upper,slip
+hwere,where,title upper,slip
+whhere,where,title upper,slip
+wehre,where,title upper,slip
+whre,where,title upper,slip
+wheere,where,title upper,slip
+whree,where,title upper,slip
+wheer,where,title upper,slip
+wheree,where,title upper,slip
+bbirths,births,title upper,slip
+ibrths,births,title upper,slip
+brths,births,title upper,slip
+biirths,births,title upper,slip
+biths,births,title upper,slip
+birrths,births,title upper,slip
+bitrhs,births,title upper,slip
+birhs,births,title upper,slip
+birtths,births,title upper,slip
+birhts,births,title upper,slip
+birts,births,title upper,slip
+birthhs,births,title upper,slip
+birtsh,births,title upper,slip
+birthss,births,title upper,slip
+wwould,would,title upper,slip
+wuld,would,title upper,slip
+woould,would,title upper,slip
+wuold,would,title upper,slip
+wouuld,would,title upper,slip
+wolud,would,title upper,slip
+woulld,would,title upper,slip
+wouldd,would,title upper,slip
+aabout,about,title upper,slip
+abbout,about,title upper,slip
+aobut,about,title upper,slip
+aboout,about,title upper,slip
+abuot,about,title upper,slip
+abouut,about,title upper,slip
+aboutt,about,title upper,slip
+yyears,years,title upper,slip
+eyars,years,title upper,slip
+yeears,years,title upper,slip
+yaers,years,title upper,slip
+yeaars,years,title upper,slip
+yearrs,years,title upper,slip
+yeasr,years,title upper,slip
+yearss,years,title upper,slip
+llater,later,title upper,slip
+lter,later,title upper,slip
+laater,later,title upper,slip
+ltaer,later,title upper,slip
+laetr,later,title upper,slip
+lateer,later,title upper,slip
+latre,later,title upper,slip
+laterr,later,title upper,slip
+bbetween,between,title upper,slip
+ebtween,between,title upper,slip
+btween,between,title upper,slip
+beetween,between,title upper,slip
+bteween,between,title upper,slip
+bettween,between,title upper,slip
+bewteen,between,title upper,slip
+beteen,between,title upper,slip
+betwween,between,title upper,slip
+betewen,between,title upper,slip
+betwene,between,title upper,slip
+kknown,known,title upper,slip
+nkown,known,title upper,slip
+knnown,known,title upper,slip
+knwn,known,title upper,slip
+knoown,known,title upper,slip
+knon,known,title upper,slip
+knowwn,known,title upper,slip
+knonw,known,title upper,slip
+knownn,known,title upper,slip
+tthree,three,title upper,slip
+thhree,three,title upper,slip
+trhee,three,title upper,slip
+thrree,three,title upper,slip
+threee,three,title upper,slip
+aagainst,against,title upper,slip
+gaainst,against,title upper,slip
+aainst,against,title upper,slip
+aggainst,against,title upper,slip
+aaginst,against,title upper,slip
+agaainst,against,title upper,slip
+agianst,against,title upper,slip
+aganst,against,title upper,slip
+agaiinst,against,title upper,slip
+aganist,against,title upper,slip
+againnst,against,title upper,slip
+againsst,against,title upper,slip
+againts,against,title upper,slip
+againstt,against,title upper,slip
+ssecond,second,title upper,slip
+escond,second,title upper,slip
+scond,second,title upper,slip
+seecond,second,title upper,slip
+sceond,second,title upper,slip
+seond,second,title upper,slip
+seccond,second,title upper,slip
+seocnd,second,title upper,slip
+secnd,second,title upper,slip
+secoond,second,title upper,slip
+secnod,second,title upper,slip
+secod,second,title upper,slip
+seconnd,second,title upper,slip
+secodn,second,title upper,slip
+secondd,second,title upper,slip
+ffamily,family,title upper,slip
+afmily,family,title upper,slip
+fmily,family,title upper,slip
+faamily,family,title upper,slip
+fmaily,family,title upper,slip
+fammily,family,title upper,slip
+faimly,family,title upper,slip
+famly,family,title upper,slip
+famiily,family,title upper,slip
+famliy,family,title upper,slip
+famiy,family,title upper,slip
+familly,family,title upper,slip
+famiyl,family,title upper,slip
+familyy,family,title upper,slip
+sseries,series,title upper,slip
+esries,series,title upper,slip
+sries,series,title upper,slip
+seeries,series,title upper,slip
+sreies,series,title upper,slip
+seies,series,title upper,slip
+seriies,series,title upper,slip
+seriees,series,title upper,slip
+serise,series,title upper,slip
+seriess,series,title upper,slip
+bbecame,became,title upper,slip
+ebcame,became,title upper,slip
+bcame,became,title upper,slip
+beecame,became,title upper,slip
+bceame,became,title upper,slip
+beccame,became,title upper,slip
+beacme,became,title upper,slip
+becaame,became,title upper,slip
+becmae,became,title upper,slip
+becae,became,title upper,slip
+becamme,became,title upper,slip
+becaem,became,title upper,slip
+becamee,became,title upper,slip
+ffilms,films,title upper,slip
+iflms,films,title upper,slip
+flms,films,title upper,slip
+fiilms,films,title upper,slip
+fillms,films,title upper,slip
+fimls,films,title upper,slip
+filmms,films,title upper,slip
+filsm,films,title upper,slip
+filmss,films,title upper,slip
+iincluding,including,title upper,slip
+nicluding,including,title upper,slip
+icluding,including,title upper,slip
+inncluding,including,title upper,slip
+icnluding,including,title upper,slip
+inluding,including,title upper,slip
+inccluding,including,title upper,slip
+inclluding,including,title upper,slip
+inculding,including,title upper,slip
+inclding,including,title upper,slip
+incluuding,including,title upper,slip
+inclduing,including,title upper,slip
+includding,including,title upper,slip
+incluidng,including,title upper,slip
+includng,including,title upper,slip
+includiing,including,title upper,slip
+includnig,including,title upper,slip
+includig,including,title upper,slip
+includinng,including,title upper,slip
+includign,including,title upper,slip
+includingg,including,title upper,slip
+rreleased,released,title upper,slip
+erleased,released,title upper,slip
+rleased,released,title upper,slip
+reeleased,released,title upper,slip
+rleeased,released,title upper,slip
+reeased,released,title upper,slip
+relleased,released,title upper,slip
+reelased,released,title upper,slip
+releeased,released,title upper,slip
+relaesed,released,title upper,slip
+relesed,released,title upper,slip
+releaased,released,title upper,slip
+relesaed,released,title upper,slip
+releaed,released,title upper,slip
+releassed,released,title upper,slip
+releaesd,released,title upper,slip
+releasd,released,title upper,slip
+releaseed,released,title upper,slip
+releasde,released,title upper,slip
+releasedd,released,title upper,slip
+pplayed,played,title upper,slip
+lpayed,played,title upper,slip
+pllayed,played,title upper,slip
+palyed,played,title upper,slip
+plyed,played,title upper,slip
+plaayed,played,title upper,slip
+plyaed,played,title upper,slip
+playyed,played,title upper,slip
+plaeyd,played,title upper,slip
+playeed,played,title upper,slip
+playde,played,title upper,slip
+playedd,played,title upper,slip
+bbeing,being,title upper,slip
+ebing,being,title upper,slip
+beiing,being,title upper,slip
+beinng,being,title upper,slip
+beingg,being,title upper,slip
+uunder,under,title upper,slip
+uder,under,title upper,slip
+unnder,under,title upper,slip
+udner,under,title upper,slip
+undder,under,title upper,slip
+unedr,under,title upper,slip
+undeer,under,title upper,slip
+ffootball,football,title upper,slip
+ofotball,football,title upper,slip
+foootball,football,title upper,slip
+fotoball,football,title upper,slip
+fooball,football,title upper,slip
+foottball,football,title upper,slip
+foobtall,football,title upper,slip
+footall,football,title upper,slip
+footbball,football,title upper,slip
+footabll,football,title upper,slip
+footbll,football,title upper,slip
+footbaall,football,title upper,slip
+footblal,football,title upper,slip
+footballl,football,title upper,slip
+aalbum,album,title upper,slip
+labum,album,title upper,slip
+abum,album,title upper,slip
+allbum,album,title upper,slip
+ablum,album,title upper,slip
+albbum,album,title upper,slip
+alubm,album,title upper,slip
+albm,album,title upper,slip
+albuum,album,title upper,slip
+albmu,album,title upper,slip
+albumm,album,title upper,slip
+wwhile,while,title upper,slip
+hwile,while,title upper,slip
+whhile,while,title upper,slip
+wihle,while,title upper,slip
+whiile,while,title upper,slip
+whlie,while,upper,slip
+whille,while,title upper,slip
+whiel,while,title upper,slip
+whilee,while,title upper,slip
+bbefore,before,title upper,slip
+ebfore,before,title upper,slip
+bfore,before,title upper,slip
+beefore,before,title upper,slip
+bfeore,before,title upper,slip
+beore,before,title upper,slip
+beffore,before,title upper,slip
+beofre,before,title upper,slip
+befre,before,title upper,slip
+befoore,before,title upper,slip
+befroe,before,upper,slip
+befoe,before,title upper,slip
+beforre,before,title upper,slip
+beforee,before,title upper,slip
+tthrough,through,title upper,slip
+htrough,through,title upper,slip
+thhrough,through,title upper,slip
+trhough,through,title upper,slip
+thrrough,through,title upper,slip
+thrugh,through,title upper,slip
+throough,through,title upper,slip
+thruogh,through,title upper,slip
+throgh,through,title upper,slip
+throuugh,through,title upper,slip
+throguh,through,title upper,slip
+throuh,through,title upper,slip
+througgh,through,title upper,slip
+throuhg,through,title upper,slip
+throughh,through,title upper,slip
+ccenter,center,title upper,slip
+ecnter,center,title upper,slip
+cnter,center,title upper,slip
+ceenter,center,title upper,slip
+cneter,center,title upper,slip
+ceter,center,title upper,slip
+cennter,center,title upper,slip
+cetner,center,title upper,slip
+cener,center,title upper,slip
+centter,center,title upper,slip
+cenetr,center,title upper,slip
+centeer,center,title upper,slip
+centerr,center,title upper,slip
+ddescribed,described,title upper,slip
+edscribed,described,title upper,slip
+dscribed,described,title upper,slip
+deescribed,described,title upper,slip
+dsecribed,described,title upper,slip
+desscribed,described,title upper,slip
+decsribed,described,title upper,slip
+desribed,described,title upper,slip
+desccribed,described,title upper,slip
+desrcibed,described,title upper,slip
+descrribed,described,title upper,slip
+descirbed,described,title upper,slip
+descrbed,described,title upper,slip
+descriibed,described,title upper,slip
+descrbied,described,title upper,slip
+describbed,described,title upper,slip
+descriebd,described,title upper,slip
+describd,described,title upper,slip
+describeed,described,title upper,slip
+describde,described,title upper,slip
+describedd,described,title upper,slip
+vvillage,village,title upper,slip
+ivllage,village,title upper,slip
+vllage,village,title upper,slip
+viillage,village,title upper,slip
+vlilage,village,title upper,slip
+vilage,village,title upper,slip
+villlage,village,title upper,slip
+vilalge,village,title upper,slip
+villge,village,title upper,slip
+villaage,village,title upper,slip
+villgae,village,title upper,slip
+villagge,village,title upper,slip
+villaeg,village,title upper,slip
+villagee,village,title upper,slip
+tthere,there,title upper,slip
+thhere,there,title upper,slip
+tehre,there,title upper,slip
+theere,there,title upper,slip
+therre,there,title upper,slip
+theer,there,title upper,slip
+theree,there,title upper,slip
+uuntil,until,title upper,slip
+nutil,until,title upper,slip
+unntil,until,title upper,slip
+utnil,until,title upper,slip
+unttil,until,title upper,slip
+untl,until,title upper,slip
+untiil,until,title upper,slip
+untli,until,title upper,slip
+fformer,former,title upper,slip
+ofrmer,former,title upper,slip
+frmer,former,title upper,slip
+foormer,former,title upper,slip
+fromer,former,title upper,slip
+fomer,former,title upper,slip
+forrmer,former,title upper,slip
+fomrer,former,title upper,slip
+formmer,former,title upper,slip
+foremr,former,title upper,slip
+formr,former,title upper,slip
+formre,former,title upper,slip
+formerr,former,title upper,slip
+ffollowing,following,title upper,slip
+ofllowing,following,title upper,slip
+fllowing,following,title upper,slip
+foollowing,following,title upper,slip
+flolowing,following,title upper,slip
+fololwing,following,title upper,slip
+folloowing,following,title upper,slip
+followwing,following,title upper,slip
+followng,following,title upper,slip
+followiing,following,title upper,slip
+follownig,following,title upper,slip
+followig,following,title upper,slip
+followinng,following,title upper,slip
+followingg,following,title upper,slip
+ccareer,career,title upper,slip
+acreer,career,title upper,slip
+caareer,career,title upper,slip
+craeer,career,title upper,slip
+caeer,career,title upper,slip
+carreer,career,title upper,slip
+caerer,career,title upper,slip
+careeer,career,title upper,slip
+carere,career,title upper,slip
+careerr,career,title upper,slip
+nnumber,number,title upper,slip
+unmber,number,title upper,slip
+nmber,number,title upper,slip
+nuumber,number,title upper,slip
+nmuber,number,title upper,slip
+nummber,number,title upper,slip
+numbber,number,title upper,slip
+numebr,number,title upper,slip
+numbr,number,title upper,slip
+numbeer,number,title upper,slip
+numbre,number,upper,slip
+numberr,number,title upper,slip
+tsyle,style,title upper,slip
+syle,style,title upper,slip
+sttyle,style,title upper,slip
+sytle,style,title upper,slip
+stle,style,title upper,slip
+styyle,style,title upper,slip
+stlye,style,title upper,slip
+stylle,style,title upper,slip
+styel,style,title upper,slip
+stylee,style,title upper,slip
+pplace,place,title upper,slip
+lpace,place,title upper,slip
+pllace,place,title upper,slip
+palce,place,title upper,slip
+plce,place,title upper,slip
+plaace,place,title upper,slip
+plcae,place,title upper,slip
+placce,place,title upper,slip
+plaec,place,title upper,slip
+placee,place,title upper,slip
+aalign,align,title upper,slip
+laign,align,title upper,slip
+aign,align,title upper,slip
+allign,align,title upper,slip
+ailgn,align,title upper,slip
+algn,align,title upper,slip
+aliign,align,title upper,slip
+alin,align,title upper,slip
+aliggn,align,title upper,slip
+aling,align,title upper,slip
+alignn,align,title upper,slip
+ffound,found,title upper,slip
+ofund,found,title upper,slip
+foound,found,title upper,slip
+fuond,found,title upper,slip
+fouund,found,title upper,slip
+fonud,found,title upper,slip
+founnd,found,title upper,slip
+foundd,found,title upper,slip
+bbased,based,title upper,slip
+bsed,based,title upper,slip
+baased,based,upper,slip
+bsaed,based,title upper,slip
+baed,based,title upper,slip
+bassed,based,title upper,slip
+baesd,based,title upper,slip
+basd,based,title upper,slip
+baseed,based,title upper,slip
+basde,based,title upper,slip
+mmember,member,title upper,slip
+emmber,member,title upper,slip
+mmber,member,title upper,slip
+meember,member,title upper,slip
+mmeber,member,title upper,slip
+meber,member,title upper,slip
+memmber,member,title upper,slip
+mebmer,member,title upper,slip
+memer,member,title upper,slip
+membber,member,title upper,slip
+memebr,member,title upper,slip
+membeer,member,title upper,slip
+memberr,member,title upper,slip
+mmusic,music,title upper,slip
+umsic,music,title upper,slip
+msic,music,title upper,slip
+muusic,music,title upper,slip
+msuic,music,title upper,slip
+muic,music,title upper,slip
+mussic,music,title upper,slip
+muisc,music,title upper,slip
+musiic,music,title upper,slip
+musci,music,title upper,slip
+musicc,music,title upper,slip
+sschool,school,title upper,slip
+cshool,school,title upper,slip
+scchool,school,title upper,slip
+scool,school,title upper,slip
+schhool,school,title upper,slip
+scohol,school,title upper,slip
+schoool,school,title upper,slip
+scholo,school,title upper,slip
+schooll,school,title upper,slip
+sspecies,species,title upper,slip
+psecies,species,title upper,slip
+secies,species,title upper,slip
+sppecies,species,title upper,slip
+spcies,species,title upper,slip
+speecies,species,title upper,slip
+spceies,species,title upper,slip
+speies,species,title upper,slip
+speices,species,title upper,slip
+speces,species,title upper,slip
+speciies,species,title upper,slip
+speceis,species,title upper,slip
+specis,species,title upper,slip
+speciees,species,title upper,slip
+specise,species,title upper,slip
+ppopulation,population,title upper,slip
+oppulation,population,title upper,slip
+ppulation,population,title upper,slip
+poopulation,population,title upper,slip
+ppoulation,population,title upper,slip
+poulation,population,title upper,slip
+poppulation,population,title upper,slip
+pouplation,population,title upper,slip
+poplation,population,title upper,slip
+popuulation,population,title upper,slip
+popluation,population,title upper,slip
+popuation,population,title upper,slip
+popullation,population,title upper,slip
+popualtion,population,title upper,slip
+popultion,population,title upper,slip
+populaation,population,title upper,slip
+popultaion,population,title upper,slip
+populaion,population,title upper,slip
+populattion,population,title upper,slip
+populaiton,population,title upper,slip
+populaton,population,title upper,slip
+populatiion,population,title upper,slip
+populatoin,population,title upper,slip
+populatioon,population,title upper,slip
+populatino,population,title upper,slip
+populationn,population,title upper,slip
+nnamed,named,title upper,slip
+anmed,named,title upper,slip
+nmed,named,title upper,slip
+naamed,named,title upper,slip
+nmaed,named,title upper,slip
+naed,named,title upper,slip
+nammed,named,title upper,slip
+naemd,named,title upper,slip
+namd,named,title upper,slip
+nameed,named,title upper,slip
+namde,named,title upper,slip
+namedd,named,title upper,slip
+ssince,since,title upper,slip
+isnce,since,title upper,slip
+snce,since,title upper,slip
+siince,since,title upper,slip
+snice,since,title upper,slip
+sinnce,since,title upper,slip
+sincce,since,title upper,slip
+sinec,since,title upper,slip
+sincee,since,title upper,slip
+sseveral,several,title upper,slip
+esveral,several,title upper,slip
+sveral,several,title upper,slip
+seeveral,several,title upper,slip
+sveeral,several,title upper,slip
+seeral,several,title upper,slip
+sevveral,several,title upper,slip
+seevral,several,title upper,slip
+sevral,several,title upper,slip
+seveeral,several,title upper,slip
+sevreal,several,title upper,slip
+seveal,several,title upper,slip
+severral,several,title upper,slip
+sevearl,several,title upper,slip
+severl,several,title upper,slip
+severaal,several,title upper,slip
+severla,several,title upper,slip
+eestablished,established,title upper,slip
+setablished,established,title upper,slip
+etablished,established,title upper,slip
+esstablished,established,title upper,slip
+etsablished,established,title upper,slip
+esablished,established,title upper,slip
+esttablished,established,title upper,slip
+esatblished,established,title upper,slip
+estblished,established,title upper,slip
+estaablished,established,title upper,slip
+estbalished,established,title upper,slip
+estalished,established,title upper,slip
+estabblished,established,title upper,slip
+estalbished,established,title upper,slip
+estabished,established,title upper,slip
+establlished,established,title upper,slip
+estabilshed,established,title upper,slip
+establshed,established,title upper,slip
+establiished,established,title upper,slip
+establsihed,established,title upper,slip
+establihed,established,title upper,slip
+establisshed,established,title upper,slip
+establihsed,established,title upper,slip
+establised,established,title upper,slip
+establishhed,established,title upper,slip
+establisehd,established,title upper,slip
+establishd,established,title upper,slip
+establisheed,established,title upper,slip
+establishde,established,title upper,slip
+establishedd,established,title upper,slip
+ccalled,called,title upper,slip
+aclled,called,title upper,slip
+clled,called,title upper,slip
+caalled,called,title upper,slip
+claled,called,title upper,slip
+caled,called,title upper,slip
+callled,called,title upper,slip
+caleld,called,title upper,slip
+calld,called,title upper,slip
+calleed,called,title upper,slip
+callde,called,title upper,slip
+calledd,called,title upper,slip
+bbegan,began,title upper,slip
+ebgan,began,title upper,slip
+bgan,began,title upper,slip
+beegan,began,title upper,slip
+bgean,began,title upper,slip
+beggan,began,title upper,slip
+beagn,began,title upper,slip
+begna,began,title upper,slip
+ggroup,group,title upper,slip
+rgoup,group,title upper,slip
+grroup,group,title upper,slip
+grooup,group,title upper,slip
+grouup,group,title upper,slip
+gropu,group,title upper,slip
+groupp,group,title upper,slip
+ffinal,final,title upper,slip
+ifnal,final,title upper,slip
+fnal,final,title upper,slip
+fiinal,final,title upper,slip
+fnial,final,title upper,slip
+finnal,final,title upper,slip
+fianl,final,title upper,slip
+finl,final,title upper,slip
+finla,final,title upper,slip
+sstate,state,title upper,slip
+tsate,state,title upper,slip
+sttate,state,title upper,slip
+stte,state,title upper,slip
+staate,state,title upper,slip
+sttae,state,title upper,slip
+staet,state,title upper,slip
+statee,state,title upper,slip
+rreceived,received,title upper,slip
+erceived,received,title upper,slip
+rceived,received,title upper,slip
+reeceived,received,title upper,slip
+rceeived,received,title upper,slip
+reeived,received,title upper,slip
+recceived,received,title upper,slip
+reecived,received,title upper,slip
+receeived,received,title upper,slip
+receved,received,title upper,slip
+receiived,received,title upper,slip
+recevied,received,title upper,slip
+receied,received,title upper,slip
+receivved,received,title upper,slip
+receievd,received,title upper,slip
+receivd,received,title upper,slip
+receiveed,received,title upper,slip
+receivde,received,title upper,slip
+receivedd,received,title upper,slip
+nnational,national,title upper,slip
+antional,national,title upper,slip
+ntional,national,title upper,slip
+naational,national,title upper,slip
+ntaional,national,title upper,slip
+naional,national,title upper,slip
+nattional,national,title upper,slip
+naitonal,national,title upper,slip
+natonal,national,title upper,slip
+natiional,national,title upper,slip
+natoinal,national,title upper,slip
+natinal,national,title upper,slip
+natioonal,national,title upper,slip
+natinoal,national,title upper,slip
+natioal,national,title upper,slip
+nationnal,national,title upper,slip
+natioanl,national,title upper,slip
+nationl,national,title upper,slip
+nationla,national,title upper,slip
+ggames,games,title upper,slip
+agmes,games,title upper,slip
+gmes,games,title upper,slip
+gaames,games,title upper,slip
+gmaes,games,title upper,slip
+gaems,games,title upper,slip
+gamees,games,title upper,slip
+gamess,games,title upper,slip
+pplayer,player,title upper,slip
+lpayer,player,title upper,slip
+pllayer,player,title upper,slip
+palyer,player,title upper,slip
+plaayer,player,title upper,slip
+plyaer,player,title upper,slip
+plaer,player,title upper,slip
+playyer,player,title upper,slip
+plaeyr,player,title upper,slip
+playeer,player,title upper,slip
+playre,player,title upper,slip
+playerr,player,title upper,slip
+eearly,early,title upper,slip
+aerly,early,title upper,slip
+erly,early,title upper,slip
+eaarly,early,title upper,slip
+eraly,early,title upper,slip
+ealy,early,title upper,slip
+earrly,early,title upper,slip
+ealry,early,title upper,slip
+eary,early,title upper,slip
+earlly,early,title upper,slip
+earyl,early,title upper,slip
+earlyy,early,title upper,slip
+mmedalists,medalists,title upper,slip
+emdalists,medalists,title upper,slip
+mdalists,medalists,title upper,slip
+meedalists,medalists,title upper,slip
+mdealists,medalists,title upper,slip
+mealists,medalists,title upper,slip
+meddalists,medalists,title upper,slip
+meadlists,medalists,title upper,slip
+medlists,medalists,title upper,slip
+medaalists,medalists,title upper,slip
+medlaists,medalists,title upper,slip
+medaists,medalists,title upper,slip
+medailsts,medalists,title upper,slip
+medalsts,medalists,title upper,slip
+medaliists,medalists,title upper,slip
+medalsits,medalists,title upper,slip
+medalissts,medalists,title upper,slip
+medalitss,medalists,title upper,slip
+medaliss,medalists,title upper,slip
+medalistts,medalists,title upper,slip
+medalisst,medalists,title upper,slip
+medalistss,medalists,title upper,slip
+ttelevision,television,title upper,slip
+etlevision,television,title upper,slip
+tlevision,television,title upper,slip
+teelevision,television,title upper,slip
+tleevision,television,title upper,slip
+teevision,television,title upper,slip
+tellevision,television,title upper,slip
+teelvision,television,title upper,slip
+telvision,television,title upper,slip
+teleevision,television,title upper,slip
+telveision,television,title upper,slip
+teleision,television,title upper,slip
+televvision,television,title upper,slip
+teleivsion,television,title upper,slip
+televsion,television,title upper,slip
+televiision,television,title upper,slip
+televsiion,television,title upper,slip
+televiion,television,title upper,slip
+televission,television,title upper,slip
+televiison,television,title upper,slip
+televison,television,title upper,slip
+televisiion,television,title upper,slip
+televisoin,television,title upper,slip
+televisin,television,title upper,slip
+televisioon,television,title upper,slip
+televisino,television,title upper,slip
+televisionn,television,title upper,slip
+llocated,located,title upper,slip
+olcated,located,title upper,slip
+lcated,located,title upper,slip
+loocated,located,title upper,slip
+lcoated,located,title upper,slip
+loated,located,title upper,slip
+loccated,located,title upper,slip
+loacted,located,title upper,slip
+locted,located,title upper,slip
+locaated,located,title upper,slip
+loctaed,located,title upper,slip
+locaed,located,title upper,slip
+locatted,located,title upper,slip
+locaetd,located,title upper,slip
+locatd,located,title upper,slip
+locateed,located,title upper,slip
+locatde,located,title upper,slip
+locatedd,located,title upper,slip
+mmembers,members,title upper,slip
+emmbers,members,title upper,slip
+mmbers,members,title upper,slip
+meembers,members,title upper,slip
+mmebers,members,title upper,slip
+mebers,members,title upper,slip
+memmbers,members,title upper,slip
+mebmers,members,title upper,slip
+memers,members,title upper,slip
+membbers,members,title upper,slip
+memebrs,members,upper,slip
+membrs,members,title upper,slip
+membeers,members,title upper,slip
+memberrs,members,title upper,slip
+membesr,members,title upper,slip
+memberss,members,title upper,slip
+ffield,field,title upper,slip
+ifeld,field,title upper,slip
+fiield,field,title upper,slip
+fieeld,field,title upper,slip
+fielld,field,title upper,slip
+fiedl,field,title upper,slip
+fieldd,field,title upper,slip
+bbuilt,built,title upper,slip
+ubilt,built,title upper,slip
+bilt,built,title upper,slip
+buuilt,built,title upper,slip
+biult,built,title upper,slip
+buiilt,built,title upper,slip
+bulit,built,title upper,slip
+buillt,built,title upper,slip
+buitl,built,title upper,slip
+builtt,built,title upper,slip
+ffootballers,footballers,title upper,slip
+ofotballers,footballers,title upper,slip
+fotballers,footballers,title upper,slip
+foootballers,footballers,title upper,slip
+fotoballers,footballers,title upper,slip
+fooballers,footballers,title upper,slip
+foottballers,footballers,title upper,slip
+foobtallers,footballers,title upper,slip
+footallers,footballers,title upper,slip
+footbballers,footballers,title upper,slip
+footabllers,footballers,title upper,slip
+footbllers,footballers,title upper,slip
+footbaallers,footballers,title upper,slip
+footblalers,footballers,title upper,slip
+footbalers,footballers,title upper,slip
+footballlers,footballers,title upper,slip
+footbalelrs,footballers,title upper,slip
+footballrs,footballers,title upper,slip
+footballeers,footballers,title upper,slip
+footballres,footballers,title upper,slip
+footballes,footballers,title upper,slip
+footballerrs,footballers,title upper,slip
+footballesr,footballers,title upper,slip
+footballerss,footballers,title upper,slip
+sserved,served,title upper,slip
+esrved,served,title upper,slip
+srved,served,title upper,slip
+seerved,served,title upper,slip
+sreved,served,title upper,slip
+serrved,served,title upper,slip
+sevred,served,title upper,slip
+servved,served,title upper,slip
+serevd,served,title upper,slip
+servd,served,title upper,slip
+serveed,served,title upper,slip
+servde,served,title upper,slip
+servedd,served,title upper,slip
+ccompany,company,title upper,slip
+ocmpany,company,title upper,slip
+cmpany,company,title upper,slip
+coompany,company,title upper,slip
+cmopany,company,title upper,slip
+copany,company,title upper,slip
+commpany,company,title upper,slip
+copmany,company,title upper,slip
+comppany,company,title upper,slip
+compny,company,title upper,slip
+compaany,company,title upper,slip
+compnay,company,title upper,slip
+compay,company,title upper,slip
+companny,company,title upper,slip
+compayn,company,title upper,slip
+companyy,company,title upper,slip
+ppublished,published,title upper,slip
+upblished,published,title upper,slip
+pblished,published,title upper,slip
+puublished,published,title upper,slip
+pbulished,published,title upper,slip
+pulished,published,title upper,slip
+pubblished,published,title upper,slip
+pulbished,published,title upper,slip
+pubished,published,title upper,slip
+publlished,published,title upper,slip
+pubilshed,published,title upper,slip
+publshed,published,title upper,slip
+publiished,published,title upper,slip
+publihed,published,title upper,slip
+publisshed,published,title upper,slip
+publihsed,published,title upper,slip
+publishhed,published,title upper,slip
+publisehd,published,title upper,slip
+publishd,published,title upper,slip
+publisheed,published,title upper,slip
+publishde,published,title upper,slip
+publishedd,published,title upper,slip
+tthese,these,title upper,slip
+thhese,these,title upper,slip
+tehse,these,title upper,slip
+thsee,these,title upper,slip
+thesse,these,title upper,slip
+thesee,these,title upper,slip
+ddeaths,deaths,title upper,slip
+edaths,deaths,title upper,slip
+daths,deaths,title upper,slip
+deeaths,deaths,title upper,slip
+daeths,deaths,title upper,slip
+deths,deaths,title upper,slip
+deaaths,deaths,title upper,slip
+detahs,deaths,title upper,slip
+deahs,deaths,title upper,slip
+deatths,deaths,title upper,slip
+deahts,deaths,title upper,slip
+deats,deaths,title upper,slip
+deathhs,deaths,title upper,slip
+deatsh,deaths,title upper,slip
+deathss,deaths,title upper,slip
+ssingle,single,title upper,slip
+isngle,single,title upper,slip
+sngle,single,title upper,slip
+siingle,single,title upper,slip
+snigle,single,title upper,slip
+sinngle,single,title upper,slip
+singgle,single,title upper,slip
+sinlge,single,title upper,slip
+singlle,single,title upper,slip
+singlee,single,title upper,slip
+wwomen,women,title upper,slip
+owmen,women,title upper,slip
+wmen,women,title upper,slip
+woomen,women,title upper,slip
+wmoen,women,title upper,slip
+woen,women,title upper,slip
+wommen,women,title upper,slip
+woemn,women,title upper,slip
+womeen,women,title upper,slip
+womne,women,title upper,slip
+womenn,women,title upper,slip
+hhistory,history,title upper,slip
+ihstory,history,title upper,slip
+hstory,history,title upper,slip
+hiistory,history,title upper,slip
+hsitory,history,title upper,slip
+hitory,history,title upper,slip
+hisstory,history,title upper,slip
+hitsory,history,title upper,slip
+hisory,history,title upper,slip
+histtory,history,title upper,slip
+histry,history,title upper,slip
+histoory,history,title upper,slip
+histroy,history,upper,slip
+histoy,history,title upper,slip
+historry,history,title upper,slip
+histoyr,history,title upper,slip
+historyy,history,title upper,slip
+tthird,third,title upper,slip
+htird,third,title upper,slip
+tird,third,title upper,slip
+thhird,third,title upper,slip
+tihrd,third,title upper,slip
+thrd,third,title upper,slip
+thiird,third,title upper,slip
+thrid,third,upper,slip
+thirrd,third,title upper,slip
+thidr,third,title upper,slip
+thirdd,third,title upper,slip
+rrecord,record,title upper,slip
+ercord,record,title upper,slip
+rcord,record,upper,slip
+reecord,record,title upper,slip
+rceord,record,title upper,slip
+reccord,record,title upper,slip
+reocrd,record,title upper,slip
+recrd,record,title upper,slip
+recoord,record,title upper,slip
+recod,record,title upper,slip
+recorrd,record,title upper,slip
+recodr,record,title upper,slip
+recordd,record,title upper,slip
+aaround,around,title upper,slip
+raound,around,title upper,slip
+aound,around,title upper,slip
+aorund,around,title upper,slip
+arund,around,title upper,slip
+aroound,around,title upper,slip
+aruond,around,title upper,slip
+arouund,around,title upper,slip
+aronud,around,title upper,slip
+aroud,around,title upper,slip
+arounnd,around,title upper,slip
+aroudn,around,title upper,slip
+aroundd,around,title upper,slip
+iinclude,include,upper,slip
+niclude,include,title upper,slip
+iclude,include,title upper,slip
+innclude,include,title upper,slip
+icnlude,include,title upper,slip
+incclude,include,title upper,slip
+incllude,include,title upper,slip
+inculde,include,title upper,slip
+inclde,include,upper,slip
+incluude,include,title upper,slip
+incldue,include,title upper,slip
+inclued,include,title upper,slip
+includee,include,title upper,slip
+eevent,event,title upper,slip
+veent,event,title upper,slip
+evvent,event,title upper,slip
+eevnt,event,title upper,slip
+evnt,event,title upper,slip
+eveent,event,title upper,slip
+evennt,event,title upper,slip
+evetn,event,title upper,slip
+eventt,event,title upper,slip
+ggovernment,government,title upper,slip
+ogvernment,government,title upper,slip
+gvernment,government,title upper,slip
+goovernment,government,title upper,slip
+gvoernment,government,title upper,slip
+goernment,government,title upper,slip
+govvernment,government,title upper,slip
+goevrnment,government,title upper,slip
+govrnment,government,title upper,slip
+goveernment,government,title upper,slip
+govrenment,government,title upper,slip
+goverrnment,government,title upper,slip
+govenrment,government,title upper,slip
+governnment,government,title upper,slip
+govermnent,government,title upper,slip
+governent,government,title upper,slip
+governmment,government,title upper,slip
+governemnt,government,upper,slip
+governmnt,government,title upper,slip
+governmeent,government,title upper,slip
+governmnet,government,title upper,slip
+governmet,government,title upper,slip
+governmennt,government,title upper,slip
+governmetn,government,title upper,slip
+governmentt,government,title upper,slip
+bbuilding,building,title upper,slip
+ubilding,building,title upper,slip
+bilding,building,title upper,slip
+buuilding,building,title upper,slip
+biulding,building,title upper,slip
+buiilding,building,title upper,slip
+buillding,building,title upper,slip
+buidling,building,title upper,slip
+buildding,building,title upper,slip
+builidng,building,title upper,slip
+buildng,building,upper,slip
+buildiing,building,title upper,slip
+buildnig,building,title upper,slip
+buildinng,building,title upper,slip
+buildign,building,title upper,slip
+buildingg,building,title upper,slip
+ttrack,track,title upper,slip
+rtack,track,title upper,slip
+trrack,track,title upper,slip
+tarck,track,title upper,slip
+traack,track,title upper,slip
+trcak,track,title upper,slip
+trak,track,title upper,slip
+tracck,track,title upper,slip
+trakc,track,title upper,slip
+trackk,track,title upper,slip
+pplaces,places,title upper,slip
+lpaces,places,title upper,slip
+pllaces,places,title upper,slip
+palces,places,title upper,slip
+plces,places,title upper,slip
+plaaces,places,title upper,slip
+plcaes,places,title upper,slip
+placces,places,title upper,slip
+plaecs,places,title upper,slip
+placs,places,title upper,slip
+placees,places,title upper,slip
+placse,places,title upper,slip
+ccould,could,title upper,slip
+oculd,could,title upper,slip
+culd,could,title upper,slip
+coould,could,title upper,slip
+cuold,could,title upper,slip
+couuld,could,title upper,slip
+colud,could,title upper,slip
+coud,could,title upper,slip
+coulld,could,title upper,slip
+couldd,could,title upper,slip
+ssystem,system,title upper,slip
+ysstem,system,title upper,slip
+syystem,system,title upper,slip
+ssytem,system,title upper,slip
+sysstem,system,title upper,slip
+sytsem,system,title upper,slip
+sysem,system,title upper,slip
+systtem,system,title upper,slip
+sysetm,system,title upper,slip
+systm,system,title upper,slip
+systme,system,title upper,slip
+systemm,system,title upper,slip
+ccompeted,competed,title upper,slip
+ocmpeted,competed,title upper,slip
+cmpeted,competed,title upper,slip
+coompeted,competed,title upper,slip
+cmopeted,competed,title upper,slip
+copeted,competed,title upper,slip
+commpeted,competed,title upper,slip
+copmeted,competed,title upper,slip
+cometed,competed,title upper,slip
+comppeted,competed,title upper,slip
+comepted,competed,title upper,slip
+compeeted,competed,title upper,slip
+compteed,competed,title upper,slip
+compeed,competed,title upper,slip
+competted,competed,title upper,slip
+compeetd,competed,title upper,slip
+competd,competed,title upper,slip
+competeed,competed,title upper,slip
+competde,competed,title upper,slip
+competedd,competed,title upper,slip
+rround,round,title upper,slip
+orund,round,title upper,slip
+roound,round,title upper,slip
+ruond,round,title upper,slip
+rouund,round,title upper,slip
+ronud,round,title upper,slip
+rounnd,round,title upper,slip
+roudn,round,title upper,slip
+roundd,round,title upper,slip
+ppublic,public,title upper,slip
+upblic,public,title upper,slip
+pblic,public,title upper,slip
+puublic,public,title upper,slip
+pbulic,public,title upper,slip
+pulic,public,title upper,slip
+pubblic,public,title upper,slip
+pulbic,public,title upper,slip
+publlic,public,title upper,slip
+publc,public,title upper,slip
+publiic,public,title upper,slip
+publci,public,title upper,slip
+publicc,public,title upper,slip
+ttitle,title,title upper,slip
+ittle,title,title upper,slip
+ttle,title,title upper,slip
+tiitle,title,title upper,slip
+titlle,title,title upper,slip
+titlee,title,title upper,slip
+llocal,local,title upper,slip
+olcal,local,title upper,slip
+lcal,local,title upper,slip
+loocal,local,title upper,slip
+loal,local,title upper,slip
+loccal,local,title upper,slip
+loacl,local,upper,slip
+locl,local,title upper,slip
+locaal,local,title upper,slip
+locla,local,title upper,slip
+aalong,along,title upper,slip
+laong,along,title upper,slip
+allong,along,title upper,slip
+aolng,along,title upper,slip
+alng,along,title upper,slip
+aloong,along,title upper,slip
+alnog,along,title upper,slip
+alonng,along,title upper,slip
+alogn,along,title upper,slip
+alongg,along,title upper,slip
+wwas,was,title upper,github
+bescribed,described,title upper,github
+discribed,described,title upper,github
+plublished,published,title upper,github
+secind,second,title upper,github
+reveived,received,title upper,github
+appeard,appeared,title upper,github
+aand,and,title upper,github
+andd,and,title upper,github
+playling,playing,title upper,github
+froma,from,title upper,github
+frrom,from,title upper,github
+ftom,from,title upper,github
+sfrom,from,title upper,github
+adter,after,upper,github
+buisness,business,title upper,github
+busness,business,title upper,github
+devision,division,title upper,github
+communites,communities,title upper,github
+originially,originally,title upper,github
+duye,due,title upper,github
+readio,radio,title upper,github
+appereance,appearance,title upper,github
+thev,the,title upper,github
+totol,total,title upper,github
+involed,involved,upper,github
+thoughout,throughout,title upper,github
+throughtout,throughout,title upper,github
+througout,throughout,title upper,github
+chilren,children,title upper,github
+reigon,region,upper,github
+samll,small,title upper,github
+wesbite,website,title upper,github
+twith,with,title upper,github
+witg,with,title upper,github
+witih,with,title upper,github
+whicih,which,title upper,github
+captial,capital,upper,github
+commutity,community,title upper,github
+abount,about,title upper,github
+owened,owned,title upper,github
+generatl,general,upper,github
+reffer,refer,title upper,github
+parenst,parents,title upper,github
+gproduction,production,title upper,github
+productin,production,title upper,github
+prodution,production,title upper,github
+behdind,behind,title upper,github
+decission,decision,title upper,github
+iwas,was,title upper,github
+qualfied,qualified,title upper,github
+qualifed,qualified,title upper,github
+orginial,original,title upper,github
+origional,original,upper,github
+chararcter,character,title upper,github
+charcter,character,title upper,github
+chatacter,character,title upper,github
+chracter,character,title upper,github
+surfaec,surface,title upper,github
+matcches,matches,title upper,github
+mathces,matches,title upper,github
+higest,highest,title upper,github
+indepentent,independent,title upper,github
+addtition,addition,title upper,github
+poisition,position,title upper,github
+posiiton,position,title upper,github
+orther,other,title upper,github
+alonside,alongside,title upper,github
+instituions,institutions,title upper,github
+studo,studio,upper,github
+stuido,studio,upper,github
+stuio,studio,upper,github
+rasied,raised,title upper,github
+persent,present,title upper,github
+proggram,program,title upper,github
+treatenment,treatment,title upper,github
+previsouly,previously,upper,github
+prevoiusly,previously,upper,github
+noteable,notable,title upper,github
+sthat,that,title upper,github
+thata,that,title upper,github
+thot,that,title upper,github
+individial,individual,title upper,github
+individul,individual,title upper,github
+induvidual,individual,title upper,github
+inidividual,individual,title upper,github
+tehnology,technology,title upper,github
+returnd,returned,title upper,github
+engingeering,engineering,title upper,github
+ealier,earlier,title upper,github
+acrosss,across,title upper,github
+inclide,include,upper,github
+paintor,painter,upper,github
+regognized,recognized,title upper,github
+coverd,covered,title upper,github
+remainging,remaining,title upper,github
+aggreement,agreement,upper,github
+desgin,design,upper,github
+begginning,beginning,title upper,github
+beginnig,beginning,title upper,github
+boardcast,broadcast,title upper,github
+brodacast,broadcast,title upper,github
+trainning,training,title upper,github
+outsite,outside,title upper,github
+serivices,services,title upper,github
+servics,services,title upper,github
+adminstration,administration,title upper,github
+escpecially,especially,title upper,github
+digitial,digital,upper,github
+achitecture,architecture,title upper,github
+archicture,architecture,upper,github
+archtecture,architecture,upper,github
+archtitecture,architecture,title upper,github
+concecutive,consecutive,title upper,github
+divded,divided,title upper,github
+speacial,special,title upper,github
+specail,special,title upper,github
+ordred,ordered,title upper,github
+acccording,according,title upper,github
+accorting,according,title upper,github
+accroding,according,title upper,github
+limitied,limited,title upper,github
+workign,working,upper,github
+workong,working,title upper,github
+inclues,includes,title upper,github
+inculdes,includes,title upper,github
+brdge,bridge,title upper,github
+numner,number,upper,github
+numver,number,title upper,github
+nunber,number,title upper,github
+nyumber,number,title upper,github
+allowd,allowed,title upper,github
+dastance,distance,title upper,github
+simialr,similar,title upper,github
+simiar,similar,title upper,github
+smilar,similar,title upper,github
+phyical,physical,title upper,github
+presvious,previous,title upper,github
+previuos,previous,title upper,github
+prvious,previous,title upper,github
+readinh,reading,upper,github
+wwho,who,title upper,github
+leter,letter,title upper,github
+respectivelly,respectively,title upper,github
+inpired,inspired,upper,github
+managenent,management,title upper,github
+mangement,management,title upper,github
+meaining,meaning,title upper,github
+seocondary,secondary,title upper,github
+ewre,were,title upper,github
+constributed,contributed,upper,github
+develoment,development,title upper,github
+developmemtn,development,title upper,github
+devevelopment,development,title upper,github
+repsonsible,responsible,title upper,github
+responible,responsible,title upper,github
+responsbile,responsible,title upper,github
+safty,safety,title upper,github
+acive,active,title upper,github
+actve,active,title upper,github
+perofmrance,performance,title upper,github
+perofrmance,performance,upper,github
+critial,critical,title upper,github
+categort,category,title upper,github
+cateogry,category,title upper,github
+charecters,characters,title upper,github
+followinf,following,title upper,github
+folowwing,following,title upper,github
+foolowing,following,title upper,github
+authorty,authority,title upper,github
+rleease,release,title upper,github
+delared,declared,title upper,github
+mintue,minute,title upper,github
+droped,dropped,upper,github
+forwoard,forward,title upper,github
+quiality,quality,title upper,github
+difficule,difficult,title upper,github
+sqaure,square,title upper,github
+uaually,usually,title upper,github
+usualy,usually,title upper,github
+indentifed,identified,title upper,github
+perfoming,performing,title upper,github
+sometiems,sometimes,title upper,github
+sometims,sometimes,upper,github
+trainied,trained,title upper,github
+receving,receiving,title upper,github
+reciving,receiving,title upper,github
+operarting,operating,title upper,github
+opperating,operating,title upper,github
+polciy,policy,upper,github
+estblish,establish,upper,github
+goint,going,title upper,github
+restuls,results,title upper,github
+resutls,results,title upper,github
+activty,activity,upper,github
+complext,complex,title upper,github
+pricipal,principal,title upper,github
+tranport,transport,title upper,github
+candiates,candidates,title upper,github
+consisiting,consisting,title upper,github
+expereience,experience,title upper,github
+familiy,family,title upper,github
+fashon,fashion,title,github
+colected,collected,title upper,github
+bacause,because,upper,github
+becauase,because,upper,github
+becaused,because,title upper,github
+pointo,point,title upper,github
+becamse,became,title upper,github
+provuce,produce,title upper,github
+opporunity,opportunity,title upper,github
+collaction,collection,title upper,github
+collectiomn,collection,title upper,github
+collecton,collection,title upper,github
+colllection,collection,title upper,github
+represeting,representing,title upper,github
+anead,ahead,title upper,github
+strcture,structure,title upper,github
+strcutre,structure,title upper,github
+struchure,structure,title upper,github
+struture,structure,title upper,github
+advnaced,advanced,upper,github
+respresent,represent,title upper,github
+headded,headed,title upper,github
+likey,likely,title upper,github
+increaing,increasing,title upper,github
+assistence,assistance,title upper,github
+fture,future,title upper,github
+futhure,future,title upper,github
+lengh,length,title upper,github
+assicaiated,associated,title upper,github
+assiciated,associated,title upper,github
+assiociated,associated,title upper,github
+assosiated,associated,title upper,github
+fatures,features,title upper,github
+feaatures,features,upper,github
+feaetures,features,title upper,github
+substiture,substitute,title upper,github
+stancards,standards,upper,github
+lanaguag,language,title upper,github
+istself,itself,title upper,github
+instition,institution,title upper,github
+instituion,institution,title upper,github
+anlysis,analysis,upper,github
+quckly,quickly,upper,github
+scienticists,scientists,title upper,github
+oposite,opposite,upper,github
+slient,silent,title upper,github
+craated,created,title upper,github
+subsquent,subsequent,title upper,github
+susequent,subsequent,title upper,github
+trasnlated,translated,title upper,github
+returing,returning,title upper,github
+fiven,given,title upper,github
+givn,given,title upper,github
+givne,given,title upper,github
+goven,given,title upper,github
+widthout,without,title upper,github
+withot,without,title upper,github
+withotu,without,title upper,github
+attempst,attempts,title upper,github
+attemtps,attempts,title upper,github
+adiacent,adjacent,title upper,github
+lcoation,location,title upper,github
+localtion,location,title upper,github
+lanaguages,languages,title upper,github
+occurrs,occurs,title upper,github
+membersip,membership,title upper,github
+memebership,membership,title upper,github
+resposibility,responsibility,title upper,github
+misseded,missed,title upper,github
+reaons,reasons,title upper,github
+corpoate,corporate,title upper,github
+creativee,creative,title upper,github
+fatest,fastest,upper,github
+convereted,converted,title upper,github
+coverted,converted,title upper,github
+uused,used,upper,github
+resuling,resulting,title upper,github
+anme,name,title upper,github
+naem,name,title upper,github
+alll,all,title upper,github
+proframming,programming,title upper,github
+occassions,occasions,title upper,github
+seleciton,selection,title upper,github
+theser,these,title upper,github
+additionnal,additional,upper,github
+sligthly,slightly,title upper,github
+comlete,complete,title upper,github
+aciton,action,title upper,github
+soecies,species,title upper,github
+speicies,species,title upper,github
+probaby,probably,title upper,github
+techiques,techniques,title upper,github
+caues,cause,title upper,github
+imediately,immediately,title upper,github
+immedaitely,immediately,title upper,github
+immedialy,immediately,title upper,github
+progile,profile,title upper,github
+provile,profile,title upper,github
+distribuiton,distribution,title upper,github
+containted,contained,title upper,github
+addded,added,upper,github
+adeed,added,title upper,github
+currrently,currently,upper,github
+securiy,security,upper,github
+initialive,initiative,upper,github
+specifcially,specifically,title upper,github
+specificially,specifically,title upper,github
+enigne,engine,title upper,github
+equiped,equipped,title upper,github
+degress,degrees,title upper,github
+compltely,completely,title upper,github
+gneration,generation,title upper,github
+existense,existence,title upper,github
+eligble,eligible,title upper,github
+borken,broken,title upper,github
+reloacted,relocated,title upper,github
+perpose,purpose,title upper,github
+greather,greater,title upper,github
+apprach,approach,title upper,github
+appraoch,approach,title upper,github
+aproach,approach,upper,github
+surounded,surrounded,title upper,github
+cemetary,cemetery,,github
+imporved,improved,upper,github
+impoved,improved,upper,github
+visting,visiting,title upper,github
+replaceing,replacing,title upper,github
+beahlf,behalf,title upper,github
+undertanding,understanding,title upper,github
+undestanding,understanding,title upper,github
+populdated,populated,title upper,github
+poulated,populated,title upper,github
+namaes,names,title upper,github
+coordinatens,coordinates,title upper,github
+cooridinates,coordinates,upper,github
+contrbutions,contributions,upper,github
+hunderds,hundreds,title upper,github
+hundereds,hundreds,title upper,github
+clasic,classic,upper,github
+credis,credits,upper,github
+unusal,unusual,title upper,github
+posession,possession,title upper,github
+sarts,starts,title upper,github
+conditiont,condition,title,github
+entried,entries,title upper,github
+entris,entries,title upper,github
+alterantive,alternative,title upper,github
+portait,portrait,title upper,github
+serires,series,title upper,github
+misic,music,title upper,github
+narative,narrative,upper,github
+complation,compilation,upper,github
+aferwards,afterwards,title upper,github
+assemly,assembly,title upper,github
+statemnet,statement,title upper,github
+graudally,gradually,title upper,github
+occoured,occurred,title upper,github
+recive,receive,title upper,github
+conaining,containing,title upper,github
+containting,containing,title upper,github
+marign,margin,title upper,github
+mmargin,margin,title upper,github
+sttaus,status,title upper,github
+ientity,identity,title upper,github
+distaster,disaster,upper,github
+passses,passes,upper,github
+cylce,cycle,title upper,github
+setion,section,title upper,github
+aplied,applied,title upper,github
+nativeg,native,upper,github
+excpected,expected,upper,github
+expeced,expected,upper,github
+expeceted,expected,title upper,github
+expectd,expected,title upper,github
+exlusively,exclusively,title upper,github
+oepration,operation,title upper,github
+opeartion,operation,title upper,github
+opertion,operation,title upper,github
+initated,initiated,title upper,github
+reasonm,reason,title upper,github
+enforcment,enforcement,title upper,github
+channles,channels,title upper,github
+supprot,support,title upper,github
+typcially,typically,title upper,github
+typicallly,typically,title upper,github
+tecnique,technique,title upper,github
+prepration,preparation,title upper,github
+communciation,communication,title upper,github
+communiation,communication,title upper,github
+stronly,strongly,title upper,github
+softare,software,title upper,github
+cictuit,circuit,title upper,github
+separete,separate,title upper,github
+rapidpy,rapidly,title upper,github
+receipient,recipient,title upper,github
+occor,occur,title upper,github
+registereed,registered,title upper,github
+reigstered,registered,title upper,github
+realeased,released,title upper,github
+resleased,released,title upper,github
+maximium,maximum,title upper,github
+maxinum,maximum,title upper,github
+maxiumn,maximum,title upper,github
+bounary,boundary,title upper,github
+visaul,visual,upper,github
+foudnation,foundation,upper,github
+foundaiton,foundation,upper,github
+foundatiion,foundation,upper,github
+foundnation,foundation,upper,github
+platorm,platform,title upper,github
+compeltion,completion,title upper,github
+parfect,perfect,title upper,github
+rseponse,response,title upper,github
+discvery,discovery,title upper,github
+discvoery,discovery,upper,github
+infrasructure,infrastructure,title upper,github
+infrastrucutre,infrastructure,upper,github
+mobilee,mobile,title upper,github
+ocassionally,occasionally,title upper,github
+occasionaly,occasionally,title upper,github
+suppposed,supposed,title upper,github
+measn,means,title upper,github
+houshold,household,title upper,github
+sahred,shared,title upper,github
+shareed,shared,title upper,github
+announcment,announcement,title upper,github
+acctually,actually,title upper,github
+perfom,perform,title upper,github
+perofrm,perform,title upper,github
+uniue,unique,title upper,github
+featuer,feature,title,github
+feautre,feature,title upper,github
+thiniking,thinking,title upper,github
+governmant,government,upper,github
+exclussive,exclusive,upper,github
+entrepeneur,entrepreneur,upper,github
+unsucessful,unsuccessful,title upper,github
+entory,entry,,github
+archvie,archive,title,github
+arhive,archive,title upper,github
+mmake,make,upper,github
+poissble,possible,upper,github
+posisble,possible,title upper,github
+supoorted,supported,title upper,github
+supppoted,supported,title upper,github
+infromation,information,title upper,github
+pasased,passed,title upper,github
+paseed,passed,title upper,github
+passod,passed,title upper,github
+gettting,getting,upper,github
+breadking,breaking,title upper,github
+isssue,issue,title upper,github
+isue,issue,title upper,github
+comphrensive,comprehensive,title upper,github
+shedule,schedule,title upper,github
+curernt,current,title upper,github
+curret,current,title upper,github
+leraning,learning,title upper,github
+repated,repeated,title upper,github
+upcomming,upcoming,title upper,github
+qualidier,qualifier,title upper,github
+anounced,announced,title upper,github
+thigns,things,title upper,github
+explaings,explains,title upper,github
+distrbuted,distributed,title upper,github
+simulataneously,simultaneously,title upper,github
+newtwork,network,title,github
+nrtwork,network,title upper,github
+fruad,fraud,title upper,github
+projeect,project,title upper,github
+modela,models,title upper,github
+banch,branch,title upper,github
+brnach,branch,title upper,github
+keeeping,keeping,title upper,github
+equilvalent,equivalent,title upper,github
+equivlaent,equivalent,title upper,github
+availalable,available,title upper,github
+availalble,available,title upper,github
+availbale,available,title upper,github
+availiable,available,title upper,github
+avalable,available,title upper,github
+avalaible,available,title upper,github
+avalible,available,title upper,github
+maintanance,maintenance,title upper,github
+maintinance,maintenance,upper,github
+exellent,excellent,upper,github
+volumpe,volume,title upper,github
+cerification,certification,title upper,github
+synonyn,synonym,title upper,github
+inernational,international,upper,github
+internatinal,international,title upper,github
+ablums,albums,title upper,github
+differene,difference,title upper,github
+disucssion,discussion,title upper,github
+screeen,screen,title upper,github
+dificulty,difficulty,title upper,github
+elemenets,elements,title upper,github
+elemetns,elements,title upper,github
+transistion,transition,title upper,github
+alreadt,already,title upper,github
+aready,already,title upper,github
+secert,secret,upper,github
+latevr,later,title upper,github
+mamber,member,title upper,github
+inidicate,indicate,title upper,github
+neeeded,needed,title upper,github
+developmetns,developments,title upper,github
+temporarly,temporarily,title upper,github
+temporyrily,temporarily,upper,github
+accoutn,account,upper,github
+acocunt,account,title upper,github
+caling,calling,title upper,github
+callilng,calling,title upper,github
+startegy,strategy,title upper,github
+stragegy,strategy,title upper,github
+strategey,strategy,title upper,github
+summart,summary,title upper,github
+summmary,summary,title upper,github
+reviwed,reviewed,title upper,github
+releaseing,releasing,upper,github
+sumbitted,submitted,title,github
+decendants,descendants,title upper,github
+widht,width,title upper,github
+refernces,references,title upper,github
+refrences,references,title upper,github
+critera,criteria,upper,github
+parellel,parallel,title upper,github
+attemping,attempting,title upper,github
+plases,places,title upper,github
+restictred,restricted,upper,github
+requeired,required,title upper,github
+requird,required,title upper,github
+reuquired,required,title upper,github
+rquired,required,title upper,github
+contirbuting,contributing,title,github
+prolem,problem,upper,github
+repersents,represents,title upper,github
+represets,represents,title upper,github
+represnts,represents,title upper,github
+respresents,represents,upper,github
+sessison,session,title upper,github
+insetad,instead,title upper,github
+boudaries,boundaries,title upper,github
+gaem,game,title upper,github
+teamns,teams,title upper,github
+professionnal,professional,title upper,github
+indicaitng,indicating,title upper,github
+requiremenets,requirements,upper,github
+requirementds,requirements,title upper,github
+requrements,requirements,upper,github
+gloval,global,upper,github
+gobal,global,title upper,github
+golbal,global,title upper,github
+consuption,consumption,title upper,github
+ideintify,identify,title upper,github
+identigfy,identify,title upper,github
+indentify,identify,title upper,github
+usualt,usual,title upper,github
+guestions,questions,upper,github
+suffucient,sufficient,title upper,github
+multilpe,multiple,title upper,github
+multpile,multiple,upper,github
+densifyt,density,title upper,github
+isnide,inside,title upper,github
+cointains,contains,title upper,github
+contins,contains,title upper,github
+contsins,contains,title upper,github
+surivial,survival,upper,github
+artifical,artificial,title upper,github
+wathching,watching,title upper,github
+disappered,disappeared,title upper,github
+desdcribed,described,title upper,github
+deswcribed,described,title upper,github
+idecates,indicates,upper,github
+indidcates,indicates,title upper,github
+freuency,frequency,title upper,github
+furequency,frequency,title upper,github
+relaizes,realizes,title upper,github
+publiched,published,title upper,github
+clsses,classes,title upper,github
+sthis,this,title upper,github
+permanantly,permanently,title upper,github
+cahnge,change,title upper,github
+proceedure,procedure,title upper,github
+indepedently,independently,title upper,github
+relavant,relevant,title upper,github
+disoplay,display,title upper,github
+presenation,presentation,upper,github
+identifcation,identification,title upper,github
+detaild,detailed,title upper,github
+obsercation,observation,title upper,github
+observaiton,observation,title upper,github
+permisson,permission,title upper,github
+doring,during,title upper,github
+durint,during,title upper,github
+necessery,necessary,title upper,github
+neessary,necessary,title upper,github
+nessesary,necessary,title upper,github
+reletive,relative,title upper,github
+seqence,sequence,title upper,github
+sequance,sequence,title upper,github
+insteresting,interesting,title upper,github
+accuess,access,upper,github
+acecss,access,title upper,github
+thair,their,title upper,github
+theit,their,title upper,github
+conidering,considering,title upper,github
+szie,size,title upper,github
+whather,whether,upper,github
+whehther,whether,title upper,github
+chagnes,changes,title upper,github
+chnages,changes,upper,github
+identitical,identical,title upper,github
+requeted,requested,title upper,github
+gathring,gathering,title upper,github
+suiteable,suitable,title upper,github
+rememberd,remembered,title upper,github
+parital,partial,upper,github
+paritial,partial,title upper,github
+miminum,minimum,title upper,github
+minimimum,minimum,title upper,github
+minimium,minimum,title upper,github
+createing,creating,upper,github
+veritcal,vertical,title upper,github
+sarch,search,title upper,github
+serach,search,title upper,github
+qouted,quoted,title upper,github
+expalin,explain,title upper,github
+aviod,avoid,title upper,github
+specicif,specific,title upper,github
+specifig,specific,title upper,github
+spectific,specific,title upper,github
+spesific,specific,upper,github
+placment,placement,title upper,github
+provdes,provides,title upper,github
+consuemr,consumer,title upper,github
+veiw,view,title upper,github
+obsercations,observations,title upper,github
+paterns,patterns,upper,github
+eveything,everything,title upper,github
+livng,living,title upper,github
+requring,requiring,title upper,github
+accpet,accept,title upper,github
+fhird,third,title upper,github
+encouter,encounter,title upper,github
+assigment,assignment,title upper,github
+anthing,anything,title upper,github
+anythig,anything,title upper,github
+anyting,anything,title upper,github
+cnnot,cannot,title upper,github
+birht,birth,title upper,github
+secend,second,title upper,github
+inetrnal,internal,title upper,github
+belnow,below,title upper,github
+autmatic,automatic,title upper,github
+deocration,decoration,title upper,github
+accessile,accessible,title upper,github
+accesssible,accessible,title upper,github
+congunction,conjunction,title upper,github
+conjunciton,conjunction,title upper,github
+ocassional,occasional,title upper,github
+mooved,moved,title upper,github
+epsiode,episode,upper,github
+hiddden,hidden,title upper,github
+hiden,hidden,title upper,github
+sloution,solution,title upper,github
+soluton,solution,title upper,github
+contry,country,title upper,github
+simpliy,simply,title upper,github
+anwer,answer,title upper,github
+recives,receives,upper,github
+sotrage,storage,title upper,github
+storgage,storage,title upper,github
+stroage,storage,title,github
+virst,first,title upper,github
+comparion,comparison,title upper,github
+registeration,registration,upper,github
+registratin,registration,title upper,github
+regsitration,registration,upper,github
+retistration,registration,upper,github
+runnining,running,title upper,github
+runnnig,running,title upper,github
+vulnarable,vulnerable,title upper,github
+dislayed,displayed,title upper,github
+dispalyed,displayed,title upper,github
+paymens,payments,title upper,github
+encounterd,encountered,title upper,github
+disuccsions,discussions,title upper,github
+externsion,extension,title upper,github
+extesion,extension,title upper,github
+presentiing,presenting,title upper,github
+invlove,involve,title upper,github
+imges,images,title upper,github
+inclusing,including,title upper,github
+inlcluding,including,title upper,github
+exixt,exist,title upper,github
+reace,race,title upper,github
+limt,limit,title upper,github
+leaft,left,title upper,github
+lefft,left,title upper,github
+finishd,finished,title upper,github
+finsished,finished,title upper,github
+proccesing,processing,title upper,github
+descrease,decrease,title upper,github
+klilled,killed,title upper,github
+reseived,received,title upper,github
+contnet,content,title upper,github
+appered,appeared,title upper,github
+requirment,requirement,title upper,github
+requriement,requirement,upper,github
+ttwo,two,title upper,github
+comsumers,consumers,title upper,github
+aalso,also,upper,github
+neesd,needs,title upper,github
+dicitonary,dictionary,title upper,github
+dictioary,dictionary,title upper,github
+sitations,situations,title upper,github
+situtations,situations,title upper,github
+preferrred,preferred,title upper,github
+adnd,and,title upper,github
+andf,and,title upper,github
+anfd,and,title upper,github
+ansd,and,title upper,github
+aqnd,and,title upper,github
+trnasfers,transfers,title upper,github
+referance,reference,upper,github
+referene,reference,title upper,github
+refernence,reference,title upper,github
+interactionss,interactions,title upper,github
+presidenet,president,upper,github
+cotrolling,controlling,title upper,github
+consistenly,consistently,title upper,github
+vrsion,version,title upper,github
+duaration,duration,title upper,github
+youg,young,title upper,github
+poperties,properties,title upper,github
+propeerties,properties,title upper,github
+properites,properties,title upper,github
+propertis,properties,upper,github
+detalis,details,title upper,github
+explaning,explaining,title upper,github
+interupted,interrupted,title upper,github
+localally,locally,title upper,github
+recommentations,recommendations,title upper,github
+concider,consider,title upper,github
+capabilties,capabilities,title upper,github
+capbilities,capabilities,title upper,github
+sequances,sequences,title upper,github
+squences,sequences,title upper,github
+memeroy,memory,title upper,github
+mmeory,memory,title upper,github
+associaiton,association,title upper,github
+associaton,association,title upper,github
+assosciation,association,title upper,github
+addmissioin,admission,title upper,github
+resore,restore,title upper,github
+expecations,expectations,title upper,github
+incimplete,incomplete,title upper,github
+mangage,manage,title upper,github
+formet,format,title upper,github
+fromat,format,title upper,github
+videp,video,upper,github
+relfects,reflects,title upper,github
+conections,connections,title upper,github
+connectios,connections,upper,github
+connectons,connections,title upper,github
+desinging,designing,title upper,github
+defiend,defined,title upper,github
+difined,defined,title upper,github
+constistent,consistent,title upper,github
+descibe,describe,title upper,github
+descrbe,describe,upper,github
+retutn,return,title upper,github
+regarless,regardless,title upper,github
+reguardless,regardless,title upper,github
+implementedy,implemented,title upper,github
+implemneted,implemented,title upper,github
+implmeneted,implemented,title upper,github
+mathemtical,mathematical,title upper,github
+fixd,fixed,title upper,github
+insatlled,installed,title upper,github
+quntum,quantum,title upper,github
+auxillary,auxiliary,title upper,github
+objecs,objects,title upper,github
+instrution,instruction,title upper,github
+connecton,connection,upper,github
+beeen,been,title upper,github
+beenm,been,title upper,github
+beenx,been,title upper,github
+prototye,prototype,title upper,github
+evaluaton,evaluation,title upper,github
+evluation,evaluation,title upper,github
+integritity,integrity,title upper,github
+fragements,fragments,title,github
+facotries,factories,title upper,github
+separatedly,separately,title upper,github
+columsn,columns,title upper,github
+coulmns,columns,title upper,github
+extarnal,external,upper,github
+exteranl,external,title upper,github
+uiltimate,ultimate,title upper,github
+announding,announcing,title upper,github
+reconrd,record,title upper,github
+recore,record,title upper,github
+resord,record,title upper,github
+demonstrrate,demonstrate,title upper,github
+lauching,launching,upper,github
+depdendent,dependent,title upper,github
+windwos,windows,title upper,github
+windws,windows,title upper,github
+mamed,named,title upper,github
+scentences,sentences,title upper,github
+smples,samples,title upper,github
+exctly,exactly,title upper,github
+cntribute,contribute,title upper,github
+contirbute,contribute,upper,github
+contribue,contribute,title upper,github
+exluded,excluded,title upper,github
+enusre,ensure,upper,github
+oeprators,operators,title upper,github
+beavior,behavior,title upper,github
+behavoir,behavior,title upper,github
+lateset,latest,title upper,github
+tagret,target,title upper,github
+targer,target,title upper,github
+targret,target,title upper,github
+depeding,depending,upper,github
+depeinding,depending,title upper,github
+dpeending,depending,title upper,github
+fromn,from,title upper,github
+froom,from,title upper,github
+froum,from,title upper,github
+tfrom,from,title upper,github
+strudents,students,upper,github
+deliverying,delivering,title upper,github
+shortend,shortened,title upper,github
+contination,continuation,upper,github
+sugnature,signature,title upper,github
+curency,currency,title upper,github
+compiuting,computing,upper,github
+openned,opened,title upper,github
+opned,opened,title upper,github
+uundergoing,undergoing,title upper,github
+allcated,allocated,title upper,github
+sallocated,allocated,title upper,github
+handeled,handled,title upper,github
+handleded,handled,title upper,github
+keboard,keyboard,title upper,github
+afeter,after,title upper,github
+aftet,after,title upper,github
+comepleted,completed,title upper,github
+commpleted,completed,title upper,github
+compeleted,completed,title upper,github
+compelted,completed,title upper,github
+acccessed,accessed,title upper,github
+acessed,accessed,title upper,github
+appliations,applications,upper,github
+blokc,block,title upper,github
+distiguish,distinguish,title upper,github
+perfoms,performs,title upper,github
+accumululated,accumulated,title upper,github
+collison,collision,title upper,github
+disbaled,disabled,upper,github
+hunder,under,title upper,github
+definetly,definitely,title upper,github
+appopriate,appropriate,title upper,github
+apporpriate,appropriate,title upper,github
+appropreate,appropriate,title upper,github
+appropriet,appropriate,title upper,github
+insufficent,insufficient,title upper,github
+admnistrators,administrators,title upper,github
+availabilty,availability,upper,github
+availablility,availability,title upper,github
+availibility,availability,upper,github
+conatin,contain,title upper,github
+contiain,contain,title upper,github
+reasearch,research,upper,github
+avoding,avoiding,upper,github
+experiening,experiencing,title upper,github
+lighweight,lightweight,title upper,github
+uless,unless,title upper,github
+desposit,deposit,upper,github
+supervsior,supervisor,title upper,github
+consruction,construction,title upper,github
+construcion,construction,title upper,github
+construciton,construction,title upper,github
+constructtion,construction,title upper,github
+wiil,will,title upper,github
+buisiness,business,title upper,github
+bussiness,business,title upper,github
+recommeneded,recommended,title upper,github
+groupped,grouped,title upper,github
+oherwise,otherwise,title upper,github
+otehrwise,otherwise,title upper,github
+oterwise,otherwise,title upper,github
+otherwide,otherwise,title upper,github
+otherwse,otherwise,title upper,github
+otherwsie,otherwise,upper,github
+othewise,otherwise,title upper,github
+looop,loop,title upper,github
+backgorund,background,upper,github
+bakground,background,title upper,github
+volatge,voltage,title upper,github
+transofrmation,transformation,title upper,github
+trasnformation,transformation,title upper,github
+definiition,definition,upper,github
+sensetive,sensitive,title upper,github
+parrent,parent,title upper,github
+corrrect,correct,title upper,github
+notificed,notified,title upper,github
+midgnight,midnight,title upper,github
+wolrd,world,title upper,github
+declartion,declaration,title upper,github
+decleration,declaration,title upper,github
+stgage,stage,title upper,github
+dimensionss,dimensions,title upper,github
+aritfacts,artifacts,title upper,github
+artifacs,artifacts,title upper,github
+artifiacts,artifacts,title upper,github
+annonymous,anonymous,upper,github
+anomymous,anonymous,title upper,github
+carfully,carefully,title upper,github
+sennior,senior,title upper,github
+librairy,library,title upper,github
+monnths,months,title upper,github
+linsted,listed,title upper,github
+happpen,happen,title upper,github
+peroid,period,title upper,github
+originaly,originally,title upper,github
+methids,methods,upper,github
+listenting,listening,title upper,github
+tyoe,type,title upper,github
+proceeed,proceed,title upper,github
+dweb,web,title upper,github
+catlog,catalog,upper,github
+repsonses,responses,title upper,github
+licenes,license,upper,github
+usint,using,title upper,github
+suppors,supports,title upper,github
+supporst,supports,title upper,github
+appeareances,appearances,title upper,github
+prioritiy,priority,upper,github
+capabiliity,capability,title upper,github
+reporeted,reported,title upper,github
+reproted,reported,upper,github
+individualy,individually,title upper,github
+invidually,individually,title upper,github
+envinronments,environments,title upper,github
+enviornments,environments,title upper,github
+enviromnets,environments,title upper,github
+environmetns,environments,title upper,github
+evironments,environments,upper,github
+contributs,contributes,title upper,github
+negociate,negotiate,title upper,github
+reprduction,reproduction,title upper,github
+besided,besides,title upper,github
+abosulte,absolute,title upper,github
+dowstream,downstream,title upper,github
+appliying,applying,title upper,github
+decalaring,declaring,title upper,github
+dtaa,data,title upper,github
+entitites,entities,title upper,github
+montior,monitor,title upper,github
+pubish,publish,upper,github
+consumned,consumed,title upper,github
+transprent,transparent,title upper,github
+stictly,strictly,title upper,github
+stricly,strictly,upper,github
+vitual,virtual,upper,github
+addess,address,title upper,github
+upadted,updated,title upper,github
+enironment,environment,title upper,github
+envinronment,environment,upper,github
+envionment,environment,title upper,github
+envirnoment,environment,title upper,github

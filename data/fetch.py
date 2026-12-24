@@ -48,9 +48,17 @@ FILES = {
         f"{WIKI}/train-00022-of-00041.parquet",
         "50ba80435bf2fd0b818533a1ca3118454a3ae275dc2250e0b68dc852dd03f3d2",
     ),
+    "wiki-heldout3.parquet": (
+        f"{WIKI}/train-00023-of-00041.parquet",
+        "b722b7e4039c65382286b6aa5a35f9a4c5d3536b758c346a94af7a2a692cc6bb",
+    ),
     "wiki-heldout.parquet": (
         f"{WIKI}/train-00021-of-00041.parquet",
         "e9f695672d916793439d8f48893ecde94c61b0eb038a0034c4e1f1f194205979",
+    ),
+    "wikipedia-misspellings.txt": (
+        "https://en.wikipedia.org/w/index.php?title=Wikipedia:Lists_of_common_misspellings/For_machines&action=raw&oldid=1199637275",
+        "3b6a9290e5aaad968da7ec769a5174adb45247688ef7ae097fd2dd80237a3050",
     ),
     # the original download is gone. this is the wayback machine's copy of it.
     "github-typo-corpus.jsonl.gz": (
