@@ -4,9 +4,10 @@
 # most of these are words the font should have left alone. needs sources/
 # (uv run data/fetch.py).
 #
-# wiki-dev, wiki-dev2 and wiki-heldout are shards i read while making the
-# rules in data/make_list.py and the rows in data/exclude.csv. wiki-heldout2
-# is the one to quote: nothing was tuned on it.
+# wiki-dev, wiki-dev2, wiki-heldout and wiki-heldout2 are shards i read while
+# making the rules in data/make_list.py and the rows in data/exclude.csv, and
+# the list is filtered against what they spell. wiki-heldout3 is the one to
+# quote: nothing was tuned on it.
 
 import csv
 import io
@@ -25,7 +26,7 @@ from corpus import texts
 from rules import SUFFIX, read_words
 
 logging.disable(logging.WARNING)  # fonttools is chatty about offsets
-shard = sys.argv[1] if len(sys.argv) > 1 else "wiki-heldout2"
+shard = sys.argv[1] if len(sys.argv) > 1 else "wiki-heldout3"
 
 words = read_words(ROOT / "data/misspellings.csv")
 shown = dict(words)
