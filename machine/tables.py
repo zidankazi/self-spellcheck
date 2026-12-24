@@ -47,6 +47,37 @@ def pairs(rules, classes, ids):
     return table
 
 
+def after_each(rules, classes, ids):
+    # the same rules the other way round, for comparison: {first glyph:
+    # [(class of the second glyph, lookup)]} keyed on the second glyph, with
+    # the first as its context. one pass does a whole word, but the rules for
+    # a second glyph are a list the shaper has to try one by one. returns one
+    # subtable per class.
+    tables = []
+    for n, glyphs in enumerate(classes, 1):
+        table = ot.ChainContextSubst()
+        table.Format = 2
+        table.Coverage = builder.buildCoverage(glyphs, ids)
+        table.InputClassDef, table.BacktrackClassDef, table.LookAheadClassDef = ot.ClassDef(), ot.ClassDef(), ot.ClassDef()
+        table.InputClassDef.classDefs = dict.fromkeys(glyphs, 1)
+        table.BacktrackClassDef.classDefs, table.LookAheadClassDef.classDefs = {}, {}
+        rule_set = ot.ChainSubClassSet()
+        rule_set.ChainSubClassRule = []
+        for first, seconds in rules.items():
+            for second, lookup_index in seconds:
+                if second == n:
+                    rule = ot.ChainSubClassRule()
+                    rule.Backtrack = [table.BacktrackClassDef.classDefs.setdefault(first, len(table.BacktrackClassDef.classDefs) + 1)]
+                    rule.Input, rule.LookAhead = [], []
+                    rule.BacktrackGlyphCount, rule.InputGlyphCount, rule.LookAheadGlyphCount = 1, 1, 0
+                    rule.SubstLookupRecord, rule.SubstCount = [record(0, lookup_index)], 1
+                    rule_set.ChainSubClassRule.append(rule)
+        rule_set.ChainSubClassRuleCount = len(rule_set.ChainSubClassRule)
+        table.ChainSubClassSet, table.ChainSubClassSetCount = [None, rule_set], 2
+        tables.append(table)
+    return tables
+
+
 def chain(before, glyphs, after, ids, lookup_index=None):
     # one rule: `glyphs` with `before` on the left (nearest first) and `after`
     # on the right. without a lookup it changes nothing, and stops later

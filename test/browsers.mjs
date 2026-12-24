@@ -7,20 +7,12 @@
 // everything is judged from pixels: text typed in Self Spellcheck has to look
 // exactly like the corrected text in stock Inter above the underline, and
 // has to have ink where the underline goes.
-import { chromium, firefox, webkit } from 'playwright-core'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { launch, regions, shoot } from './pixels.mjs'
 import { ROOT, serve } from './serve.mjs'
 
 const SHOTS = join(ROOT, 'build/browsers')
-const launch = {
-  chrome: () => chromium.launch({ channel: 'chrome' }),
-  firefox: () => firefox.launch(),
-  webkit: () => webkit.launch(),
-}
-
-// inter's vertical metrics and the bar from font/underline.py, in font units
-const EM = 2048, ASCENDER = 1984, DESCENDER = 494, BAR_TOP = 210, BAR_THICKNESS = 70
 
 // every written form on the list, as [typed, shown]
 const title = (word) => word[0].toUpperCase() + word.slice(1)
@@ -65,29 +57,6 @@ const PROBES = [
   ['wrongly corrects teh + a Greek letter', 'tehλ', 'theλ', ''],
   ['wrongly corrects teh + a letter from a fallback font', 'teh中', 'the中', ''],
 ]
-
-// clip rectangles for an element's first line: all of it above the
-// underline, and the band the underline is in. browsers may snap the baseline
-// to a whole pixel, so the band is a pixel wider than the bar on each side.
-const regions = (page, selector) =>
-  page.evaluate(([selector, EM, ASCENDER, DESCENDER, BAR_TOP, BAR_THICKNESS]) => {
-    const element = document.querySelector(selector)
-    const box = element.getBoundingClientRect()
-    const css = getComputedStyle(element)
-    const size = parseFloat(css.fontSize)
-    const top = box.top + parseFloat(css.borderTopWidth) + parseFloat(css.paddingTop)
-    const leading = parseFloat(css.lineHeight) - ((ASCENDER + DESCENDER) / EM) * size
-    const barTop = top + leading / 2 + ((ASCENDER + BAR_TOP) / EM) * size
-    const x = Math.ceil(box.left) + 2, y = Math.ceil(box.top) + 2, width = Math.floor(box.width) - 4
-    const bandTop = Math.floor(barTop) - 1
-    const bandBottom = Math.ceil(barTop + (BAR_THICKNESS / EM) * size) + 1
-    return { above: { x, y, width, height: bandTop - y }, band: { x, y: bandTop, width, height: bandBottom - bandTop } }
-  }, [selector, EM, ASCENDER, DESCENDER, BAR_TOP, BAR_THICKNESS])
-
-async function shoot(page, clip) {
-  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
-  return { above: await page.screenshot({ clip: clip.above }), band: await page.screenshot({ clip: clip.band }) }
-}
 
 // static text in a plain div
 async function checkRendering(page, check, note) {

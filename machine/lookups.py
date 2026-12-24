@@ -29,7 +29,7 @@
 from collections import defaultdict
 from string import ascii_lowercase, ascii_uppercase
 
-from tables import backwards, chain, ligature, lookup, multiple, pairs, single
+from tables import after_each, backwards, chain, ligature, lookup, multiple, pairs, single
 from walk import TITLE
 from walk import rules as walk_rules
 
@@ -95,7 +95,7 @@ class Gsub:
         return len(self.lookups) - 1
 
 
-def steps(gsub, plan, states):
+def steps(gsub, plan, states, one_pass):
     # the subtables of the step lookup. the letter's new glyph comes from a
     # small lookup the rule points at. a lookup has one answer per letter, so
     # the nth state a letter leads to goes in the nth of them.
@@ -112,6 +112,8 @@ def steps(gsub, plan, states):
                 maps[nth[to]] |= {glyph[letter]: plan.states[to], glyph[letter.upper()]: plan.states[to]}
             rules.setdefault(name, []).append((ascii_lowercase.index(letter) + 1, nth[to]))
     at = [gsub.add(single(mapping)) for mapping in maps]
+    if one_pass:
+        return after_each({first: [(second, at[n]) for second, n in seconds] for first, seconds in rules.items()}, letters, gsub.ids)
     tables, some = [], {}
     for first, seconds in rules.items():
         some[first] = [(second, at[n]) for second, n in seconds]
@@ -121,9 +123,10 @@ def steps(gsub, plan, states):
     return tables + ([pairs(some, letters, gsub.ids)] if some else [])
 
 
-def add_lookups(font, trie, states, starts, plan, word_glyphs, letter_glyphs, apostrophes):
+def add_lookups(font, trie, states, starts, plan, word_glyphs, letter_glyphs, apostrophes, one_pass=False):
     # appends the lookups to the font's gsub and returns the ones a feature
-    # has to list. lookups run in the order they are in the font.
+    # has to list. lookups run in the order they are in the font. `one_pass`
+    # is the step lookup laid out the slow way, to measure against.
     gsub = Gsub(font)
     ids, glyph, line = gsub.ids, plan.glyph, plan.line
     lower, upper = [glyph[c] for c in ascii_lowercase], [glyph[c] for c in ascii_uppercase]
@@ -142,7 +145,7 @@ def add_lookups(font, trie, states, starts, plan, word_glyphs, letter_glyphs, ap
     make_mixed = gsub.add(single(plan.mixed))
     first_map = gsub.add(single(first["lower"] | first["title"]))
     upper_map = gsub.add(single(first["upper"]))
-    step_tables = steps(gsub, plan, states)
+    step_tables = steps(gsub, plan, states, one_pass)
     verdict_map = gsub.add(multiple(plan.verdicts))
     capital_map = gsub.add(single({name: glyph[c.upper()] for name, c in inner.items()}))
     letter_map = gsub.add(single({name: glyph[c] for name, c in inner.items()} | {name: glyph[c[0]] for name, c in as_typed.items()}))
@@ -160,7 +163,7 @@ def add_lookups(font, trie, states, starts, plan, word_glyphs, letter_glyphs, ap
         chain([], [g for g in firsts if g in upper], [upper], ids, upper_map),  # GO
         chain([], firsts, [], ids, first_map),
     )]
-    listed += [gsub.add(*step_tables) for _ in range(max(trie.depth))]
+    listed += [gsub.add(*step_tables) for _ in range(1 if one_pass else max(trie.depth))]
     listed += [gsub.add(
         chain([], list(plan.verdicts), [word_glyphs + plan.states], ids),  # more word follows
         chain([], list(plan.verdicts), [], ids, verdict_map),
