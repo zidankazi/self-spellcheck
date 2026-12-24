@@ -1,7 +1,7 @@
 # uv run bench/half_typed.py
 # correct words that briefly show a correction while being typed, because
 # their first letters are a typo on the list (as "teh" is in "tehran").
-# counted on the held-out wikipedia shard. needs sources/.
+# counted on the held-out wikipedia shard. needs sources/ (uv run data/fetch.py).
 
 import sys
 from pathlib import Path
@@ -14,7 +14,7 @@ from rules import read_words
 
 typed = {wrong for wrong, _ in read_words(ROOT / "data/misspellings.csv")}
 known = {w.lower() for kind in ("-words", "-upper", "-proper-names") for w in scowl(kind, 80)}
-counts = word_counts("wiki-heldout")
+counts = word_counts("wiki-heldout2")
 total = sum(counts.values())
 
 flashes = []
