@@ -28,21 +28,25 @@ def slips(word):
 
 
 def fits(words):
-    # {typed: the written words it is one slip away from}
+    # {typed, in lowercase: the words it is one slip away from}
     found = {}
     for word in words:
-        for form in forms(word):
-            for typed in slips(form):
-                found.setdefault(typed, set()).add(form)
+        for typed in slips(word):
+            found.setdefault(typed, set()).add(word)
     return found
 
 
-def corrections(words, protected):
-    # {typed: shown}, for everything the font should change. `protected` says
-    # whether a typed string has to stay as it is.
-    written = {form for word in words for form in forms(word)}
-    return {
-        typed: min(shown)
-        for typed, shown in fits(words).items()
-        if len(shown) == 1 and typed not in written and not protected(typed)
-    }
+def corrections(words, known, names):
+    # {typed: shown}, for everything the font should change. a slip stays as
+    # typed when two words fit it, when it is a word itself or otherwise
+    # `known`, and, written with a capital, when it is one of `names`.
+    near, written = fits(words), set(words)
+    shown = {}
+    for word in words:
+        for form in forms(word):
+            for typed in slips(form):
+                lower = typed.lower()
+                capital = typed != lower
+                if len(near[lower]) == 1 and lower not in written and lower not in known and not (capital and lower in names):
+                    shown[typed] = form
+    return shown
