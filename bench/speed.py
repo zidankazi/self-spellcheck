@@ -14,7 +14,7 @@ import uharfbuzz as hb
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "font"))
 from build import ROOT, build_font, load_inter
-from rules import read_pairs
+from rules import forms, read_words
 
 logging.disable(logging.WARNING)  # fonttools is chatty about offsets at 1,000 pairs
 
@@ -64,12 +64,12 @@ def made_up(count):
         if wrong != right and wrong not in pairs and wrong not in rights and right not in pairs:
             pairs[wrong] = right
             rights.add(right)
-    return list(pairs.items())
+    return [form for pair in pairs.items() for form in forms(*pair)]
 
 
-def report(label, pairs, inter_ttf, inter_woff2):
+def report(label, words, inter_ttf, inter_woff2):
     t0 = time.perf_counter()
-    font, _ = build_font(pairs)
+    font, _ = build_font(words)
     ttf = compiled(font)
     seconds = time.perf_counter() - t0
     woff2 = compiled(font, "woff2")
@@ -85,6 +85,6 @@ def report(label, pairs, inter_ttf, inter_woff2):
 inter_ttf, inter_woff2 = compiled(load_inter()), compiled(load_inter(), "woff2")
 print(f"harfbuzz {hb.version_string()}, {len(WORDS):,} words")
 print(f"inter regular: ttf {len(inter_ttf):,} bytes, woff2 {len(inter_woff2):,} bytes")
-report("data/misspellings.csv", read_pairs(ROOT / "data/misspellings.csv"), inter_ttf, inter_woff2)
+report("data/misspellings.csv", read_words(ROOT / "data/misspellings.csv"), inter_ttf, inter_woff2)
 for count in map(int, sys.argv[1:]):
     report(f"{count:,} made-up pairs", made_up(count), inter_ttf, inter_woff2)
