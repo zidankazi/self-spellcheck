@@ -1,90 +1,84 @@
-# the way back: from the last letter of a word the machine has a verdict on,
-# to the place where the slip is.
+# the way back, as tables for one right-to-left lookup.
 #
-# the machine only knows which word was meant once the word has ended. so the
-# correction walks from the end towards the start, one letter at a time,
-# along that word's path in the trie. each letter it passes becomes a marker
-# for its node. when the next letter on the left is not the one the path
-# expects, that is where the slip is, and how the letters there read says
-# which slip it was. everything left of the slip is as typed.
+# the machine only knows that a word has one slip in it once the word has
+# ended. the lookup then runs from the last letter towards the first. each
+# position it passes is given a glyph that says which node of the map it
+# stands on, and the state to its left looks that up in automaton.py's
+# `back` to see what it becomes itself. where that is not another node, the
+# slip has been found and the walk is over.
 #
-# by now every letter of the word is underlined, and in lowercase apart from
-# the first: "g", "G" in an UPPERCASE word, "G^" in a Titlecase one. what a
-# letter becomes is written as a tuple here and named in lookups.py:
-#   ("node", n)         the letter of trie node n, standing on that node
-#   ("gone",)           a letter typed twice, the copy that is not shown
-#   ("pair", c, d)      c, with the left-out letter d after it
-#   ("swap", c, d)      shown as c, and the letter to its left is shown as d
+# no glyphs are added for standing on a node. by now a state glyph is only
+# needed left of where the walk has got to, so the walk borrows state glyphs
+# for the right. it must never borrow one that could really be there.
 
-ORDER = ["twice", "right", "swapped", "left out"]
-TITLE = "^"
+from collections import defaultdict
+
+TITLE = "^"  # "G^" is the capital of a Titlecase word, "G" of an UPPERCASE one
 
 
-def path(trie, node):
-    # the letters from a node back to the first one, each as the set of ways
-    # it can be written
-    sets = []
-    while node:
-        sets.append({trie.letter[node]})
-        node = trie.parent[node]
-    (first,) = sets[-1]
-    sets[-1] = {first, first.upper(), first.upper() + TITLE}
-    return sets
+def shape(state):
+    # a first letter as it was typed
+    return {None: state.letter, "lower": state.letter, "title": state.letter.upper() + TITLE, "upper": state.letter.upper()}[state.start]
 
 
-def readings(trie, node):
-    # what the letters to the left of a node's letter can be, nearest first,
-    # for each thing that might have happened there: (name, letters,
-    # {letter: what it becomes}).
-    here, *up = path(trie, node)
-    (letter,) = here
-    found = [("twice", [here] + up, {letter: ("gone",)})]
-    if len(up) == 1:  # the first letter is next. it stays as it is
-        first = trie.letter[trie.parent[node]]
-        found += [("twice", [{first}, {first, first.upper()}], {first: ("gone",)})]
-        return found + [("right", up, {})]
-    (parent,) = up[0]
-    found += [("right", up, {parent: ("node", trie.parent[node])})]
-    if len(up) > 2:
-        (before,) = up[1]
-        found += [("swapped", [up[1], up[0]] + up[2:], {before: ("swap", parent, before)})]
-    found += [("left out", up[1:], {before: ("pair", before, parent) for before in sorted(up[1])})]
-
-    # reading on is tried first. a reading that starts with the same letter
-    # is only ever reached when reading on runs out of word before it does.
-    def reachable(name, letters, _):
-        runs_out = len(letters) < len(up) and all(a & b for a, b in zip(letters, up))
-        return name == "right" or not letters[0] & up[0] or runs_out
-
-    return [reading for reading in found if reachable(*reading)]
+def stand_ins(states):
+    # {(node, the letter typed there): the state whose glyph stands for it}.
+    # a state that looks for a node on its right can't have that node played
+    # by a state that may really follow it. numbers past the last state are
+    # glyphs that had to be added after all.
+    barred = defaultdict(set)
+    for state in states:
+        for key in state.back:
+            barred[key].update(state.moves.values())
+        for (kind, *node) in set(state.back.values()):
+            if kind == "on":
+                barred[node[0], state.letter]
+        if state.verdict:
+            barred[state.verdict[0], state.letter]
+    free, stands = list(range(len(states) - 1, -1, -1)), {}
+    for key in sorted(barred):
+        skipped = []
+        while free and free[-1] in barred[key]:
+            skipped.append(free.pop())
+        stands[key] = free.pop() if free else len(states) + len(stands)
+        free.extend(reversed(skipped))
+    return stands
 
 
-def context(reading, others):
-    # how many letters a rule has to look at to be sure of its reading
-    name, letters, _ = reading
-    need = 1
-    for _, other, _ in others:
-        differ = next((i for i, (a, b) in enumerate(zip(letters, other)) if not a & b), None)
-        if differ is None and len(other) < len(letters):
-            need = max(need, len(other) + 1)  # the other reading runs out of word first
-        elif differ is not None and name != "right":
-            need = max(need, differ + 1)
-    return need
+def becomes(state, what, stands):
+    # automaton.py's `back`, as the glyph a state turns into
+    kind, *rest = what
+    if kind == "on":
+        return ("state", stands[rest[0], state.letter])
+    if kind == "swap":
+        return ("swap", rest[0], state.letter)
+    if kind == "pair":
+        return ("pair", shape(state), rest[0])
+    return ("double", shape(state)) if state.start else ("gone",)
 
 
-def rules(trie):
-    # [(letters on the left, nearest first, {letter: what it becomes}, nodes on the right)]
-    # in the order they have to be tried. rules that differ only in the node
-    # on the right are one rule.
-    grouped = {}
-    for node in range(1, len(trie.letter)):
-        if trie.depth[node] < 2:
-            continue
-        found = readings(trie, node)
-        for i, (name, letters, becomes) in enumerate(found):
-            if becomes:
-                need = context(found[i], found[:i] + found[i + 1 :])
-                before = tuple(tuple(sorted(s)) for s in letters[1:need])
-                key = (ORDER.index(name), before, tuple(sorted(becomes.items())))
-                grouped.setdefault(key, []).append(node)
-    return [(before, dict(becomes), nodes) for (_, before, becomes), nodes in sorted(grouped.items())]
+def tables(states, stands):
+    # [({state: what it becomes}, the stand-ins on its right)]. a table has
+    # one answer per state. two rules can share a table when neither could
+    # fire on what the other is looking for: a state must not find, among the
+    # stand-ins of its table, one it has a different answer for, or one that
+    # is really the state that follows it.
+    played = {state: key for key, state in stands.items()}
+    found = []
+    for index, state in enumerate(states):
+        answers = defaultdict(set)
+        for key, what in state.back.items():
+            answers[becomes(state, what, stands)].add(key)
+        real = {played[to] for to in state.moves.values() if to in played}
+        for answer, keys in sorted(answers.items()):
+            avoid = real.union(*(other for a, other in answers.items() if a != answer))
+            for mapping, right, barred in found:
+                if index not in mapping and barred.isdisjoint(keys) and right.isdisjoint(avoid):
+                    break
+            else:
+                mapping, right, barred = {}, set(), set()
+                found.append((mapping, right, barred))
+            mapping[index] = answer
+            right |= keys
+            barred |= avoid
+    return [(mapping, sorted(stands[key] for key in right)) for mapping, right, _ in found]
