@@ -55,7 +55,7 @@ def test_underline_can_be_switched_off(no_underline, inter, wrong, right):
 UNCHANGED = [
     # longer words that merely contain a misspelling
     "tehran", "Tehran", "TEHRAN", "xteh", "Xteh", "XTEH", "tehs", "ateh", "tehteh",
-    "recievable", "unseperated", "seperates", "tommorows",
+    "recievable", "unseperated", "seperateness", "tommorows",
     # mixed case is not one of the three written forms
     "tEh", "teH", "TEh", "tEH", "TeH", "rEcieve", "RECIEVe",
     # digits, underscore and hyphen continue a word
