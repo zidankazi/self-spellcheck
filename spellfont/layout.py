@@ -15,6 +15,27 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import TTFont
 
 
+def _nested_lookup_records(subtable):
+    """Yield every list of nested-lookup records in a contextual subtable.
+
+    The compiler picks whichever contextual format is smallest, so all
+    three have to be handled.
+    """
+    if type(subtable).__name__ not in ("ChainContextSubst", "ContextSubst"):
+        return
+    if subtable.Format == 3:
+        yield subtable.SubstLookupRecord
+        return
+    prefix = "Chain" if type(subtable).__name__ == "ChainContextSubst" else ""
+    middle = "Rule" if subtable.Format == 1 else "Class"
+    for rule_set in getattr(subtable, f"{prefix}Sub{middle}Set"):
+        if rule_set is None:
+            continue
+        rules = getattr(rule_set, f"{prefix}SubRule" if subtable.Format == 1 else f"{prefix}SubClassRule")
+        for rule in rules:
+            yield rule.SubstLookupRecord
+
+
 def add_feature_code(font: TTFont, feature_code: str, feature_tag: str) -> list[int]:
     """Append the lookups in `feature_code`; return their new indices."""
     original = font["GSUB"]
@@ -30,19 +51,14 @@ def add_feature_code(font: TTFont, feature_code: str, feature_tag: str) -> list[
     offset = len(table.LookupList.Lookup)
     for lookup in compiled.LookupList.Lookup:
         for subtable in lookup.SubTable:
-            subtable = getattr(subtable, "ExtSubTable", subtable)
-            records = getattr(subtable, "SubstLookupRecord", None)
-            if records is None:
-                continue
-            if type(subtable).__name__ != "ChainContextSubst" or subtable.Format != 3:
-                raise NotImplementedError("unexpected contextual subtable in generated code")
-            for record in records:
-                record.LookupListIndex += offset
-            # Apply nested lookups from the last position to the first. A
-            # nested ligature or multiple substitution changes the number of
-            # glyphs; working backwards means positions still to be handled
-            # never shift, whatever the shaping engine does about that.
-            records.sort(key=lambda record: -record.SequenceIndex)
+            for records in _nested_lookup_records(getattr(subtable, "ExtSubTable", subtable)):
+                for record in records:
+                    record.LookupListIndex += offset
+                # Apply nested lookups from the last position to the first. A
+                # nested ligature or multiple substitution changes the number
+                # of glyphs; working backwards means positions still to be
+                # handled never shift, whatever the shaping engine does.
+                records.sort(key=lambda record: -record.SequenceIndex)
         table.LookupList.Lookup.append(lookup)
     table.LookupList.LookupCount = len(table.LookupList.Lookup)
 

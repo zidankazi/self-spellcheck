@@ -25,7 +25,7 @@ class Underline:
     """Underline geometry in font units (Inter has 2048 units per em)."""
 
     top: int = -210
-    thickness: int = 100
+    thickness: int = 70
     overlap: int = 12  # how far the bar reaches past each side of the letter
 
 

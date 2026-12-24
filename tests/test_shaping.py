@@ -218,3 +218,29 @@ def test_turning_calt_off_turns_correction_off(ours, stock):
 def test_correction_survives_unrelated_features(ours, stock, features):
     typed, displayed = "(TEH) teh 10:30 recieve", "(THE) the 10:30 receive"
     assert plain(ours.shape(typed, features)) == stock.shape(displayed, features)
+
+
+# --- hints for engines that re-use earlier shaping -------------------------------
+
+
+def _unsafe_to_break(shaper, text):
+    import uharfbuzz as hb
+
+    buffer = hb.Buffer()
+    buffer.add_str(text)
+    buffer.guess_segment_properties()
+    hb.shape(shaper.font, buffer, {})
+    return [bool(info.flags & hb.GlyphFlags.UNSAFE_TO_BREAK) for info in buffer.glyph_infos]
+
+
+@pytest.mark.parametrize("text", ["reciev", "recive", "tomoro", "xy", "tehran", "teh"])
+def test_a_word_is_never_safe_to_break_inside(ours, text):
+    """Chrome keeps earlier shaping up to a safe-to-break point when text is
+    edited. If a half-typed misspelling were breakable, its stale glyphs
+    would be kept and the correction would not appear on the last key."""
+    assert _unsafe_to_break(ours, text) == [False] + [True] * (len(ours.shape(text)) - 1)
+
+
+def test_separate_words_can_still_be_shaped_separately(ours):
+    flags = _unsafe_to_break(ours, "on teh")
+    assert flags[2] is False and flags[3] is False  # the space, and the "t" after it
