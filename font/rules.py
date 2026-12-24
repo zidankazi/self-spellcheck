@@ -143,6 +143,7 @@ def feature_code(words, glyph, word_glyphs, letter_glyphs, apostrophes, underlin
         "lookup spell_words {\n"
         "  ignore sub @SPELL_WORD @SPELL_START';\n"  # mid-word: nothing starts here
         "  ignore sub @SPELL_LETTER @SPELL_APOSTROPHE @SPELL_START';\n"  # l'teh, o'teh
+        f"  ignore sub @SPELL_WORD [{glyph['.']} {glyph['/']}] @SPELL_START';\n"  # www.adn.com, /pathway/hsa/
         f"{''.join(rule(wrong, right) for wrong, right in words)}"
         "} spell_words;\n"
     )

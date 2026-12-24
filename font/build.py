@@ -46,7 +46,7 @@ def rename(font):
 def build_font(words, underline=True):
     font = load_inter()
     cmap = font.getBestCmap()
-    glyph = {char: cmap[ord(char)] for word in sum(words, ()) for char in word}
+    glyph = {char: cmap[ord(char)] for word in sum(words, ("./",)) for char in word}
     code, copies = feature_code(words, glyph, *classify(font), underline=underline)
     if copies:
         add_underlined(font, copies)
