@@ -83,3 +83,16 @@ def inter(inter_bytes):
 @pytest.fixture(scope="session")
 def no_underline(words):
     return Shaper(compiled(build_font(words, underline=False)[0]))
+
+
+@pytest.fixture(scope="session")
+def machine_font():
+    from make import build_font as build_machine
+    from vocabulary import read
+
+    return build_machine(*read())
+
+
+@pytest.fixture(scope="session")
+def machine(machine_font):
+    return Shaper(compiled(machine_font))
