@@ -89,10 +89,12 @@ def test_inter_glyphs_and_character_map_are_untouched(font, inter):
     for glyph in order:
         assert font["glyf"][glyph] == inter["glyf"][glyph], glyph
         assert font["hmtx"][glyph] == inter["hmtx"][glyph], glyph
-    for tag in ("fpgm", "prep", "cvt ", "gasp", "OS/2", "hhea", "post"):
-        if tag == "post":
-            continue  # glyph names are stored here, so it grows
+    for tag in ("fpgm", "prep", "cvt ", "gasp", "OS/2"):
         assert font.getTableData(tag) == inter.getTableData(tag), tag
+    # Line metrics and extents are Inter's; only the glyph count grows.
+    for field, value in vars(inter["hhea"]).items():
+        if field != "numberOfHMetrics":
+            assert getattr(font["hhea"], field) == value, field
 
 
 def test_only_underlined_variants_are_added(font, inter):
