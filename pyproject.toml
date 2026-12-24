@@ -1,0 +1,21 @@
+[project]
+name = "self-spellcheck"
+version = "0.1.0"
+description = "A font that displays common misspellings corrected, using only OpenType GSUB"
+requires-python = ">=3.11"
+dependencies = [
+    "fonttools==4.69.1",
+    "brotli>=1.1",
+]
+
+[dependency-groups]
+dev = [
+    "uharfbuzz==0.57.0",
+    "pytest>=8",
+    "pillow>=11",
+    "numpy>=2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
