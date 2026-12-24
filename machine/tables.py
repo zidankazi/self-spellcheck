@@ -7,10 +7,29 @@
 from fontTools.otlLib import builder
 from fontTools.ttLib.tables import otTables as ot
 
-lookup = builder.buildLookup
-single = builder.buildSingleSubstSubtable  # {glyph: glyph}
-multiple = builder.buildMultipleSubstSubtable  # {glyph: [glyphs]}
 ligature = builder.buildLigatureSubstSubtable  # {(glyphs): glyph}
+
+
+def lookup(subtables):
+    # every lookup is an extension lookup, with 32-bit offsets to its
+    # subtables. fonttools would get there by itself, one overflow and one
+    # recompile at a time, which takes minutes for a thousand words.
+    return builder.buildLookup(subtables, extension=True, table="GSUB")
+
+
+def parts(mapping, size):
+    # a subtable reaches its own pieces with 16-bit offsets, so a long
+    # mapping is cut into several subtables of one lookup
+    items = list(mapping.items())
+    return [dict(items[i : i + size]) for i in range(0, len(items), size)]
+
+
+def single(mapping):  # {glyph: glyph}
+    return [builder.buildSingleSubstSubtable(part) for part in parts(mapping, 20000)]
+
+
+def multiple(mapping):  # {glyph: [glyphs]}
+    return [builder.buildMultipleSubstSubtable(part) for part in parts(mapping, 4000)]
 
 
 def record(position, lookup_index):
@@ -20,7 +39,7 @@ def record(position, lookup_index):
 
 
 def pairs(rules, classes, ids):
-    # {first glyph: [(class of the second glyph, lookup to run on the second)]}
+    # {first glyph: [(class of the second glyph, lookups to run on the second)]}
     # where `classes` is the glyphs of each class, counted from 1.
     #
     # format 2 keeps a list of rules per class of first glyph. every first
@@ -36,10 +55,10 @@ def pairs(rules, classes, ids):
         table.ClassDef.classDefs[first] = len(table.SubClassSet)
         rule_set = ot.SubClassSet()
         rule_set.SubClassRule = []
-        for second, lookup_index in seconds:
+        for second, lookups in seconds:
             rule = ot.SubClassRule()
             rule.Class, rule.GlyphCount = [second], 2
-            rule.SubstLookupRecord, rule.SubstCount = [record(1, lookup_index)], 1
+            rule.SubstLookupRecord, rule.SubstCount = [record(1, index) for index in lookups], len(lookups)
             rule_set.SubClassRule.append(rule)
         rule_set.SubClassRuleCount = len(rule_set.SubClassRule)
         table.SubClassSet.append(rule_set)
@@ -85,13 +104,13 @@ def after_each(rules, classes, ids):
         rule_set = ot.ChainSubClassSet()
         rule_set.ChainSubClassRule = []
         for first, seconds in rules.items():
-            for second, lookup_index in seconds:
+            for second, lookups in seconds:
                 if second == n:
                     rule = ot.ChainSubClassRule()
                     rule.Backtrack = [table.BacktrackClassDef.classDefs.setdefault(first, len(table.BacktrackClassDef.classDefs) + 1)]
                     rule.Input, rule.LookAhead = [], []
                     rule.BacktrackGlyphCount, rule.InputGlyphCount, rule.LookAheadGlyphCount = 1, 1, 0
-                    rule.SubstLookupRecord, rule.SubstCount = [record(0, lookup_index)], 1
+                    rule.SubstLookupRecord, rule.SubstCount = [record(0, index) for index in lookups], len(lookups)
                     rule_set.ChainSubClassRule.append(rule)
         rule_set.ChainSubClassRuleCount = len(rule_set.ChainSubClassRule)
         table.ChainSubClassSet, table.ChainSubClassSetCount = [None, rule_set], 2
@@ -118,6 +137,12 @@ def backwards(before, mapping, after, ids):
     # the one gsub rule that runs from the end of the text to the start:
     # {glyph: glyph} with `before` on the left (nearest first) and `after` on
     # the right, which has already been through this lookup.
+    if len(mapping) > 20000:
+        return [table for part in parts(mapping, 20000) for table in backwards(before, part, after, ids)]
+    return [backwards_table(before, mapping, after, ids)]
+
+
+def backwards_table(before, mapping, after, ids):
     table = ot.ReverseChainSingleSubst()
     table.Format = 1
     table.Coverage = builder.buildCoverage(mapping, ids)

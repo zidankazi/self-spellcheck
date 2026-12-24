@@ -29,6 +29,7 @@
 #   whole      as on main: nothing is safe to break inside a word
 
 from collections import defaultdict
+from math import isqrt
 from string import ascii_lowercase, ascii_uppercase
 
 from tables import after_each, backwards, chain, ligature, lookup, multiple, pairs, runs, single
@@ -93,32 +94,49 @@ class Gsub:
         self.ids = font.getReverseGlyphMap()
 
     def add(self, *subtables):
-        self.lookups.append(lookup(list(subtables)))
+        # each is one subtable or a list of them
+        self.lookups.append(lookup([t for s in subtables for t in (s if isinstance(s, list) else [s])]))
         return len(self.lookups) - 1
 
 
 def steps(gsub, plan, states, one_pass):
-    # the subtables of the step lookup. the letter's new glyph comes from a
-    # small lookup the rule points at. a lookup has one answer per letter, so
-    # the nth state a letter leads to goes in the nth of them.
+    # the subtables of the step lookup. the letter's new glyph comes from
+    # small lookups the rule points at. a lookup has one answer per letter,
+    # and a letter can lead to thousands of states, which is more lookups
+    # than a font holds. so the states a letter leads to are laid out in
+    # rows, and the answer is found in two goes: one lookup turns the letter
+    # into the first state of the right row, a second moves it along the row.
     glyph = plan.glyph
     letters = [[glyph[c], glyph[c.upper()]] for c in ascii_lowercase]
-    maps, nth, rules = [], {}, {}
-    used = defaultdict(int)
-    for name, s in zip(plan.states, states):
+    reached = defaultdict(dict)  # letter -> the states it leads to, numbered as met
+    for s in states:
         for letter, to in s.moves.items():
-            if to not in nth:
-                nth[to], used[letter] = used[letter], used[letter] + 1
-                if nth[to] == len(maps):
-                    maps.append({})
-                maps[nth[to]] |= {glyph[letter]: plan.states[to], glyph[letter.upper()]: plan.states[to]}
-            rules.setdefault(name, []).append((ascii_lowercase.index(letter) + 1, nth[to]))
-    at = [gsub.add(single(mapping)) for mapping in maps]
+            reached[letter].setdefault(to, len(reached[letter]))
+    width = isqrt(max(map(len, reached.values()))) + 1
+    rows, along = defaultdict(dict), defaultdict(dict)
+    for letter, numbered in reached.items():
+        names = [plan.states[to] for to in numbered]
+        for n, name in enumerate(names):
+            first = names[n - n % width]
+            rows[n // width] |= {glyph[letter]: first, glyph[letter.upper()]: first}
+            if n % width:
+                along[n % width][first] = name
+    row_at = {n: gsub.add(single(mapping)) for n, mapping in rows.items()}
+    along_at = {n: gsub.add(single(mapping)) for n, mapping in along.items()}
+
+    def lookups(letter, to):
+        row, place = divmod(reached[letter][to], width)
+        return [row_at[row]] + ([along_at[place]] if place else [])
+
+    rules = {
+        name: [(ascii_lowercase.index(letter) + 1, lookups(letter, to)) for letter, to in s.moves.items()]
+        for name, s in zip(plan.states, states) if s.moves
+    }
     if one_pass:
-        return after_each({first: [(second, at[n]) for second, n in seconds] for first, seconds in rules.items()}, letters, gsub.ids)
+        return after_each(rules, letters, gsub.ids)
     tables, some = [], {}
     for first, seconds in rules.items():
-        some[first] = [(second, at[n]) for second, n in seconds]
+        some[first] = seconds
         if sum(map(len, some.values())) >= SUBTABLE:
             tables.append(pairs(some, letters, gsub.ids))
             some = {}
