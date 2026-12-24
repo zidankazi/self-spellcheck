@@ -1,8 +1,12 @@
 # which glyphs continue a word.
 #
 # the font only sees neighbouring glyphs, so "whole word" has to be decided on
-# glyphs: letters, combining marks, digits and the underscore continue a word.
-# apostrophes are returned separately because they do both (see rules.py).
+# glyphs: letters, combining marks, digits, the underscore and the hyphen
+# continue a word. apostrophes are returned separately because they do both
+# (see rules.py).
+#
+# the hyphen is there because of what is attached to hyphens in real text:
+# "Wu Lien-teh", "hsa-mir-3180", the suffix "-idae". none of those are typos.
 
 import unicodedata
 
@@ -17,7 +21,7 @@ def kind(char):
         return "apostrophe"
     if category[0] == "L":
         return "letter"
-    if category[0] in "MN" or char == "_":
+    if category[0] in "MN" or char in "_-\u2010\u2011":
         return "other"
     return None
 
@@ -26,7 +30,8 @@ def classify(font):
     cmap = font.getBestCmap()
     kinds = {}
     for codepoint, glyph in sorted(cmap.items()):
-        kinds.setdefault(glyph, kind(chr(codepoint)))
+        if unicodedata.category(chr(codepoint)) != "Co":  # inter gives its alternates private-use codes
+            kinds.setdefault(glyph, kind(chr(codepoint)))
     # a few glyphs serve two characters: the closing double quote is also
     # U+02EE, a "letter". the glyph name says which one it really is.
     for glyph in kinds:
@@ -34,8 +39,8 @@ def classify(font):
         if len(named) == 1 and cmap.get(ord(named)) == glyph:
             kinds[glyph] = kind(named)
 
-    # alternates with no character of their own (uni0122.ss07, quoteright.ss08)
-    # are what they replace
+    # alternates with no character of their own (a.1, hyphen.case) are what
+    # they replace
     swaps = [
         pair
         for lookup in font["GSUB"].table.LookupList.Lookup

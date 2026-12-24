@@ -1,0 +1,74 @@
+# uv run data/fetch.py
+# downloads what the word list and the measurements are made from into sources/.
+# every file is pinned to a commit or release and checked against its sha256.
+# data/SOURCES.md says what each one is and what its license allows.
+
+import hashlib
+import urllib.request
+from pathlib import Path
+
+SOURCES = Path(__file__).resolve().parent.parent / "sources"
+GITHUB = "https://raw.githubusercontent.com"
+HF = "https://huggingface.co/datasets"
+HUNSPELL = f"{GITHUB}/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries"
+WIKI = f"{HF}/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en"
+
+FILES = {
+    "acor_en-US.dat": (
+        f"{GITHUB}/apache/openoffice/085a44c2023a98250ef1ad97f49ab703c89f5773/main/extras/source/autotext/lang/en-US/acor_en-US.dat",
+        "6c33244af810e8b568a140b850283d828e2478240ba8ec8e1dec9a905c3ec400",
+    ),
+    "scowl-2020.12.07.tar.gz": (
+        "https://downloads.sourceforge.net/project/wordlist/SCOWL/2020.12.07/scowl-2020.12.07.tar.gz",
+        "5587667caa20c4891390c2d42dbb4d5c4c3f41bee77af1457ece3ba23fb859cc",
+    ),
+    "surnames.csv": (
+        f"{GITHUB}/fivethirtyeight/data/4c1ff5e3aef1816ae04af63218015066e186c147/most-common-name/surnames.csv",
+        "1498e6a40db61e5edcbd93d9dded9e5249e1a2e9db7571ecc8468c6d6e6acdf7",
+    ),
+    "first-names.txt": (
+        f"{GITHUB}/dominictarr/random-name/468ae50d63f1d1ecb417d1b119748df9191431e7/first-names.txt",
+        "17d20fdf5281781bf2f2f73119e39d040f5a6da40ffa93d2cab06027df5fb37d",
+    ),
+    "hunspell-es.dic": (f"{HUNSPELL}/es/index.dic", "907f786a8ceb3456722b20ad91dd4dbe99c5c16e45015ea63155e36f26b06d2c"),
+    "hunspell-fr.dic": (f"{HUNSPELL}/fr/index.dic", "984e933237bc1224a48f42828233be9b03228260ef67aa8e2bdddcd03a26230d"),
+    "hunspell-de.dic": (f"{HUNSPELL}/de/index.dic", "b5c781a0cf6f285fb6b9b8ab02fbea104b987104a1efdda8a835837e89e3ec77"),
+    "hunspell-it.dic": (f"{HUNSPELL}/it/index.dic", "b1348fbdb6f441ea9dd7e33b2cfcb96ead39ccd5e48bf894972774cd5aa86abb"),
+    "hunspell-pt.dic": (f"{HUNSPELL}/pt/index.dic", "32e2edd83541d58613bcc83ef731a79aadf85ed57e977a16c6b5f711a7a36cee"),
+    "hunspell-nl.dic": (f"{HUNSPELL}/nl/index.dic", "be192fdc36efd39dde0fb9a5a113143e0a906782e81ed68a74a710edced378d0"),
+    "wiki-dev.parquet": (
+        f"{WIKI}/train-00019-of-00041.parquet",
+        "99c23125b0dd115d68f4a921376880e307bdfcbf3bfd66ae4ed90e853e1dadac",
+    ),
+    "wiki-dev2.parquet": (
+        f"{WIKI}/train-00020-of-00041.parquet",
+        "79ee06627f4ba2fec056fcd23c077a29238bbcbacc3187e8d1a0b47e663e9c7a",
+    ),
+    "wiki-heldout.parquet": (
+        f"{WIKI}/train-00021-of-00041.parquet",
+        "e9f695672d916793439d8f48893ecde94c61b0eb038a0034c4e1f1f194205979",
+    ),
+    "github-typos.parquet": (
+        f"{HF}/chirunder/github_typo_corrections/resolve/57d581ff2bb13cec9c7d56d71f27d40319446c59/data/train-00000-of-00001-aeb59e07ad0a4436.parquet",
+        "4ff2fccd363f519a11447e079513b4c51b6275a6a17b6b483f81e078c6f0a9fe",
+    ),
+}
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        while chunk := f.read(1 << 20):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+if __name__ == "__main__":
+    SOURCES.mkdir(exist_ok=True)
+    for name, (url, expected) in FILES.items():
+        path = SOURCES / name
+        if not path.exists():
+            print(f"fetching {name}")
+            urllib.request.urlretrieve(url, path)
+        assert sha256(path) == expected, f"{name} is not the pinned file"
+    print(f"{len(FILES)} files in sources/")

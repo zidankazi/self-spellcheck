@@ -5,7 +5,7 @@ import pytest
 import uharfbuzz as hb
 
 from build import INTER, ROOT, build_font
-from rules import SUFFIX, read_pairs
+from rules import SUFFIX, read_words
 
 
 @dataclass(frozen=True)
@@ -56,13 +56,13 @@ def compiled(font):
 
 
 @pytest.fixture(scope="session")
-def pairs():
-    return read_pairs(ROOT / "data/misspellings.csv")
+def words():
+    return read_words(ROOT / "data/misspellings.csv")
 
 
 @pytest.fixture(scope="session")
-def font_bytes(pairs):
-    return compiled(build_font(pairs)[0])
+def font_bytes(words):
+    return compiled(build_font(words)[0])
 
 
 @pytest.fixture(scope="session")
@@ -81,5 +81,5 @@ def inter(inter_bytes):
 
 
 @pytest.fixture(scope="session")
-def no_underline(pairs):
-    return Shaper(compiled(build_font(pairs, underline=False)[0]))
+def no_underline(words):
+    return Shaper(compiled(build_font(words, underline=False)[0]))

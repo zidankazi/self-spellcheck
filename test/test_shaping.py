@@ -10,33 +10,22 @@ import io
 import pytest
 from fontTools.ttLib import TTFont
 
+from build import ROOT
 from conftest import look, plain
-from rules import SUFFIX
+from rules import SUFFIX, read_words
 
-WORDS = [
-    ("teh", "the"),
-    ("recieve", "receive"),
-    ("seperate", "separate"),
-    ("definately", "definitely"),
-    ("tommorow", "tomorrow"),
-    ("tommorrow", "tomorrow"),
-    ("tomorow", "tomorrow"),
-]
-CASED = [(case(w), case(r)) for w, r in WORDS for case in (str.lower, str.capitalize, str.upper)]
+WORDS = read_words(ROOT / "data/misspellings.csv")
+SAME_LENGTH = [(wrong, right) for wrong, right in WORDS if len(wrong) == len(right)]
 
 
-def test_word_list_is_the_one_under_test(pairs):
-    assert pairs == WORDS
-
-
-@pytest.mark.parametrize("wrong,right", CASED)
+@pytest.mark.parametrize("wrong,right", WORDS)
 def test_word_is_displayed_corrected(ours, inter, wrong, right):
     shaped = ours.shape(wrong)
     assert all(g.name.endswith(SUFFIX) for g in shaped), "every letter underlined"
     assert look(shaped) == look(inter.shape(right))
 
 
-@pytest.mark.parametrize("wrong,right", [p for p in CASED if len(p[0]) == len(p[1])])
+@pytest.mark.parametrize("wrong,right", SAME_LENGTH)
 def test_same_length_words_keep_one_glyph_per_character(ours, wrong, right):
     assert [g.cluster for g in ours.shape(wrong)] == list(range(len(wrong)))
 
@@ -54,7 +43,7 @@ def test_length_changing_words_only_merge_at_the_edit(ours, typed, clusters):
     assert [g.cluster for g in ours.shape(typed)] == clusters
 
 
-@pytest.mark.parametrize("wrong,right", CASED)
+@pytest.mark.parametrize("wrong,right", WORDS)
 def test_underline_can_be_switched_off(no_underline, inter, wrong, right):
     shaped = no_underline.shape(wrong)
     assert [g.name for g in shaped] == [g.name for g in inter.shape(right)]
@@ -66,17 +55,21 @@ def test_underline_can_be_switched_off(no_underline, inter, wrong, right):
 UNCHANGED = [
     # longer words that merely contain a misspelling
     "tehran", "Tehran", "TEHRAN", "xteh", "Xteh", "XTEH", "tehs", "ateh", "tehteh",
-    "recieved", "recieves", "unseperated", "seperately", "tommorows",
-    # mixed case is not one of the three supported casings
+    "recieves", "unseperated", "seperately", "tommorows",
+    # mixed case is not one of the three written forms
     "tEh", "teH", "TEh", "tEH", "TeH", "rEcieve", "RECIEVe",
-    # digits and underscore continue a word (identifiers, codes)
+    # digits, underscore and hyphen continue a word
     "teh2", "2teh", "teh_", "_teh", "teh_x", "x_teh", "teh1teh",
-    # accented and non-Latin letters continue a word
-    "tehé", "éteh", "tehñ", "ßteh", "tehλ", "λteh", "tehя", "яteh",
+    "teh-", "-teh", "Lien-teh", "teh-teh", "well-teh", "seperate-but-equal", "RECIEVE-", "teh\u2010x",
+    # accented and non-latin letters continue a word
+    "teh\u00e9", "\u00e9teh", "teh\u00f1", "\u00dfteh", "teh\u03bb", "\u03bbteh", "teh\u044f", "\u044fteh",
     # ... including when the accent is typed as a combining mark
-    "teh\u0301", "e\u0301teh", "teh\u0308",
+    "teh\u0301", "e\u0301teh", "teh\u0308", "Z\u0327ehr",
     # letter + apostrophe before the match: one longer word (l'..., o'...)
-    "l'teh", "l\u2019teh", "o'teh", "L'TEH",
+    "l'teh", "l\u2019teh", "o'teh", "d'independance",
+    # written forms the list skips: short words only correct in lowercase,
+    # longer ones skip a form that is a name
+    "Teh", "TEH", "Seh", "EHR", "CNA", "WIHT", "Thier", "Feild", "Cotten", "Freind",
     # correctly spelled words
     "the", "The", "THE", "receive", "separate", "definitely", "tomorrow",
     "Tomorrow", "TOMORROW", "then", "tea", "he", "eh",
@@ -96,30 +89,28 @@ CORRECTED_IN_CONTEXT = [
     ("teh.", "the."), ("teh,", "the,"), ("teh!", "the!"), ("teh?", "the?"),
     ("teh:", "the:"), ("teh;", "the;"), ("(teh)", "(the)"), ("[teh]", "[the]"),
     ('"teh"', '"the"'), ("\u201cteh\u201d", "\u201cthe\u201d"), ("teh/teh", "the/the"),
-    ("\u2026teh", "\u2026the"), ("teh\u2014teh", "the\u2014the"), ("teh&teh", "the&the"),
-    ("*teh*", "*the*"), ("teh=teh", "the=the"),
-    # hyphen: the parts of a compound are words
-    ("teh-teh", "the-the"), ("well-teh", "well-the"), ("teh-", "the-"), ("-teh", "-the"),
-    ("seperate-but-equal", "separate-but-equal"),
+    ("\u2026teh", "\u2026the"), ("teh\u2014teh", "the\u2014the"), ("teh\u2013teh", "the\u2013the"),
+    ("teh&teh", "the&the"), ("*teh*", "*the*"), ("teh=teh", "the=the"),
     # apostrophe after the word, or as a quote mark before it, is a boundary
     ("teh's", "the's"), ("teh\u2019s", "the\u2019s"), ("tommorow's", "tomorrow's"),
     ("'teh'", "'the'"), ("\u2018teh\u2019", "\u2018the\u2019"), ("teh'", "the'"),
     ("'teh", "'the"), (" 'teh", " 'the"),
     # a digit or symbol that is not part of the word
     ("teh 2", "the 2"), ("2 teh", "2 the"), ("$teh", "$the"),
-    # uppercase next to Inter's case-sensitive punctuation
-    ("(TEH)", "(THE)"), ("TEH-TEH", "THE-THE"), ("[TEH]", "[THE]"), ("TEH:", "THE:"),
-    ("A-TEH", "A-THE"), ("@TEH", "@THE"), ("Teh-", "The-"),
+    # uppercase next to inter's case-sensitive punctuation
+    ("(RECIEVE)", "(RECEIVE)"), ("[RECIEVE]", "[RECEIVE]"), ("RECIEVE:", "RECEIVE:"),
+    ("A RECIEVE", "A RECEIVE"), ("@RECIEVE", "@RECEIVE"), ("Recieve\u2014", "Receive\u2014"),
     # sentences
     ("I will recieve teh package tommorow.", "I will receive the package tomorrow."),
-    ("Teh files are definately seperate.", "The files are definitely separate."),
-    ("TEH QUICK FOX. Recieve it!", "THE QUICK FOX. Receive it!"),
+    ("Seperate files are definately here.", "Separate files are definitely here."),
+    ("RECIEVE TEH FOX. Recieve it!", "RECEIVE TEH FOX. Receive it!"),
     ("Its teh Tehran office, definately.", "Its the Tehran office, definitely."),
+    ("Teh Hong Piow said teh EHR was thier idea.", "Teh Hong Piow said the EHR was their idea."),
 ]
 
 
 @pytest.mark.parametrize("typed,displayed", CORRECTED_IN_CONTEXT)
-def test_corrected_in_context_matches_inter_inter(ours, inter, typed, displayed):
+def test_corrected_in_context_matches_inter(ours, inter, typed, displayed):
     assert plain(ours.shape(typed)) == inter.shape(displayed)
 
 
@@ -167,8 +158,8 @@ ORDINARY = [
     "\u0421\u044a\u0435\u0448\u044c \u0436\u0435 \u0435\u0449\u0451 \u044d\u0442\u0438\u0445 \u043c\u044f\u0433\u043a\u0438\u0445",
     "\u039e\u03b5\u03c3\u03ba\u03b5\u03c0\u03ac\u03b6\u03c9 \u03c4\u03b7\u03bd \u03c8\u03c5\u03c7\u03bf\u03c6\u03b8\u03cc\u03c1\u03b1",
     "the receive separate definitely tomorrow THE Receive",
-    "other there ether tether theme them hte reciept",
-    "x_teh teh_x tehran's Tehran. recieved, unseperate",
+    "other there ether tether theme them tehn reciept",
+    "x_teh teh_x tehran's Tehran. recieves, unseperate",
 ]
 FEATURES = [
     {},
@@ -204,7 +195,7 @@ def test_turning_calt_off_turns_correction_off(ours, inter):
 
 @pytest.mark.parametrize("features", [{"kern": False}, {"tnum": True}, {"case": True}, {"ss02": True}])
 def test_correction_survives_unrelated_features(ours, inter, features):
-    typed, displayed = "(TEH) teh 10:30 recieve", "(THE) the 10:30 receive"
+    typed, displayed = "(SEPERATE) teh 10:30 recieve", "(SEPARATE) the 10:30 receive"
     assert plain(ours.shape(typed, features)) == inter.shape(displayed, features)
 
 

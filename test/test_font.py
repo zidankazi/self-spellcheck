@@ -21,8 +21,8 @@ def stock(inter_bytes):
     return TTFont(io.BytesIO(inter_bytes))
 
 
-def test_build_is_reproducible(pairs, font_bytes):
-    assert compiled(build_font(pairs)[0]) == font_bytes
+def test_build_is_reproducible(words, font_bytes):
+    assert compiled(build_font(words)[0]) == font_bytes
 
 
 def test_family_is_named_self_spellcheck(font):
@@ -45,11 +45,15 @@ def test_inter_glyphs_and_metrics_are_untouched(font, stock):
     for glyph in stock.getGlyphOrder():
         assert font["glyf"][glyph] == stock["glyf"][glyph], glyph
         assert font["hmtx"][glyph] == stock["hmtx"][glyph], glyph
-    for tag in ("fpgm", "prep", "cvt ", "gasp", "OS/2"):
+    for tag in ("fpgm", "prep", "cvt ", "gasp"):
         assert font.getTableData(tag) == stock.getTableData(tag), tag
-    for field, value in vars(stock["hhea"]).items():
-        if field != "numberOfHMetrics":  # the glyph count grows
-            assert getattr(font["hhea"], field) == value, field
+    # the glyph count grows, and so does the longest context a rule looks at
+    for tag, grows in (("hhea", "numberOfHMetrics"), ("OS/2", "usMaxContext")):
+        for field, value in vars(stock[tag]).items():
+            if field == grows:
+                assert getattr(font[tag], field) >= value
+            elif field != "panose":
+                assert getattr(font[tag], field) == value, field
 
 
 def test_inter_features_keep_their_lookups(font, stock):
@@ -84,11 +88,11 @@ def test_a_copy_is_the_letter_plus_a_bar_as_wide_as_its_advance(font):
         advance = font["hmtx"][original][0]
         assert [c.glyphName for c in glyph.components] == [original, BAR]
         assert font["hmtx"][name][0] == advance
-        assert glyph.xMin == pytest.approx(-OVERLAP, abs=1)
-        assert glyph.xMax == pytest.approx(advance + OVERLAP, abs=1)
+        assert glyph.xMin <= -OVERLAP + 1  # a j reaches further left on its own
+        assert glyph.xMax >= advance + OVERLAP - 1
         assert glyph.yMin <= TOP - THICKNESS
 
 
-def test_underline_off_adds_no_glyphs(pairs, stock):
-    font, _ = build_font(pairs, underline=False)
+def test_underline_off_adds_no_glyphs(words, stock):
+    font, _ = build_font(words, underline=False)
     assert font.getGlyphOrder() == stock.getGlyphOrder()

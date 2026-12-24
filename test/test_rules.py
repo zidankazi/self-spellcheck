@@ -1,10 +1,11 @@
 import pytest
 
-from rules import align, cased, read_pairs
+from rules import align, forms, read_words
 
 
 def test_same_length_words_align_letter_by_letter():
     assert align("teh", "the") == [("t", "t"), ("e", "h"), ("h", "e")]
+    assert align("aywa", "away") == [("a", "a"), ("y", "w"), ("w", "a"), ("a", "y")]
 
 
 def test_a_doubled_letter_merges_with_its_twin():
@@ -21,22 +22,22 @@ def test_other_gaps_join_the_letter_before():
     assert align("alot", "lot")[0] == ("al", "l")  # nothing before it
 
 
-def test_longer_misspellings_come_first():
-    words = [wrong for wrong, _ in cased([("teh", "the"), ("tehre", "there")])]
-    assert words.index("tehre") < words.index("teh")
+def test_a_pair_has_three_written_forms_unless_it_skips_one():
+    assert forms("teh", "the") == [("teh", "the"), ("Teh", "The"), ("TEH", "THE")]
+    assert forms("teh", "the", ["title"]) == [("teh", "the"), ("TEH", "THE")]
 
 
 @pytest.mark.parametrize(
     "rows,message",
     [
-        ("teh,the\nteh,ten\n", "more than once"),
-        ("the,the\n", "equals its correction"),
-        ("Teh,the\n", "lowercase a-z"),
-        ("teh,the\nthe,teh\n", "itself a misspelling"),
+        ("teh,the,\nteh,ten,\n", "more than once"),
+        ("the,the,\n", "equals its correction"),
+        ("Teh,the,\n", "lowercase a-z"),
+        ("teh,the,\nthe,teh,\n", "itself a misspelling"),
     ],
 )
 def test_bad_word_lists_are_rejected(tmp_path, rows, message):
     path = tmp_path / "words.csv"
-    path.write_text("misspelling,correction\n" + rows)
+    path.write_text("misspelling,correction,skip\n" + rows)
     with pytest.raises(ValueError, match=message):
-        read_pairs(path)
+        read_words(path)
