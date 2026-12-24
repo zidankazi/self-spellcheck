@@ -54,6 +54,9 @@ def build_font(words, protected, one_pass=False):
     trie = Trie(words)
     states, starts = machine(trie, protected)
     plan = Plan(trie, states, starts, glyph)
+    glyphs = len(font.getGlyphOrder()) + 1 + len(plan.lines) + len(plan.empty)
+    if glyphs > 0xFFFF:
+        raise ValueError(f"needs {glyphs:,} glyphs, and a font holds 65,535")
 
     add_underlined(font, plan.lines)
     add_empty(font, plan.empty)

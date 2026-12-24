@@ -10,10 +10,12 @@
 #   mixed      a letter whose case doesn't fit its word becomes a glyph the
 #              machine can't read, so that it can read the rest without case
 #   start      the first letter of every word becomes its state
+#   run        a first letter's state and the letters after it: runs "step"
+#              on each letter in turn
 #   step       a state and the letter after it: the letter becomes the next
-#              state. a rule consumes both glyphs, so one pass moves every
-#              word on by one letter, and the lookup is listed once for each
-#              letter of the longest word
+#              state. the rule consumes both glyphs, so on its own this lookup
+#              would move a word on by one letter and stop. it is not listed
+#              in the feature; "run" calls it once per letter
 #   verdict    a state at the end of a word, that stands for one word typed
 #              with one slip, becomes the last node of that word, with a mark
 #              after it
@@ -29,7 +31,7 @@
 from collections import defaultdict
 from string import ascii_lowercase, ascii_uppercase
 
-from tables import after_each, backwards, chain, ligature, lookup, multiple, pairs, single
+from tables import after_each, backwards, chain, ligature, lookup, multiple, pairs, runs, single
 from walk import TITLE
 from walk import rules as walk_rules
 
@@ -163,7 +165,11 @@ def add_lookups(font, trie, states, starts, plan, word_glyphs, letter_glyphs, ap
         chain([], [g for g in firsts if g in upper], [upper], ids, upper_map),  # GO
         chain([], firsts, [], ids, first_map),
     )]
-    listed += [gsub.add(*step_tables) for _ in range(1 if one_pass else max(trie.depth))]
+    if one_pass:
+        listed += [gsub.add(*step_tables)]
+    else:
+        step = gsub.add(*step_tables)
+        listed += [gsub.add(runs(began, lower + upper, max(trie.depth), step, ids))]
     listed += [gsub.add(
         chain([], list(plan.verdicts), [word_glyphs + plan.states], ids),  # more word follows
         chain([], list(plan.verdicts), [], ids, verdict_map),

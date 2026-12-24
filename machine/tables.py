@@ -47,6 +47,27 @@ def pairs(rules, classes, ids):
     return table
 
 
+def runs(firsts, rest, longest, lookup_index, ids):
+    # a glyph of `firsts` and the glyphs of `rest` after it, up to `longest` of
+    # them: the lookup is run at every position but the last, in order, each
+    # seeing what the one before it did. the longest run is tried first.
+    table = ot.ContextSubst()
+    table.Format = 2
+    table.Coverage = builder.buildCoverage(firsts, ids)
+    table.ClassDef = ot.ClassDef()
+    table.ClassDef.classDefs = dict.fromkeys(rest, 1) | dict.fromkeys(firsts, 2)
+    rule_set = ot.SubClassSet()
+    rule_set.SubClassRule = []
+    for length in range(longest, 0, -1):
+        rule = ot.SubClassRule()
+        rule.Class, rule.GlyphCount = [1] * length, length + 1
+        rule.SubstLookupRecord, rule.SubstCount = [record(i, lookup_index) for i in range(length)], length
+        rule_set.SubClassRule.append(rule)
+    rule_set.SubClassRuleCount = longest
+    table.SubClassSet, table.SubClassSetCount = [None, None, rule_set], 3
+    return table
+
+
 def after_each(rules, classes, ids):
     # the same rules the other way round, for comparison: {first glyph:
     # [(class of the second glyph, lookup)]} keyed on the second glyph, with

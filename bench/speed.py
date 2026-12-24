@@ -3,7 +3,6 @@
 # for made-up word lists of those sizes (random letters, never written to
 # disk), to see how the approach scales.
 
-import io
 import logging
 import random
 import sys
@@ -15,37 +14,9 @@ import uharfbuzz as hb
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "font"))
 from build import ROOT, build_font, load_inter
 from rules import forms, read_words
+from timing import TEXT, WORDS, compiled, shape_time
 
 logging.disable(logging.WARNING)  # fonttools is chatty about offsets at 1,000 pairs
-
-TEXT = (
-    "The quick brown fox jumps over the lazy dog and will definately recieve "
-    "a seperate parcel tommorow, said teh courier from Tehran. Nothing here is "
-    "unusual: forty-two words, some numbers like 10:30 or 3 x 4, and (PUNCTUATION). "
-) * 40
-WORDS = TEXT.split()
-
-
-def compiled(font, flavor=None):
-    stream = io.BytesIO()
-    font.flavor = flavor
-    font.save(stream)
-    return stream.getvalue()
-
-
-def shape_time(data, pieces):
-    # median of 15, in microseconds per word
-    font = hb.Font(hb.Face(data))
-    times = []
-    for _ in range(15):
-        t0 = time.perf_counter()
-        for piece in pieces:
-            buffer = hb.Buffer()
-            buffer.add_str(piece)
-            buffer.guess_segment_properties()
-            hb.shape(font, buffer, {})
-        times.append(time.perf_counter() - t0)
-    return sorted(times)[7] / len(WORDS) * 1e6
 
 
 def made_up(count):
