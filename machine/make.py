@@ -86,6 +86,7 @@ def main():
     out.mkdir(exist_ok=True)
     font.save(out / "SpellingMachine-Regular.ttf")
     font.flavor = "woff2"
+    font["post"].formatType = 3.0  # no glyph names: a third of a megabyte nobody reads
     font.save(out / "SpellingMachine-Regular.woff2")
     inter = load_inter()
     inter.flavor = "woff2"

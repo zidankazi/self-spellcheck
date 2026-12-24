@@ -60,11 +60,18 @@ class Plan:
         self.verdicts = {name: [self.states[stands[s.verdict[0], s.letter]], END] for name, s in zip(self.states, states) if s.verdict}
         self.mixed = {glyph[c]: glyph[c] + MIXED for c in ascii_lowercase + ascii_uppercase}
         self.lines = {self.line(c): glyph[c[0]] for c in list(ascii_lowercase + ascii_uppercase) + [c + TITLE for c in ascii_uppercase]}
-        # states with the same letter get glyphs next to each other, so the
-        # tables that turn them back into letters are long runs of one value
-        by_letter = sorted(range(len(states)), key=lambda i: states[i].letter)
+        # states a letter leads to get glyphs next to each other, in the
+        # order `steps` counts them in. moving along a row is then adding a
+        # number to a glyph id, and turning states back into letters is long
+        # runs of one value.
+        self.reached = defaultdict(dict)  # letter -> the states it leads to, numbered as met
+        for s in states:
+            for letter, to in s.moves.items():
+                self.reached[letter].setdefault(to, len(self.reached[letter]))
+        place = lambda i: (states[i].letter, self.reached[states[i].letter].get(i, len(states)))
+        self.ordered = [self.states[i] for i in sorted(range(len(states)), key=place)]
         extra = self.states[len(states) :]
-        self.empty = [self.states[i] for i in by_letter] + extra + sorted(self.marks) + [END] + list(self.mixed.values())
+        self.empty = self.ordered + extra + sorted(self.marks) + [END] + list(self.mixed.values())
 
     def line(self, letter):
         return self.glyph[letter[0]] + FIRST * letter.endswith(TITLE) + LINE
@@ -96,23 +103,19 @@ def steps(gsub, plan, states, one_pass):
     # than a font holds. so the states a letter leads to are laid out in
     # rows, and the answer is found in two goes: one lookup turns the letter
     # into the first state of the right row, a second moves it along the row.
+    # the glyphs of a row are next to each other, so the second is one number
+    # for the whole font: so many glyphs further on.
     glyph = plan.glyph
     letters = [[glyph[c], glyph[c.upper()]] for c in ascii_lowercase]
-    reached = defaultdict(dict)  # letter -> the states it leads to, numbered as met
-    for s in states:
-        for letter, to in s.moves.items():
-            reached[letter].setdefault(to, len(reached[letter]))
+    reached = plan.reached
     width = isqrt(max(map(len, reached.values()))) + 1
-    rows, along = defaultdict(dict), defaultdict(dict)
+    rows = defaultdict(dict)
     for letter, numbered in reached.items():
         names = [plan.states[to] for to in numbered]
-        for n, name in enumerate(names):
-            first = names[n - n % width]
-            rows[n // width] |= {glyph[letter]: first, glyph[letter.upper()]: first}
-            if n % width:
-                along[n % width][first] = name
+        for n in range(0, len(names), width):
+            rows[n // width] |= {glyph[letter]: names[n], glyph[letter.upper()]: names[n]}
     row_at = {n: gsub.add(single(mapping)) for n, mapping in rows.items()}
-    along_at = {n: gsub.add(single(mapping)) for n, mapping in along.items()}
+    along_at = {n: gsub.add(single(dict(zip(plan.ordered, plan.ordered[n:])))) for n in range(1, width)}
 
     def lookups(letter, to):
         row, place = divmod(reached[letter][to], width)
