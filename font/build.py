@@ -1,8 +1,10 @@
 # uv run font/build.py [--no-underline]
 # data/misspellings.csv + inter regular -> build/SelfSpellcheck-Regular.{ttf,woff2}
-# also writes the generated feature code, and stock inter as woff2 for the demo.
+# also writes the generated feature code, stock inter as woff2 for the demo,
+# and the two licenses that have to travel with the font.
 
 import hashlib
+import logging
 import shutil
 import sys
 from pathlib import Path
@@ -34,7 +36,8 @@ def rename(font):
         4: "Self Spellcheck Regular",
         6: "SelfSpellcheck-Regular",
         10: "Based on Inter 4.1 (https://github.com/rsms/inter). Displays a fixed list "
-        "of common misspellings corrected; the text itself is not changed.",
+        "of common misspellings corrected; the text itself is not changed. The list "
+        "is derived from Apache OpenOffice (Apache License 2.0).",
     }
     for name_id, value in names.items():
         font["name"].setName(value, name_id, 3, 1, 0x409)
@@ -53,6 +56,7 @@ def build_font(words, underline=True):
 
 
 def main():
+    logging.disable(logging.WARNING)  # fonttools is chatty about offsets with this many rules
     words = read_words(ROOT / "data/misspellings.csv")
     font, code = build_font(words, underline="--no-underline" not in sys.argv)
 
@@ -67,6 +71,7 @@ def main():
     inter.flavor = "woff2"
     inter.save(out / "Inter-Regular.woff2")
     shutil.copy(INTER / "LICENSE.txt", out / "OFL.txt")
+    shutil.copy(ROOT / "data/APACHE-2.0.txt", out / "APACHE-2.0.txt")  # for the word list
 
     size = lambda name: (out / name).stat().st_size
     print(f"{len(words)} written forms")
