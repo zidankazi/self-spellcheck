@@ -7,7 +7,7 @@ from fontTools.ttLib import TTFont
 
 from build import build_font
 from conftest import compiled
-from rules import SUFFIX
+from rules import END, SUFFIX
 from underline import BAR, OVERLAP, THICKNESS, TOP
 
 
@@ -73,10 +73,19 @@ def test_every_script_and_language_runs_the_new_lookups(font):
             assert reached & new, script.ScriptTag
 
 
-def test_only_the_bar_and_underlined_copies_are_added(font, stock):
+def test_only_the_bar_underlined_copies_and_word_ends_are_added(font, stock):
     added = font.getGlyphOrder()[len(stock.getGlyphOrder()) :]
     assert added[0] == BAR
-    assert all(name.removesuffix(SUFFIX) in stock.getGlyphOrder() for name in added[1:])
+    assert all(name.removesuffix(SUFFIX).removesuffix(END) in stock.getGlyphOrder() for name in added[1:])
+
+
+def test_a_word_end_is_the_letter_and_nothing_else(font):
+    ends = [name for name in font.getGlyphOrder() if name.endswith(END)]
+    assert "h.spellend" in ends and "H.spellend" in ends
+    for name in ends:
+        original = name.removesuffix(END)
+        assert [c.glyphName for c in font["glyf"][name].components] == [original]
+        assert font["hmtx"][name] == font["hmtx"][original]
 
 
 def test_a_copy_is_the_letter_plus_a_bar_as_wide_as_its_advance(font):
@@ -93,6 +102,7 @@ def test_a_copy_is_the_letter_plus_a_bar_as_wide_as_its_advance(font):
         assert glyph.yMin <= TOP - THICKNESS
 
 
-def test_underline_off_adds_no_glyphs(words, stock):
+def test_underline_off_adds_only_word_ends(words, stock):
     font, _ = build_font(words, underline=False)
-    assert font.getGlyphOrder() == stock.getGlyphOrder()
+    added = font.getGlyphOrder()[len(stock.getGlyphOrder()) :]
+    assert added and all(name.endswith(END) for name in added)

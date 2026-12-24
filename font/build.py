@@ -14,7 +14,7 @@ from fontTools.ttLib import TTFont
 from boundaries import classify
 from merge import add_feature_code
 from rules import feature_code, read_words
-from underline import add_underlined
+from underline import add_ends, add_underlined
 
 ROOT = Path(__file__).resolve().parent.parent
 INTER = ROOT / "vendor/inter-4.1"
@@ -47,9 +47,10 @@ def build_font(words, underline=True):
     font = load_inter()
     cmap = font.getBestCmap()
     glyph = {char: cmap[ord(char)] for word in sum(words, ("./",)) for char in word}
-    code, copies = feature_code(words, glyph, *classify(font), underline=underline)
+    code, copies, ends = feature_code(words, glyph, *classify(font), underline=underline)
     if copies:
         add_underlined(font, copies)
+    add_ends(font, ends)
     add_feature_code(font, code)
     rename(font)
     return font, code

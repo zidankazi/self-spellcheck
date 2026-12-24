@@ -1,7 +1,7 @@
-# uv run bench/speed.py [pairs...]
-# font size and harfbuzz shaping time against stock inter. with numbers, also
-# for made-up word lists of those sizes (random letters, never written to
-# disk), to see how the approach scales.
+# uv run bench/speed.py [list.csv or a number of pairs]...
+# font size and harfbuzz shaping time against stock inter, for the list in
+# data/ or another one. with a number, for a made-up word list of that size
+# (random letters, never written to disk), to see how the approach scales.
 
 import logging
 import random
@@ -56,6 +56,8 @@ def report(label, words, inter_ttf, inter_woff2):
 inter_ttf, inter_woff2 = compiled(load_inter()), compiled(load_inter(), "woff2")
 print(f"harfbuzz {hb.version_string()}, {len(WORDS):,} words")
 print(f"inter regular: ttf {len(inter_ttf):,} bytes, woff2 {len(inter_woff2):,} bytes")
-report("data/misspellings.csv", read_words(ROOT / "data/misspellings.csv"), inter_ttf, inter_woff2)
-for count in map(int, sys.argv[1:]):
-    report(f"{count:,} made-up pairs", made_up(count), inter_ttf, inter_woff2)
+for arg in sys.argv[1:] or ["data/misspellings.csv"]:
+    if arg.isdigit():
+        report(f"{int(arg):,} made-up pairs", made_up(int(arg)), inter_ttf, inter_woff2)
+    else:
+        report(arg, read_words(ROOT / arg), inter_ttf, inter_woff2)
