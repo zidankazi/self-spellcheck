@@ -3,8 +3,9 @@
 # drops and why in data/dropped.csv. needs sources/ (uv run data/fetch.py).
 #
 # a pair is dropped when the typo is a word in its own right, in english or
-# in one of six other languages, or when it could be a typo for something
-# else too. one of its three written forms is skipped when that form is a
+# in one of six other languages, when it is the start of a word ("whic"
+# would flash a correction every time someone types "which"), or when it
+# could be a typo for something else too. one of its three written forms is skipped when that form is a
 # name or an abbreviation: "Feild" is a surname, "bve" is nothing.
 #
 # typos of four letters or fewer only keep their lowercase form. short
@@ -101,6 +102,10 @@ def main():
     elsewhere = foreign(lowercase=True)
 
     counts = word_counts("wiki-dev")
+    # only words people actually type: once per million words of wikipedia.
+    # "tehr" is a goat, and not a reason to lose "teh".
+    typed = [word for word in sorted(words, key=len, reverse=True) if counts[word] >= 50]
+    starts = {word[:n]: word for word in typed for n in range(2, len(word))}
 
     with open(DATA / "exclude.csv") as f:
         excluded = {row["form"]: row["reason"] for row in csv.DictReader(f)}
@@ -119,6 +124,8 @@ def main():
             dropped.append((typo, right, "is a word"))
         elif right not in words:
             dropped.append((typo, right, "correction is not a word"))
+        elif typo in starts:
+            dropped.append((typo, right, f"is the start of {starts[typo]}"))
         elif typo in elsewhere:
             dropped.append((typo, right, "is a word in another language"))
         elif rivals:
