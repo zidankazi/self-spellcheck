@@ -32,16 +32,22 @@ def test_same_length_alignment_is_one_to_one():
     assert align("teh", "the") == (Slot("t", "t"), Slot("e", "h"), Slot("h", "e"))
 
 
-def test_extra_letter_merges_into_the_previous_one():
+def test_doubled_letter_merges_with_its_twin():
     slots = align("tommorrow", "tomorrow")
-    assert [(s.typed, s.shown) for s in slots if s.typed != s.shown] == [("om", "o")]
+    assert [(s.typed, s.shown) for s in slots if s.typed != s.shown] == [("mm", "m")]
     assert "".join(s.typed for s in slots) == "tommorrow"
     assert "".join(s.shown for s in slots) == "tomorrow"
 
 
-def test_missing_letter_is_emitted_with_the_previous_one():
+def test_dropped_double_letter_is_emitted_by_its_twin():
     slots = align("tomorow", "tomorrow")
-    assert [(s.typed, s.shown) for s in slots if s.typed != s.shown] == [("o", "or")]
+    assert [(s.typed, s.shown) for s in slots if s.typed != s.shown] == [("r", "rr")]
+
+
+def test_other_gaps_go_with_the_letter_before():
+    assert [(s.typed, s.shown) for s in align("wich", "which")] == [("w", "wh"), ("i", "i"), ("c", "c"), ("h", "h")]
+    assert [(s.typed, s.shown) for s in align("untill", "until")][-1] == ("ll", "l")
+    assert [(s.typed, s.shown) for s in align("alot", "lot")][0] == ("al", "l")
 
 
 @pytest.mark.parametrize(

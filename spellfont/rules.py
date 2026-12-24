@@ -70,8 +70,8 @@ def align(wrong: str, right: str) -> tuple[Slot, ...]:
     """Align two words by edit distance and group the result into slots.
 
     Each slot is 1:1 (same or substituted letter), 2+:1 (extra letters were
-    typed; they merge into the previous letter) or 1:2+ (letters were left
-    out; they are emitted with the previous letter).
+    typed; they merge with a neighbouring letter) or 1:2+ (letters were left
+    out; they are emitted with a neighbouring letter).
     """
     n, m = len(wrong), len(right)
     cost = [[0] * (m + 1) for _ in range(n + 1)]
@@ -101,21 +101,28 @@ def align(wrong: str, right: str) -> tuple[Slot, ...]:
             j -= 1
     ops.reverse()
 
+    # Group gaps with a neighbouring letter. A doubled or dropped letter
+    # goes with its twin ("mm" shown as "m", "r" shown as "rr") so the merged
+    # cluster is one repeated letter; otherwise with the letter before it.
     slots: list[list[str]] = []
     lead_typed = lead_shown = ""
-    for typed, shown in ops:
+    for index, (typed, shown) in enumerate(ops):
         if typed and shown:
-            slots.append([typed, shown])
-        elif slots:
+            slots.append([lead_typed + typed, lead_shown + shown])
+            lead_typed = lead_shown = ""
+            continue
+        gap = typed or shown
+        following = ops[index + 1] if index + 1 < len(ops) else ("", "")
+        twin_before = bool(slots) and slots[-1][0][-1] == gap == slots[-1][1][-1]
+        twin_after = following[0] == gap == following[1]
+        if slots and (twin_before or not twin_after):
             slots[-1][0] += typed
             slots[-1][1] += shown
         else:
             lead_typed += typed
             lead_shown += shown
-    if not slots:
-        raise ValueError(f"{wrong!r} -> {right!r}: the words share no position")
-    slots[0][0] = lead_typed + slots[0][0]
-    slots[0][1] = lead_shown + slots[0][1]
+    if not slots or lead_typed or lead_shown:
+        raise ValueError(f"{wrong!r} -> {right!r}: cannot be aligned letter by letter")
 
     for typed, shown in slots:
         if len(typed) > 1 and len(shown) > 1:

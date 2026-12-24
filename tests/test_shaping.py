@@ -46,10 +46,10 @@ def test_same_length_words_keep_one_glyph_per_character(ours, wrong, right):
 @pytest.mark.parametrize(
     "typed,clusters",
     [
-        # 9 characters, 8 glyphs: "om" share one glyph, the rest are 1:1.
-        ("tommorrow", [0, 1, 3, 4, 5, 6, 7, 8]),
-        # 7 characters, 8 glyphs: the first "o" after "m" shows as "or".
-        ("tomorow", [0, 1, 2, 3, 3, 4, 5, 6]),
+        # 9 characters, 8 glyphs: "mm" shares one "m", the rest are 1:1.
+        ("tommorrow", [0, 1, 2, 4, 5, 6, 7, 8]),
+        # 7 characters, 8 glyphs: the single "r" shows as "rr".
+        ("tomorow", [0, 1, 2, 3, 4, 4, 5, 6]),
     ],
 )
 def test_length_changing_words_only_merge_at_the_edit(ours, typed, clusters):
