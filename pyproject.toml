@@ -13,6 +13,7 @@ dev = [
     "uharfbuzz==0.57.0",
     "pytest>=8",
     "pyarrow>=27.0.0",
+    "pytest-xdist>=3.9.0",
 ]
 
 [tool.pytest.ini_options]

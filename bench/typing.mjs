@@ -15,7 +15,7 @@ const SENTENCE = 'The quick brown fox will definately recieve a seperate parcel 
 const TYPED = 'i beleive teh goverment will recieve it tommorow and that is definately a seperate question. '
 
 async function latencies(page, family) {
-  await page.goto('/demo/')
+  await page.goto('/site/')
   await page.evaluate(async ([family, text]) => {
     await document.fonts.load(`24px "${family}"`)
     const field = document.getElementById('field')
