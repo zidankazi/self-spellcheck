@@ -18,10 +18,13 @@ from fontTools.ttLib import TTFont
 def add_feature_code(font: TTFont, feature_code: str, feature_tag: str) -> list[int]:
     """Append the lookups in `feature_code`; return their new indices."""
     original = font["GSUB"]
+    max_context = font["OS/2"].usMaxContext
     del font["GSUB"]
     addOpenTypeFeaturesFromString(font, feature_code, tables=["GSUB"])
     compiled = font["GSUB"].table
     font["GSUB"] = original
+    # The compiler set this from the generated code alone.
+    font["OS/2"].usMaxContext = max(max_context, font["OS/2"].usMaxContext)
     table = original.table
 
     offset = len(table.LookupList.Lookup)
